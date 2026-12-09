@@ -1,5 +1,5 @@
-const CACHE='range-utility-v29';
-const FILES=['./','./index.html','./styles.css','./app.js','./general-timers.js','./stages.json','./manifest.webmanifest','./icons/icon-192.svg','./icons/icon-512.svg'];
+const CACHE='range-utility-v30';
+const FILES=['./','./index.html','./styles.css','./app.js','./general-timers.js','./par-time.js','./stage-par.js','./stages.json','./resources/DryFire Training Program.pdf','./manifest.webmanifest','./icons/icon-192.svg','./icons/icon-512.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
   self.skipWaiting();
