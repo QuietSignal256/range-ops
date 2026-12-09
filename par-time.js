@@ -160,7 +160,7 @@
     selectTime(selectedSeconds);
   }, true);
 
-  // Handle preset and custom-time selection before the generic timer listeners.
+  // Handle preset selection before the generic timer listeners.
   presets.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || !presets.contains(button)) return;
@@ -172,12 +172,14 @@
     }
   }, true);
 
-  presets.addEventListener('submit', event => {
-    const form = event.target;
-    if (!(form instanceof HTMLFormElement)) return;
+  // The custom-time form is a sibling of the presets container, so listen on the form itself.
+  // Capture the submit before app.js's generic handler so this timer's selected duration stays in sync.
+  const customInput = document.getElementById(`${display.id}-custom-time`);
+  const customForm = customInput?.closest('form');
+  customForm?.addEventListener('submit', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    const input = form.querySelector('input');
+    const input = customForm.querySelector('input');
     const value = input.value.trim();
     if (!/^\d+(?:\.\d{1,2})?$/.test(value) || !Number.isFinite(Number(value)) || Number(value) <= 0) {
       input.setCustomValidity('Enter a positive time in seconds, with no more than two decimal places.');
