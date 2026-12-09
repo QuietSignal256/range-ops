@@ -28,6 +28,19 @@ $('hitFactorLink')?.addEventListener('click', () => show('hitFactorScreen'));
 // Hit factor calculator: total points divided by elapsed time in seconds.
 const hfPoints = $('hfPoints');
 const hfTime = $('hfTime');
+const hfAlpha = $('hfAlpha');
+const hfCharlie = $('hfCharlie');
+const hfDelta = $('hfDelta');
+function updatePointsFromHits() {
+  const fields = [hfAlpha, hfCharlie, hfDelta];
+  const hasHitCounts = fields.some(field => field?.value !== '');
+  if (!hasHitCounts) return;
+  const counts = fields.map(field => field?.value === '' ? 0 : Number(field.value));
+  if (counts.some(count => !Number.isInteger(count) || count < 0)) return;
+  if (hfPoints) hfPoints.value = String(counts[0] * 5 + counts[1] * 3 + counts[2]);
+  calculateHitFactor();
+}
+[hfAlpha, hfCharlie, hfDelta].forEach(field => field?.addEventListener('input', updatePointsFromHits));
 function calculateHitFactor() {
   const points = Number(hfPoints?.value);
   const seconds = Number(hfTime?.value);
@@ -47,6 +60,7 @@ hfTime?.addEventListener('input', calculateHitFactor);
 $('hfClear')?.addEventListener('click', () => {
   if (hfPoints) hfPoints.value = '';
   if (hfTime) hfTime.value = '';
+  [hfAlpha, hfCharlie, hfDelta].forEach(field => { if (field) field.value = ''; });
   calculateHitFactor();
 });
 
