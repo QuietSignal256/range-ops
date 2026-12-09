@@ -1,0 +1,110 @@
+[
+  {
+    "id": "pistol",
+    "name": "APOSTC Pistol",
+    "rounds": "50 rounds",
+    "standard": "Minimum qualifying score: 70 / 100",
+    "stages": [
+      {
+        "title": "Stage 1",
+        "description": ""
+      },
+      {
+        "title": "Stage 2",
+        "description": ""
+      },
+      {
+        "title": "Stage 3",
+        "description": ""
+      },
+      {
+        "title": "Stage 4",
+        "description": ""
+      },
+      {
+        "title": "Stage 5",
+        "description": ""
+      },
+      {
+        "title": "Stage 6",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": "backup",
+    "name": "Back-up Weapon",
+    "rounds": "25 rounds",
+    "standard": "Minimum qualifying score: 72 / 100",
+    "stages": [
+      {
+        "title": "Stage 1",
+        "description": ""
+      },
+      {
+        "title": "Stage 2",
+        "description": ""
+      },
+      {
+        "title": "Stage 3",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": "rifle",
+    "name": "Patrol Rifle",
+    "rounds": "50 rounds",
+    "standard": "Minimum qualifying score: 90 / 100",
+    "stages": [
+      {
+        "title": "Stage 1",
+        "description": ""
+      },
+      {
+        "title": "Stage 2",
+        "description": ""
+      },
+      {
+        "title": "Stage 3",
+        "description": ""
+      },
+      {
+        "title": "Stage 4",
+        "description": ""
+      },
+      {
+        "title": "Stage 5",
+        "description": ""
+      },
+      {
+        "title": "Stage 6",
+        "description": ""
+      }
+    ]
+  },
+  {
+    "id": "shotgun",
+    "name": "Shotgun",
+    "rounds": "10 slugs",
+    "standard": "Minimum qualifying score: 70 / 100 · 10 points per slug",
+    "stages": [
+      {
+        "title": "Stage 1",
+        "description": ""
+      },
+      {
+        "title": "Stage 2",
+        "description": ""
+      },
+      {
+        "title": "Stage 3",
+        "description": ""
+      },
+      {
+        "title": "Stage 4",
+        "description": ""
+      }
+    ]
+  }
+]
