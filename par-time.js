@@ -30,6 +30,12 @@
     const safeLeft = Math.max(0, left);
     if (phase === 'prestart') {
       display.textContent = `${Math.ceil(safeLeft / 1000)}s`;
+    } else if (Math.round(selectedSeconds * 100) % 100 !== 0) {
+      // Custom durations with fractional seconds count down and display to hundredths.
+      const totalHundredths = Math.ceil(safeLeft / 10);
+      const totalSeconds = Math.floor(totalHundredths / 100);
+      const hundredths = totalHundredths % 100;
+      display.textContent = `${window.formatTime(totalSeconds)}.${String(hundredths).padStart(2, '0')}`;
     } else if (parEnabled) {
       // Keep fractional PAR durations visible to tenths while retaining exact millisecond timing.
       display.textContent = `${(Math.ceil(safeLeft / 100) / 10).toFixed(1)}s`;
@@ -187,7 +193,7 @@
       return;
     }
     input.setCustomValidity('');
-    selectTime(Math.round(Number(value) * 1000) / 1000);
+    selectTime(Math.round(Number(value) * 100) / 100);
   }, true);
 
   start.addEventListener('click', event => {
