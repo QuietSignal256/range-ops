@@ -112,3 +112,7 @@
 .timer-preview-footer{padding-top:17px;border-top:1px solid #39414a}
 #timerView,#stageDetail .stage-layout{display:none!important}
 @media(max-width:420px){.timer-concept{padding:18px 12px 30px}.timer-preview-card{padding:16px}.timer-preview-controls{gap:7px}}
+
+
+/* Preserve intentional line breaks in stage briefing text */
+#stageDescriptionDisplay{white-space:pre-line}
