@@ -8,6 +8,7 @@
   if (!display || !status || !presets || !start || !reset) return;
 
   let selectedSeconds = 60;
+  let manuallySetSeconds = null;
   let remainingMs = selectedSeconds * 1000;
   let phase = 'ready';
   let pausedPhase = null;
@@ -92,9 +93,16 @@
   function begin() {
     stopAnimation();
     if (delayedStartEnabled) {
+      if (manuallySetSeconds === null) {
+        phase = 'ready';
+        start.textContent = 'Start';
+        setStatus('Set a custom time first');
+        render(selectedSeconds * 1000);
+        return;
+      }
       phase = 'prestart';
-      // Use the manually selected duration for the delayed-start countdown.
-      remainingMs = selectedSeconds * 1000;
+      // Delayed start uses only the value explicitly entered and set in the custom-time form.
+      remainingMs = manuallySetSeconds * 1000;
       startedAt = performance.now();
       setStatus('Get ready');
     } else {
@@ -180,7 +188,8 @@
       return;
     }
     input.setCustomValidity('');
-    selectTime(Math.round(Number(value) * 1000) / 1000);
+    manuallySetSeconds = Math.round(Number(value) * 1000) / 1000;
+    selectTime(manuallySetSeconds);
   }, true);
 
   start.addEventListener('click', event => {
