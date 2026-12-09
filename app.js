@@ -9,20 +9,42 @@ document.querySelector('[data-home]').addEventListener('click',()=>show('home'))
 $('backCourses').addEventListener('click',()=>show('courseList'));
 $('backFromTimer').addEventListener('click',()=>show(returnTo));
 $('backStage').addEventListener('click',()=>show('courseDetail'));
-function renderCourses(){const root=$('courseButtons');root.replaceChildren();courses.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='tile';const span=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');title.textContent=c.name;sub.textContent=c.rounds+' · '+c.standard;span.append(title,sub);b.append(document.createTextNode('📋 '),span,document.createTextNode(' ›'));b.addEventListener('click',()=>openCourse(c));root.append(b)})}
+function renderCourses(){const root=$('courseButtons');root.replaceChildren();courses.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='tile';const span=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');title.textContent=c.name;sub.textContent=c.rounds+' · '+c.standard;span.append(title,sub);b.append(document.createTextNode('🎯 '),span,document.createTextNode(' ›'));b.addEventListener('click',()=>openCourse(c));root.append(b)})}
 function openCourse(c){activeCourse=c;$('courseTitle').textContent=c.name;$('courseMeta').textContent=c.rounds;$('courseStandard').textContent=c.standard;renderStages();show('courseDetail')}
-function renderStages(){const root=$('stages');root.replaceChildren();(activeCourse.stages||[]).forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='tile';const span=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');title.textContent=item.title||'Stage '+(i+1);sub.textContent=item.description?'Open stage briefing':'Briefing not yet added';span.append(title,sub);b.append(document.createTextNode('📋 '),span,document.createTextNode(' ›'));b.addEventListener('click',()=>openStage(item,i));root.append(b)})}
+function renderStages(){const root=$('stages');root.replaceChildren();(activeCourse.stages||[]).forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='tile';const span=document.createElement('span'),title=document.createElement('b'),sub=document.createElement('small');title.textContent=item.title||'Stage '+(i+1);sub.textContent=item.description?'Open stage briefing':'Briefing not yet added';span.append(title,sub);b.append(document.createTextNode('🎯 '),span,document.createTextNode(' ›'));b.addEventListener('click',()=>openStage(item,i));root.append(b)})}
 function openStage(item,i){$('stageHeading').textContent=item.title||'Stage '+(i+1);$('stageTitleDisplay').textContent=item.title||'Stage '+(i+1);$('stageDescriptionDisplay').textContent=item.description||'Briefing details have not been added yet. Edit stages.json in the GitHub repository to publish the briefing for everyone.';show('stageDetail')}
 $('openTimer').addEventListener('click',()=>{returnTo='courseDetail';show('timerView')});
 async function loadCourseData(){try{const response=await fetch('./stages.json',{cache:'no-store'});if(!response.ok)throw new Error('Unable to load stage data');courses=await response.json();renderCourses()}catch(e){$('status').textContent='Stage data unavailable';$('courseButtons').textContent='Could not load stages.json. Please try again after deployment.'}}
 loadCourseData();
 
 function formatTime(seconds){return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+
+let audioContext=null;
+function playCompletionBeep(){
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext)return;
+    audioContext=audioContext||new AudioContext();
+    if(audioContext.state==='suspended')audioContext.resume();
+    const now=audioContext.currentTime;
+    [0,0.22,0.44].forEach(offset=>{
+      const oscillator=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      oscillator.type='square';
+      oscillator.frequency.setValueAtTime(1000,now+offset);
+      gain.gain.setValueAtTime(0.35,now+offset);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+offset+0.16);
+      oscillator.connect(gain);gain.connect(audioContext.destination);
+      oscillator.start(now+offset);oscillator.stop(now+offset+0.17);
+    });
+  }catch(error){console.warn('Timer beep could not play',error)}
+}
+
 function setupCountdown({display,status,start,reset,presets,onInit}){
   let selectedSeconds=60,remainingMs=60000,startedAt=0,running=false,frame=0;
   const presetButtons=[];
   function updateStatus(text){status.textContent=text;status.dataset.state=text.toLowerCase()}
-  function draw(){const left=Math.max(0,remainingMs-(running?(performance.now()-startedAt):0));display.textContent=formatTime(Math.ceil(left/1000));if(running&&left<=0){running=false;remainingMs=0;start.textContent='Start';updateStatus('Complete');return}if(running)frame=requestAnimationFrame(draw)}
+  function draw(){const left=Math.max(0,remainingMs-(running?(performance.now()-startedAt):0));display.textContent=formatTime(Math.ceil(left/1000));if(running&&left<=0){running=false;remainingMs=0;start.textContent='Start';updateStatus('Complete');playCompletionBeep();return}if(running)frame=requestAnimationFrame(draw)}
   function selectPreset(seconds){running=false;cancelAnimationFrame(frame);selectedSeconds=seconds;remainingMs=seconds*1000;startedAt=0;start.textContent='Start';updateStatus('Ready');presetButtons.forEach(button=>{const selected=Number(button.dataset.seconds)===seconds;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});draw()}
   TIMER_PRESETS.forEach(preset=>{const button=document.createElement('button');button.type='button';button.className='preset';button.dataset.seconds=String(preset.seconds);button.textContent=preset.label;button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>selectPreset(preset.seconds));presets.append(button);presetButtons.push(button)});
   start.addEventListener('click',()=>{if(running){remainingMs=Math.max(0,remainingMs-(performance.now()-startedAt));running=false;cancelAnimationFrame(frame);start.textContent='Resume';updateStatus('Paused');draw();return}if(remainingMs<=0)remainingMs=selectedSeconds*1000;startedAt=performance.now();running=true;start.textContent='Pause';updateStatus('Running');draw()});
@@ -32,4 +54,4 @@ function setupCountdown({display,status,start,reset,presets,onInit}){
 }
 setupCountdown({display:$('stageClockDisplay'),status:$('stageTimerStatus'),start:$('stageTimerStart'),reset:$('stageTimerReset'),presets:$('stagePresets')});
 setupCountdown({display:$('standaloneDisplay'),status:$('standaloneTimerStatus'),start:$('standaloneTimerStart'),reset:$('standaloneTimerReset'),presets:$('standalonePresets')});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>$('status').textContent='Offline ready').catch(()=>$('status').textContent='Browser mode'));
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>{$('status').textContent='Offline ready'}).catch(()=>{$('status').textContent='Browser mode'}));
