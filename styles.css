@@ -11,3 +11,50 @@
 /* Hidden home-screen Easter egg */
 .mark{cursor:pointer;user-select:none}.mark:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.easter-egg-message{position:fixed;left:50%;bottom:28px;z-index:5;transform:translate(-50%,12px);padding:13px 20px;border:1px solid var(--gold);border-radius:999px;background:#20252b;color:var(--gold);font-weight:800;letter-spacing:.04em;box-shadow:0 8px 30px #0008;opacity:0;transition:opacity .2s,transform .2s}.easter-egg-message.show{opacity:1;transform:translate(-50%,0)}
 
+
+
+/* Improve readability throughout stage briefing pages without changing other screens. */
+#stageDetail {
+  font-size: 1.08rem;
+}
+#stageDetail > .gold {
+  font-size: .9rem;
+}
+#stageDetail > h2 {
+  font-size: clamp(1.75rem, 6vw, 2.15rem);
+  line-height: 1.2;
+}
+#stageDetail > .note {
+  padding: 20px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+#stageDetail > .note b {
+  font-size: .82rem;
+}
+#stageDetail > .note p {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+#stageDetail > .back,
+#stageDetail .stage-navigation button {
+  font-size: 1rem;
+}
+#stageDetail [data-stage-countdown] .timer-interface-header {
+  font-size: .82rem;
+}
+#stageDetail [data-stage-countdown] .timer-duration-label {
+  font-size: .95rem;
+}
+#stageDetail [data-stage-countdown] .timer-duration-input {
+  font-size: 1.2rem;
+}
+#stageDetail [data-stage-countdown] .timer-interface-actions button {
+  font-size: 1rem;
+  padding: 14px 18px;
+}
+#stageDetail [data-stage-countdown] .stage-timer-interface-footer {
+  font-size: .78rem;
+}
