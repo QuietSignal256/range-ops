@@ -5,3 +5,5 @@
 
 /* Consistent line icons for navigation tiles */
 .tile{color:var(--gold);text-decoration:none}.tile-icon{width:25px;height:25px;flex:0 0 25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile>span{flex:1}.tile:focus-visible .tile-icon,.tile:hover .tile-icon{stroke:#e0c27e}
+
+.stage-navigation{display:flex;gap:10px;margin:18px 0 22px}.stage-navigation button{flex:1;min-width:0}.stage-navigation button:disabled{opacity:.4;cursor:not-allowed}@media(max-width:380px){.stage-navigation{flex-direction:column}}
