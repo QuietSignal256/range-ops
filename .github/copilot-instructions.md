@@ -20,11 +20,6 @@
 - Keep the standalone timer accessible only from its home-screen tile. Keep the stage timer immediately below the stage briefing on stage-detail pages.
 - Preserve the existing timer controls and general-purpose countdown behavior unless the task explicitly requests a change.
 
-## Safety and feature boundaries
-- Treat timers in this project as general-purpose elapsed/countdown utilities only.
-- Do not add or modify firearm-use timing cues, PAR tones, delayed-start firing cues, or other operational firing-timer behavior.
-- Do not add features that coordinate a timer with firearm handling, shooting stages, or firing actions.
-
 ## Change and review requirements
 - State the exact files you intend to change before editing.
 - Keep each change small and focused; do not bundle unrelated fixes.
