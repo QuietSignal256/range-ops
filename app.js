@@ -11,7 +11,7 @@ document.querySelectorAll('script[src*="par-time"], script[src*="stage-par"]').f
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'Reference tools';
 
-const sections = ['home', 'standaloneTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
+const sections = ['home', 'hitFactorScreen', 'standaloneTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
 
 function show(id) {
   sections.forEach(section => $(section)?.classList.toggle('hidden', section !== id));
@@ -23,6 +23,47 @@ $('courses')?.addEventListener('click', () => show('courseList'));
 $('safety')?.addEventListener('click', () => show('safetyView'));
 $('medical')?.addEventListener('click', () => show('medicalView'));
 $('standaloneTimerLink')?.addEventListener('click', event => { event.preventDefault(); show('standaloneTimerScreen'); });
+$('hitFactorLink')?.addEventListener('click', () => show('hitFactorScreen'));
+
+// Hit factor calculator: total points divided by elapsed time in seconds.
+const hfPoints = $('hfPoints');
+const hfTime = $('hfTime');
+const hfAlpha = $('hfAlpha');
+const hfCharlie = $('hfCharlie');
+const hfDelta = $('hfDelta');
+function updatePointsFromHits() {
+  const fields = [hfAlpha, hfCharlie, hfDelta];
+  const hasHitCounts = fields.some(field => field?.value !== '');
+  if (!hasHitCounts) return;
+  const counts = fields.map(field => field?.value === '' ? 0 : Number(field.value));
+  if (counts.some(count => !Number.isInteger(count) || count < 0)) return;
+  if (hfPoints) hfPoints.value = String(counts[0] * 5 + counts[1] * 3 + counts[2]);
+  calculateHitFactor();
+}
+[hfAlpha, hfCharlie, hfDelta].forEach(field => field?.addEventListener('input', updatePointsFromHits));
+function calculateHitFactor() {
+  const points = Number(hfPoints?.value);
+  const seconds = Number(hfTime?.value);
+  const result = $('hfResult');
+  const explanation = $('hfExplanation');
+  if (!hfPoints?.value || !hfTime?.value || !Number.isFinite(points) || !Number.isFinite(seconds) || points < 0 || seconds <= 0) {
+    if (result) result.textContent = '—';
+    if (explanation) explanation.textContent = seconds === 0 ? 'Time must be greater than zero.' : 'Enter valid points and a time greater than zero.';
+    return;
+  }
+  const factor = points / seconds;
+  if (result) result.textContent = factor.toFixed(3);
+  if (explanation) explanation.textContent = points + ' points ÷ ' + seconds + ' seconds';
+}
+hfPoints?.addEventListener('input', calculateHitFactor);
+hfTime?.addEventListener('input', calculateHitFactor);
+$('hfClear')?.addEventListener('click', () => {
+  if (hfPoints) hfPoints.value = '';
+  if (hfTime) hfTime.value = '';
+  [hfAlpha, hfCharlie, hfDelta].forEach(field => { if (field) field.value = ''; });
+  calculateHitFactor();
+});
+
 $('backCourses')?.addEventListener('click', () => show('courseList'));
 $('backStage')?.addEventListener('click', () => show('courseDetail'));
 document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home')));
