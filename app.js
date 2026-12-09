@@ -16,16 +16,17 @@ $('openTimer').addEventListener('click',()=>{returnTo='courseDetail';show('timer
 async function loadCourseData(){try{const response=await fetch('./stages.json',{cache:'no-store'});if(!response.ok)throw new Error('Unable to load stage data');courses=await response.json();renderCourses()}catch(e){$('status').textContent='Stage data unavailable';$('courseButtons').textContent='Could not load stages.json.'}}
 loadCourseData();
 
-const TIMER_PRESETS=[60,35,25,8,5];
-
+// Qualification-stage timer: retain the existing manually configured timer behavior.
 let stageTimerRunning=false,stageTimerRemaining=60000,stageTimerStarted=0,stageTimerFrame=0;
 function stageTimerStatus(value){$('stageTimerStatus').textContent=value;$('stageTimerStatus').dataset.state=value.toLowerCase()}
 function stageTimerDraw(){const remaining=Math.max(0,stageTimerRemaining-(stageTimerRunning?(performance.now()-stageTimerStarted):0));const total=Math.ceil(remaining/1000);$('stageClockDisplay').textContent=String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');if(stageTimerRunning&&remaining<=0){stageTimerRunning=false;stageTimerRemaining=0;$('stageTimerStart').textContent='Start';stageTimerStatus('Complete');return}if(stageTimerRunning)stageTimerFrame=requestAnimationFrame(stageTimerDraw)}
-function stageTimerSet(seconds){stageTimerRunning=false;cancelAnimationFrame(stageTimerFrame);stageTimerRemaining=seconds*1000;$('stageMinutes').value=String(Math.floor(seconds/60));$('stageSeconds').value=String(seconds%60);$('stageTimerStart').textContent='Start';stageTimerStatus('Ready');stageTimerDraw()}
-function stageTimerReset(){stageTimerSet(60)}
-$('stageTimerStart').addEventListener('click',()=>{if(stageTimerRunning){stageTimerRemaining=Math.max(0,stageTimerRemaining-(performance.now()-stageTimerStarted));stageTimerRunning=false;cancelAnimationFrame(stageTimerFrame);$('stageTimerStart').textContent='Resume';stageTimerStatus('Paused');stageTimerDraw()}else{if(stageTimerRemaining<=0)stageTimerReset();stageTimerStarted=performance.now();stageTimerRunning=true;$('stageTimerStart').textContent='Pause';stageTimerStatus('Running');stageTimerDraw()}});
+function stageTimerReset(){stageTimerRunning=false;cancelAnimationFrame(stageTimerFrame);const mins=Math.max(0,Number($('stageMinutes').value)||0);const secs=Math.min(59,Math.max(0,Number($('stageSeconds').value)||0));stageTimerRemaining=(mins*60+secs)*1000;stageTimerStarted=0;$('stageTimerStart').textContent='Start';stageTimerStatus('Ready');stageTimerDraw()}
+$('stageTimerStart').addEventListener('click',()=>{if(stageTimerRunning){stageTimerRemaining=Math.max(0,stageTimerRemaining-(performance.now()-stageTimerStarted));stageTimerRunning=false;cancelAnimationFrame(stageTimerFrame);$('stageTimerStart').textContent='Start';stageTimerStatus('Paused');stageTimerDraw()}else{if(stageTimerRemaining<=0)stageTimerReset();stageTimerStarted=performance.now();stageTimerRunning=true;$('stageTimerStart').textContent='Pause';stageTimerStatus('Running');stageTimerDraw()}});
 $('stageTimerReset').addEventListener('click',stageTimerReset);
+$('stageMinutes').addEventListener('change',stageTimerReset);$('stageSeconds').addEventListener('change',stageTimerReset);
 
+// Standalone countdown presets only; no stopwatch mode.
+const TIMER_PRESETS=[60,35,25,8,5];
 let standaloneRunning=false,standaloneRemaining=60000,standaloneStarted=0,standaloneFrame=0;
 function standaloneStatus(value){$('standaloneTimerStatus').textContent=value;$('standaloneTimerStatus').dataset.state=value.toLowerCase()}
 function standaloneDraw(){const remaining=Math.max(0,standaloneRemaining-(standaloneRunning?(performance.now()-standaloneStarted):0));const total=Math.ceil(remaining/1000);$('standaloneDisplay').textContent=String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');if(standaloneRunning&&remaining<=0){standaloneRunning=false;standaloneRemaining=0;$('standaloneTimerStart').textContent='Start';standaloneStatus('Complete');return}if(standaloneRunning)standaloneFrame=requestAnimationFrame(standaloneDraw)}
@@ -33,11 +34,6 @@ function standaloneSet(seconds){standaloneRunning=false;cancelAnimationFrame(sta
 function standaloneReset(){standaloneSet(60)}
 $('standaloneTimerStart').addEventListener('click',()=>{if(standaloneRunning){standaloneRemaining=Math.max(0,standaloneRemaining-(performance.now()-standaloneStarted));standaloneRunning=false;cancelAnimationFrame(standaloneFrame);$('standaloneTimerStart').textContent='Resume';standaloneStatus('Paused');standaloneDraw()}else{if(standaloneRemaining<=0)standaloneReset();standaloneStarted=performance.now();standaloneRunning=true;$('standaloneTimerStart').textContent='Pause';standaloneStatus('Running');standaloneDraw()}});
 $('standaloneTimerReset').addEventListener('click',standaloneReset);
-
-const stagePresets=$('stagePresets'),standalonePresets=$('standalonePresets');
-TIMER_PRESETS.forEach(seconds=>{const stageButton=document.createElement('button');stageButton.type='button';stageButton.className='preset';stageButton.textContent=seconds+'s';stageButton.addEventListener('click',()=>stageTimerSet(seconds));stagePresets.append(stageButton);const standaloneButton=document.createElement('button');standaloneButton.type='button';standaloneButton.className='preset';standaloneButton.textContent=seconds+'s';standaloneButton.addEventListener('click',()=>standaloneSet(seconds));standalonePresets.append(standaloneButton)});
-$('stageMinutes').addEventListener('change',()=>stageTimerSet(Math.max(0,Number($('stageMinutes').value)||0)*60+Math.min(59,Math.max(0,Number($('stageSeconds').value)||0))));
-$('stageSeconds').addEventListener('change',()=>stageTimerSet(Math.max(0,Number($('stageMinutes').value)||0)*60+Math.min(59,Math.max(0,Number($('stageSeconds').value)||0))));
-
-standaloneSet(60);stageTimerSet(60);
+TIMER_PRESETS.forEach(seconds=>{const button=document.createElement('button');button.type='button';button.className='preset';button.textContent=seconds+'s';button.addEventListener('click',()=>standaloneSet(seconds));$('standalonePresets').append(button)});
+standaloneSet(60);stageTimerReset();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').then(()=>$('status').textContent='Offline ready').catch(()=>$('status').textContent='Browser mode'));
