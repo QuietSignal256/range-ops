@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 let courses=[],activeCourse=null,activeStageIndex=0,returnTo='home';
 
 let logoTapCount=0,logoTapReset=null;
-function triggerEasterEgg(){logoTapCount++;clearTimeout(logoTapReset);logoTapReset=setTimeout(()=>{logoTapCount=0},1800);if(logoTapCount>=5){logoTapCount=0;const message=$('easterEggMessage');message.hidden=false;message.classList.add('show');setTimeout(()=>{message.classList.remove('show');message.hidden=true},2600)}}
+function triggerEasterEgg(){logoTapCount++;clearTimeout(logoTapReset);logoTapReset=setTimeout(()=>{logoTapCount=0},3000);if(logoTapCount>=3){logoTapCount=0;const message=$('easterEggMessage');message.hidden=false;message.classList.add('show');setTimeout(()=>{message.classList.remove('show');message.hidden=true},2600)}}
 $('easterEggTrigger').addEventListener('click',triggerEasterEgg);
 $('easterEggTrigger').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerEasterEgg()}});
 const sections=['home','safetyView','medicalView','courseList','courseDetail','stageDetail','timerView'];
