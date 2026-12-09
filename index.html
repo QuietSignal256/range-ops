@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171b20"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Range Utility</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171b20">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Range Utility</title>
 </head>
 <body>
 <header><div class="mark">RU</div><div><small>FIELD REFERENCE &amp; TOOLS</small><h1>Range Utility</h1></div><span id="status">Ready</span></header>
@@ -12,6 +17,8 @@
 <section id="stageDetail" class="hidden"><button class="back" id="backStage">‹ Back to course</button><p class="gold">STAGE REFERENCE</p><h2 id="stageHeading">Stage</h2><h3 id="stageTitleDisplay"></h3><div class="note"><b>STAGE BRIEFING</b><p id="stageDescriptionDisplay"></p></div><div class="stage-clock"><h3>Stage Timer</h3><div id="stageClockDisplay" class="stage-clock-display">01:00</div><p id="stageTimerStatus" class="stage-timer-status" data-state="ready">Ready</p><div id="stagePresets" class="timer-presets" aria-label="Stage timer presets"></div><div class="timer-controls"><button class="primary" id="stageTimerStart">Start</button><button class="secondary" id="stageTimerReset">Reset</button></div></div></section>
 <section id="timerView" class="hidden"><button class="back" id="backFromTimer">‹ Back</button><h2>Standalone Timer</h2><div class="clock"><small id="label">TIME REMAINING</small><div id="standaloneDisplay">01:00</div><p id="standaloneTimerStatus" data-state="ready">Ready</p><div id="standalonePresets" class="timer-presets" aria-label="Timer presets"></div><div class="timer-controls"><button class="primary" id="standaloneTimerStart">Start</button><button class="secondary" id="standaloneTimerReset">Reset</button></div></div><p class="muted tiny">General-purpose timer only; not linked to course stages or briefing content.</p></section>
 </main>
-<footer>RANGE UTILITY <span>Reference &amp; timer</span></footer><script src="app.js"></script>
+<footer>RANGE UTILITY <span>Reference &amp; timer</span></footer>
+<script src="app.js"></script>
+<script src="par-time.js"></script>
 </body>
 </html>
