@@ -79,7 +79,7 @@ function makeTileIcon(kind) {
   svg.setAttribute('aria-hidden', 'true');
   const paths = {
     course: ['M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3', 'M9 3h6v4H9z', 'M8 12h8', 'M8 16h8'],
-    stage: ['M9 3h6v4H9z', 'M7 7v14h10V7', 'm9 14 2 2 4-4']
+    stage: ['M8 4H6a2 2 0 0 0-2 2v14h16V6a2 2 0 0 0-2-2h-2', 'M9 2h6v4H9z', 'M8 11h8', 'M8 15h8', 'M8 19h5']
   };
   (paths[kind] || paths.course).forEach(d => {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
