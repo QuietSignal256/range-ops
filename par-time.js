@@ -8,7 +8,6 @@
   if (!display || !status || !presets || !start || !reset) return;
 
   let selectedSeconds = 60;
-  let manuallySetSeconds = null;
   let activeDurationSeconds = selectedSeconds;
   let remainingMs = selectedSeconds * 1000;
   let phase = 'ready';
@@ -78,7 +77,7 @@
     render(left);
 
     if (left <= 0 && phase === 'prestart') {
-      // Start the run using the same explicitly set manual duration as the delay.
+      // Begin the run with the currently selected duration (preset or custom).
       beginTimedInterval(now, activeDurationSeconds);
     } else if (left <= 0 && phase === 'running') {
       phase = 'complete';
@@ -96,15 +95,8 @@
   function begin() {
     stopAnimation();
     if (delayedStartEnabled) {
-      if (manuallySetSeconds === null) {
-        phase = 'ready';
-        start.textContent = 'Start';
-        setStatus('Set a custom time first');
-        render(selectedSeconds * 1000);
-        return;
-      }
-      // Capture the manually entered and confirmed value for both the delay and timed run.
-      activeDurationSeconds = manuallySetSeconds;
+      // Use the current selection for both the delay and timed run, including custom values.
+      activeDurationSeconds = selectedSeconds;
       phase = 'prestart';
       remainingMs = activeDurationSeconds * 1000;
       startedAt = performance.now();
@@ -193,8 +185,7 @@
       return;
     }
     input.setCustomValidity('');
-    manuallySetSeconds = Math.round(Number(value) * 1000) / 1000;
-    selectTime(manuallySetSeconds);
+    selectTime(Math.round(Number(value) * 1000) / 1000);
   }, true);
 
   start.addEventListener('click', event => {
