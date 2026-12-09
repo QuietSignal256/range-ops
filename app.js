@@ -11,7 +11,7 @@ document.querySelectorAll('script[src*="par-time"], script[src*="stage-par"]').f
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'Reference tools';
 
-const sections = ['home', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
+const sections = ['home', 'standaloneTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
 
 function show(id) {
   sections.forEach(section => $(section)?.classList.toggle('hidden', section !== id));
@@ -22,6 +22,7 @@ function show(id) {
 $('courses')?.addEventListener('click', () => show('courseList'));
 $('safety')?.addEventListener('click', () => show('safetyView'));
 $('medical')?.addEventListener('click', () => show('medicalView'));
+$('standaloneTimerLink')?.addEventListener('click', event => { event.preventDefault(); show('standaloneTimerScreen'); });
 $('backCourses')?.addEventListener('click', () => show('courseList'));
 $('backStage')?.addEventListener('click', () => show('courseDetail'));
 document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home')));
