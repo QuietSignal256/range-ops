@@ -1,5 +1,10 @@
 const $=id=>document.getElementById(id);
 let courses=[],activeCourse=null,activeStageIndex=0,returnTo='home';
+
+let logoTapCount=0,logoTapReset=null;
+function triggerEasterEgg(){logoTapCount++;clearTimeout(logoTapReset);logoTapReset=setTimeout(()=>{logoTapCount=0},1800);if(logoTapCount>=5){logoTapCount=0;const message=$('easterEggMessage');message.hidden=false;message.classList.add('show');setTimeout(()=>{message.classList.remove('show');message.hidden=true},2600)}}
+$('easterEggTrigger').addEventListener('click',triggerEasterEgg);
+$('easterEggTrigger').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerEasterEgg()}});
 const sections=['home','safetyView','medicalView','courseList','courseDetail','stageDetail','timerView'];
 const TIMER_PRESETS=[{seconds:60,label:'1 Minute (1:00)'},{seconds:35,label:'35 Seconds (0:35)'},{seconds:25,label:'25 Seconds (0:25)'},{seconds:8,label:'8 Seconds (0:08)'},{seconds:5,label:'5 Seconds (0:05)'}];
 function show(id){sections.forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
