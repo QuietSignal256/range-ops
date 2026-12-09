@@ -10,3 +10,89 @@
 
 /* Hidden home-screen Easter egg */
 .mark{cursor:pointer;user-select:none}.mark:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.easter-egg-message{position:fixed;left:50%;bottom:28px;z-index:5;transform:translate(-50%,12px);padding:13px 20px;border:1px solid var(--gold);border-radius:999px;background:#20252b;color:var(--gold);font-weight:800;letter-spacing:.04em;box-shadow:0 8px 30px #0008;opacity:0;transition:opacity .2s,transform .2s}.easter-egg-message.show{opacity:1;transform:translate(-50%,0)}
+
+
+/* Unified timer presentation: display, stage panel, and standalone controls */
+.clock,.stage-clock,.stage-main,.stage-controls{
+  background:linear-gradient(180deg,#20262d 0%,#191e24 100%);
+  border:1px solid #39414a;
+  border-radius:18px;
+  box-shadow:0 12px 30px #0003;
+}
+.clock,.stage-clock{padding:clamp(20px,4vw,30px)}
+.clock #standaloneDisplay,.clock #standaloneTimer,.stage-clock-display{
+  display:block;
+  width:100%;
+  margin:16px auto 8px;
+  padding:12px 8px;
+  border:1px solid #343d46;
+  border-radius:14px;
+  background:#101419;
+  color:#f5f1e7;
+  font-size:clamp(3.2rem,16vw,5.6rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.055em;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+  text-shadow:0 0 22px #c7a45a22;
+}
+.clock>small,.stage-clock>h3{
+  color:var(--gold);
+  letter-spacing:.14em;
+  font-weight:800;
+}
+.clock p,.stage-timer-status{margin:10px 0 14px;min-height:1.2em}
+.timer-presets{gap:8px;margin:20px 0}
+.preset{
+  min-height:48px;
+  border-radius:10px;
+  background:#252c34;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.preset:active{transform:translateY(1px)}
+.timer-controls,.stage-timer-controls,.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:16px;
+}
+.timer-controls button,.stage-timer-controls button,.controls button,
+.timer-start,.timer-stop{
+  min-height:48px;
+  padding:12px 20px;
+  border:1px solid var(--gold);
+  border-radius:11px;
+  background:var(--gold);
+  color:#17191c;
+  font:inherit;
+  font-weight:800;
+}
+.timer-controls .secondary,.stage-timer-controls .secondary{background:#252c34;color:var(--text);border-color:#46505b}
+.stage-layout{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr);gap:14px;margin:20px 0}
+.stage-controls{display:grid;align-content:start;gap:9px;padding:18px}
+.stage-controls label{margin-top:5px;color:var(--gold);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.stage-controls select,.stage-controls input{
+  width:100%;min-height:44px;padding:10px 12px;
+  border:1px solid #424b55;border-radius:9px;
+  background:#11161b;color:var(--text);font:inherit;
+}
+.stage-main{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:18px;min-width:0}
+.stage-targets{min-height:110px;display:grid;place-items:center;border:1px dashed #46505b;border-radius:12px;background:#151a20}
+.stage-main .timer-start{width:100%;min-height:56px;font-size:1rem}
+#timerView .controls button{min-width:90px;background:#252c34;color:var(--text);border-color:#46505b}
+#timerView .timer-stop{display:block;width:100%;margin-top:12px;background:#252c34;color:var(--text);border-color:#46505b}
+.stage-clock .timer-presets{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:520px){
+  .stage-layout{grid-template-columns:1fr}
+  .stage-controls{grid-template-columns:1fr 1fr;column-gap:10px}
+  .stage-controls label{align-self:end}
+  .stage-controls label[for="stageParInput"]{grid-column:1/-1}
+  .stage-controls #stageParInput{grid-column:1/-1}
+  .stage-main{padding:14px}
+  .timer-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stage-clock .timer-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .clock #standaloneDisplay,.clock #standaloneTimer,.stage-clock-display{font-size:clamp(3rem,17vw,4.6rem)}
+  .timer-controls button,.stage-timer-controls button{flex:1;min-width:0}
+}
