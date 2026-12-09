@@ -1,5 +1,4 @@
-// The standalone timer has its own PAR flow: a fixed three-second ready countdown
-// followed by the programmed interval, with an audible signal at both endpoints.
+// Standalone timer enhancements: optional PAR endpoint tones and delayed start.
 (() => {
   const display = document.getElementById('standaloneDisplay');
   const status = document.getElementById('standaloneTimerStatus');
@@ -16,6 +15,7 @@
   let startedAt = 0;
   let frame = 0;
   let parEnabled = false;
+  let delayedStartEnabled = false;
 
   function setStatus(text) {
     status.textContent = text;
@@ -27,8 +27,15 @@
   }
 
   function render(left = remainingMs) {
-    const seconds = Math.ceil(Math.max(0, left) / 1000);
-    display.textContent = parEnabled ? `${seconds}s` : window.formatTime(seconds);
+    const safeLeft = Math.max(0, left);
+    if (phase === 'prestart') {
+      display.textContent = `${Math.ceil(safeLeft / 1000)}s`;
+    } else if (parEnabled) {
+      // Keep fractional PAR durations visible to tenths while retaining exact millisecond timing.
+      display.textContent = `${(Math.ceil(safeLeft / 100) / 10).toFixed(1)}s`;
+    } else {
+      display.textContent = window.formatTime(Math.ceil(safeLeft / 1000));
+    }
   }
 
   function updatePresetSelection(seconds) {
@@ -56,12 +63,12 @@
     render(remainingMs);
   }
 
-  function finishReadyCountdown(now) {
+  function beginTimedInterval(now) {
     phase = 'running';
     remainingMs = selectedSeconds * 1000;
     startedAt = now;
-    setStatus('PAR Time running');
-    playTone();
+    setStatus(parEnabled ? 'PAR Time running' : 'Running');
+    if (parEnabled) playTone();
   }
 
   function draw(now) {
@@ -69,13 +76,13 @@
     render(left);
 
     if (left <= 0 && phase === 'prestart') {
-      finishReadyCountdown(now);
+      beginTimedInterval(now);
     } else if (left <= 0 && phase === 'running') {
       phase = 'complete';
       remainingMs = 0;
       start.textContent = 'Start';
       setStatus('Complete');
-      playTone();
+      if (parEnabled) playTone();
       render(0);
       return;
     }
@@ -85,16 +92,13 @@
 
   function begin() {
     stopAnimation();
-    if (parEnabled) {
+    if (delayedStartEnabled) {
       phase = 'prestart';
       remainingMs = READY_COUNTDOWN_MS;
       startedAt = performance.now();
       setStatus('Get ready');
     } else {
-      phase = 'running';
-      remainingMs = selectedSeconds * 1000;
-      startedAt = performance.now();
-      setStatus('Running');
+      beginTimedInterval(performance.now());
     }
     pausedPhase = null;
     start.textContent = 'Pause';
@@ -121,23 +125,41 @@
     frame = requestAnimationFrame(draw);
   }
 
-  // Capture these events before app.js's generic timer handlers so the standalone
-  // PAR mode and its custom durations are controlled as one consistent timer.
-  presets.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button || !presets.contains(button)) return;
-
-    if (button.hasAttribute('aria-label') && button.getAttribute('aria-label').includes('PAR Time')) {
+  const parButton = presets.querySelector('button[aria-label*="PAR Time"]');
+  if (parButton) {
+    parButton.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
       parEnabled = !parEnabled;
-      button.textContent = `PAR Time: ${parEnabled ? 'On' : 'Off'}`;
-      button.classList.toggle('selected', parEnabled);
-      button.setAttribute('aria-pressed', String(parEnabled));
+      parButton.textContent = `PAR Time: ${parEnabled ? 'On' : 'Off'}`;
+      parButton.classList.toggle('selected', parEnabled);
+      parButton.setAttribute('aria-pressed', String(parEnabled));
       selectTime(selectedSeconds);
-      return;
-    }
+    }, true);
+  }
 
+  const delayedButton = document.createElement('button');
+  delayedButton.type = 'button';
+  delayedButton.className = 'preset';
+  delayedButton.textContent = 'Delayed Start: Off';
+  delayedButton.setAttribute('aria-label', 'Delayed Start');
+  delayedButton.setAttribute('aria-pressed', 'false');
+  presets.append(delayedButton);
+  delayedButton.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    delayedStartEnabled = !delayedStartEnabled;
+    delayedButton.textContent = `Delayed Start: ${delayedStartEnabled ? 'On' : 'Off'}`;
+    delayedButton.classList.toggle('selected', delayedStartEnabled);
+    delayedButton.setAttribute('aria-pressed', String(delayedStartEnabled));
+    selectTime(selectedSeconds);
+  }, true);
+
+  // Handle preset and custom-time selection before the generic timer listeners.
+  presets.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || !presets.contains(button)) return;
+    if (button === parButton || button === delayedButton) return;
     if (button.dataset.seconds) {
       event.preventDefault();
       event.stopImmediatePropagation();
