@@ -1,29 +1,5 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171b20"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
-<title>Range Utility</title></head>
-<body>
-<header><div class="mark">RU</div><div><small>FIELD REFERENCE &amp; TOOLS</small><h1>Range Utility</h1></div><span id="status">Ready</span></header>
-<main>
-<section id="home"><p class="gold">FIREARMS TRAINING REFERENCE</p><h2>Department resources.<br><em>One place.</em></h2>
-<p class="muted">A mobile-friendly course overview and a standalone general-purpose timer.</p>
-<button class="tile" id="courses">▤ <span><b>Qualification Courses</b><small>View course summaries</small></span> ›</button>
-<button class="tile" id="timer">◷ <span><b>Standalone Timer</b><small>General-purpose stopwatch and countdown</small></span> ›</button>
-<div class="note"><b>REFERENCE NOTE</b><p>Use current department policy and instructor direction for official qualification requirements.</p></div></section>
-<section id="courseView" class="hidden"><button class="back">‹ Home</button><h2>Qualification Courses</h2><p class="muted">Course overview and administrative scoring requirements.</p>
-<div class="course-list">
-<article class="course"><div><h3>APOSTC Pistol</h3><span class="course-meta">50 rounds</span></div><strong>70 / 100</strong><small>Minimum qualifying score</small></article>
-<article class="course"><div><h3>Back-up Weapon</h3><span class="course-meta">25 rounds</span></div><strong>72 / 100</strong><small>Minimum qualifying score</small></article>
-<article class="course"><div><h3>Patrol Rifle</h3><span class="course-meta">50 rounds</span></div><strong>90 / 100</strong><small>Minimum qualifying score</small></article>
-<article class="course"><div><h3>Shotgun</h3><span class="course-meta">10 slugs</span></div><strong>70 / 100</strong><small>Minimum qualifying score · 10 points per slug</small></article>
-<article class="course"><div><h3>Shotgun Breaching Skills Checkoff</h3><span class="course-meta">Skills assessment</span></div><strong>GO</strong><small>All listed skills must receive a GO to pass. Refer to current approved department materials for the checkoff.</small></article>
-</div>
-<div class="note"><b>REFERENCE NOTE</b><p>This is a condensed administrative summary, not the official course document. Confirm current requirements with the department training authority.</p></div></section>
-<section id="timerView" class="hidden"><button class="back">‹ Home</button><h2>Standalone Timer</h2>
-<nav><button id="swTab" class="active">Stopwatch</button><button id="cdTab">Countdown</button></nav>
-<div class="clock"><small id="label">ELAPSED TIME</small><div id="display">00:00.0</div><p id="timerStatus">Ready</p><button class="primary" id="start">Start</button><button class="secondary" id="reset">Reset</button>
-<div id="settings" class="hidden"><label>Minutes <input id="mins" type="number" min="0" max="999" value="1"></label><label>Seconds <input id="secs" type="number" min="0" max="59" value="0"></label><button class="secondary" id="set">Set time</button></div></div>
-<p class="muted tiny">This is a general-purpose timer. It is not linked to course stages, firing commands, or firearm-specific cues.</p></section>
-</main><footer>RANGE UTILITY <span>Reference &amp; timer</span></footer>
-<script src="app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171b20"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><title>Range Utility</title></head><body><header><div class="mark">RU</div><div><small>FIELD REFERENCE &amp; TOOLS</small><h1>Range Utility</h1></div><span id="status">Ready</span></header><main>
+<section id="home"><p class="gold">TRAINING REFERENCE</p><h2>Department resources.<br><em>One place.</em></h2><p class="muted">Course reference pages and a standalone general-purpose timer.</p><button class="tile" id="courses">▤ <span><b>Qualification Courses</b><small>Open a course reference page</small></span> ›</button><button class="tile" id="timer">◷ <span><b>Standalone Timer</b><small>Stopwatch and adjustable countdown</small></span> ›</button><div class="note"><b>REFERENCE NOTE</b><p>Use current approved department materials for official qualification requirements.</p></div></section>
+<section id="courseList" class="hidden"><button class="back" data-home>‹ Home</button><h2>Qualification Courses</h2><p class="muted">Select a course to view and edit its stage notes.</p><div id="courseButtons" class="course-list"></div></section>
+<section id="courseDetail" class="hidden"><button class="back" id="backCourses">‹ Courses</button><p class="gold">COURSE REFERENCE</p><h2 id="courseTitle"></h2><p class="muted" id="courseMeta"></p><div class="note"><b>COURSE STANDARD</b><p id="courseStandard"></p></div><div class="section-head"><h3>Stages</h3><button class="secondary" id="addStage">＋ Add stage</button></div><div id="stages" class="course-list"></div><p class="tiny muted">Stage notes are saved in this browser on this device. The timer is separate and must be set manually.</p><button class="tile" id="openTimer">◷ <span><b>Open standalone timer</b><small>Manually set a general countdown</small></span> ›</button></section>
+<section id="timerView" class="hidden"><button class="back" id="backFromTimer">‹ Back</button><h2>Standalone Timer</h2><nav><button id="swTab" class="active">Stopwatch</button><button id="cdTab">Countdown</button></nav><div class="clock"><small id="label">ELAPSED TIME</small><div id="display">00:00.0</div><p id="timerStatus">Ready</p><button class="primary" id="start">Start</button><button class="secondary" id="reset">Reset</button><div id="settings" class="hidden"><label>Minutes <input id="mins" type="number" min="0" max="999" value="1"></label><label>Seconds <input id="secs" type="number" min="0" max="59" value="0"></label><button class="secondary" id="set">Set time</button></div></div><p class="muted tiny">General-purpose timer only. It is not linked to course stages, firing sequences, or firearm-specific cues.</p></section></main><footer>RANGE UTILITY <span>Reference &amp; timer</span></footer><script src="app.js"></script></body></html>
