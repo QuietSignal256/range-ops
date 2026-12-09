@@ -32,6 +32,7 @@
   let deadline = 0;
   let interval = null;
   let running = false;
+  let audioContext = null;
 
   const render = () => { display.textContent = format(remaining); };
   const setStatus = value => { status.textContent = value; };
@@ -42,12 +43,35 @@
     start.disabled = false;
     pause.disabled = true;
   };
+  const tone = () => {
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioContext ||= new AudioContext();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(1400, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.setValueAtTime(0.18, now + 0.98);
+      gain.gain.linearRampToValueAtTime(0, now + 1);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 1);
+    } catch (_) {
+      // Timer operation must remain available if audio is unsupported or blocked.
+    }
+  };
   const tick = () => {
     remaining = Math.max(0, (deadline - Date.now()) / 1000);
     render();
     if (remaining <= 0) {
       stop();
       setStatus("COMPLETE");
+      tone();
     }
   };
   const resetTimer = () => {
@@ -73,6 +97,13 @@
       }
       remaining = seconds;
     }
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) {
+        audioContext ||= new AudioContext();
+        if (audioContext.state === "suspended") audioContext.resume();
+      }
+    } catch (_) { /* Audio is optional. */ }
     deadline = Date.now() + remaining * 1000;
     running = true;
     start.disabled = true;
