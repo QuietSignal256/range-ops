@@ -38,6 +38,9 @@
   font-size: 1.1rem;
   line-height: 1.7;
 }
+#stageDetail > .note p#stageDescriptionDisplay {
+  white-space: pre-line;
+}
 #stageDetail > .back,
 #stageDetail .stage-navigation button {
   font-size: 1rem;
