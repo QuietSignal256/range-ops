@@ -12,14 +12,20 @@
   const reset = root.querySelector("[data-timer-reset]");
   if (![display, input, status, start, pause, reset].every(Boolean)) return;
 
+  // Match Dry Fire Timer: whole seconds or seconds.hundredths.
   const parse = value => {
-    const match = String(value).trim().match(/^(\d{1,3}):(\d{2})$/);
-    if (!match || Number(match[2]) > 59) return null;
-    return Number(match[1]) * 60 + Number(match[2]);
+    const text = String(value).trim();
+    if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(text)) return null;
+    const seconds = Number(text);
+    return Number.isFinite(seconds) && seconds > 0 && seconds <= 999.99
+      ? seconds
+      : null;
   };
   const format = value => {
-    const total = Math.max(0, Math.ceil(value));
-    return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+    const hundredths = Math.max(0, Math.ceil(value * 100));
+    const seconds = Math.floor(hundredths / 100);
+    const fraction = hundredths % 100;
+    return `${String(seconds).padStart(2, "0")}.${String(fraction).padStart(2, "0")}`;
   };
 
   let remaining = parse(input.value) ?? 60;
@@ -47,8 +53,8 @@
   const resetTimer = () => {
     stop();
     const seconds = parse(input.value);
-    if (seconds === null || seconds <= 0) {
-      setStatus("USE MM:SS");
+    if (seconds === null) {
+      setStatus("ENTER SECONDS");
       return;
     }
     remaining = seconds;
@@ -61,7 +67,7 @@
     if (running) return;
     if (remaining <= 0) {
       const seconds = parse(input.value);
-      if (seconds === null || seconds <= 0) {
+      if (seconds === null) {
         setStatus("SET DURATION");
         return;
       }
@@ -72,7 +78,7 @@
     start.disabled = true;
     pause.disabled = false;
     setStatus("RUNNING");
-    interval = window.setInterval(tick, 100);
+    interval = window.setInterval(tick, 10);
     tick();
   });
   pause.addEventListener("click", () => {
