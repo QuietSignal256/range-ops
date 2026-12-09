@@ -24,7 +24,24 @@
   }
 
   function playTone() {
-    if (typeof window.playCompletionBeep === 'function') window.playCompletionBeep();
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const context = new AudioContext();
+      if (context.state === 'suspended') context.resume();
+      const now = context.currentTime;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(1500, now);
+      gain.gain.setValueAtTime(0.3, now);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.3);
+    } catch (error) {
+      console.warn('PAR Time beep could not play', error);
+    }
   }
 
   function render(left = remainingMs) {
@@ -156,7 +173,7 @@
   delayedButton.setAttribute('aria-pressed', 'false');
   presets.append(delayedButton);
   delayedButton.addEventListener('click', event => {
-    event.preventDefault();
+    event.preventEvent();
     event.stopImmediatePropagation();
     delayedStartEnabled = !delayedStartEnabled;
     delayedButton.textContent = `Delayed Start: ${delayedStartEnabled ? 'On' : 'Off'}`;
