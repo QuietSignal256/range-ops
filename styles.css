@@ -96,3 +96,19 @@
   .clock #standaloneDisplay,.clock #standaloneTimer,.stage-clock-display{font-size:clamp(3rem,17vw,4.6rem)}
   .timer-controls button,.stage-timer-controls button{flex:1;min-width:0}
 }
+
+
+/* Timer workspace redesign: visual-only shell */
+.timer-concept{display:none;max-width:720px;margin:0 auto;padding:25px 18px 40px}
+.timer-concept:target{display:block}
+.timer-preview-card{margin:22px 0;padding:clamp(18px,4vw,28px);border:1px solid #39414a;border-radius:20px;background:linear-gradient(160deg,#222a32,#171c22);box-shadow:0 16px 38px #0004}
+.timer-preview-top,.timer-preview-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.12em}
+.preview-status{color:var(--gold)}
+.timer-preview-display{margin:20px 0 8px;padding:24px 10px;border:1px solid #343d46;border-radius:15px;background:#101419;color:#f5f1e7;text-align:center;font-size:clamp(4rem,19vw,6rem);font-weight:850;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.06em}
+.timer-preview-caption{text-align:center;color:#89939d;font-size:.65rem;letter-spacing:.18em}
+.timer-preview-controls{display:grid;grid-template-columns:.7fr .7fr 1.6fr;gap:10px;margin:24px 0}
+.timer-preview-controls button{min-height:52px;border:1px solid #46505b;border-radius:11px;background:#252c34;color:#8d969f;font:inherit;font-weight:800;opacity:.65}
+.timer-preview-controls button:last-child{border-color:#8d7545;background:#8d7545;color:#17191c}
+.timer-preview-footer{padding-top:17px;border-top:1px solid #39414a}
+#timerView,#stageDetail .stage-layout{display:none!important}
+@media(max-width:420px){.timer-concept{padding:18px 12px 30px}.timer-preview-card{padding:16px}.timer-preview-controls{gap:7px}}
