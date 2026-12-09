@@ -76,3 +76,10 @@
     min-width: 0;
   }
 }
+
+/* Standalone timer page title */
+.dry-fire-page-title {
+  margin: 18px 0 10px;
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  line-height: 1.1;
+}
