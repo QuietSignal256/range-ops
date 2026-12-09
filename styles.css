@@ -116,3 +116,9 @@
 
 /* Preserve intentional line breaks in stage briefing text */
 #stageDescriptionDisplay{white-space:pre-line}
+
+/* Improve readability across all qualification stage briefings */
+#stageDescriptionDisplay{
+  font-size:1.08rem;
+  line-height:1.75;
+}
