@@ -1,9 +1,17 @@
 const $=id=>document.getElementById(id);
 let courses=[],activeCourse=null,returnTo='home';
-const sections=['home','courseList','courseDetail','stageDetail','timerView'];
+const sections=['home','safetyView','medicalView','courseList','courseDetail','stageDetail','timerView'];
 const TIMER_PRESETS=[{seconds:60,label:'1 Minute (1:00)'},{seconds:35,label:'35 Seconds (0:35)'},{seconds:25,label:'25 Seconds (0:25)'},{seconds:8,label:'8 Seconds (0:08)'},{seconds:5,label:'5 Seconds (0:05)'}];
 function show(id){sections.forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 $('courses').addEventListener('click',()=>show('courseList'));
+$('safety').addEventListener('click',()=>show('safetyView'));
+$('medical').addEventListener('click',()=>show('medicalView'));
+document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',()=>show('home')));
+const medicalChecks=[...document.querySelectorAll('[data-med-check]')];
+function updateMedicalProgress(){const done=medicalChecks.filter(check=>check.checked).length;const total=medicalChecks.length;$('medicalProgress').textContent=`${done} of ${total} items verified`;$('medicalStatus').textContent=done===total?'Checklist complete':'In progress';$('medicalProgressBar').style.width=`${total?done/total*100:0}%`;}
+medicalChecks.forEach(check=>check.addEventListener('change',updateMedicalProgress));
+$('newMedicalBriefing').addEventListener('click',()=>{if(!window.confirm('Start a new medical briefing? This clears all entered information and checklist marks.'))return;document.querySelectorAll('#medicalView input:not([type=checkbox]),#medicalView textarea').forEach(field=>field.value='');medicalChecks.forEach(check=>check.checked=false);updateMedicalProgress();window.scrollTo(0,0);});
+updateMedicalProgress();
 $('timer').addEventListener('click',()=>{returnTo='home';show('timerView')});
 document.querySelector('[data-home]').addEventListener('click',()=>show('home'));
 $('backCourses').addEventListener('click',()=>show('courseList'));
