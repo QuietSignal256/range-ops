@@ -19,7 +19,7 @@
       },
       {
         "title": "Stage 4- 15-7 Yards",
-        "description": "With pistol holstered, on start signal, move to the 7, draw and fire 3 rounds within 8 seconds. Reholster."
+        "description": "With pistol holstered, on start signal, move to the 7, draw and fire 2 rounds within 8 seconds. Reholster."
       },
       {
         "title": "Stage 5- 7 Yards",
@@ -38,16 +38,16 @@
     "standard": "Minimum qualifying score: 72 / 100",
     "stages": [
       {
-        "title": "Stage 1",
-        "description": ""
+        "title": "Stage 1- 5 Yards",
+        "description": "On command, fire 5 rounds STRONG HAND ONLY, transition to SUPPORT HAND ONLY and fire 5 rounds. No Par time."
       },
       {
-        "title": "Stage 2",
-        "description": ""
+        "title": "Stage 2- 7 Yards",
+        "description": "On each command, fire 2 rounds from low ready, two handed grip. 5 repititions. No Par time."
       },
       {
-        "title": "Stage 3",
-        "description": ""
+        "title": "Stage 3- 15 Yards",
+        "description": "On command, fire 5 rounds, two handed grip. No Par time."
       }
     ]
   },
@@ -58,24 +58,24 @@
     "standard": "Minimum qualifying score: 90 / 100",
     "stages": [
       {
-        "title": "Stage 1",
-        "description": ""
+        "title": "Stage 1- 50 Yards",
+        "description": "Start in the low ready position. On command, fire 4 rounds STANDING, 4 rounds KNEELING, 4 rounds PRONE, 4 rounds KNEELING, 4 rounds STANDING. Par time 1 minute."
       },
       {
-        "title": "Stage 2",
-        "description": ""
+        "title": "Stage 2- 25 Yards",
+        "description": "Start in the low ready position. On command, fire 5 rounds- reload- fire 5 rounds. Par time 15 seconds."
       },
       {
-        "title": "Stage 3",
-        "description": ""
+        "title": "Stage 3- 15 Yards",
+        "description": "Start with rifle on the support side in the low ready positin. On command, fire 5 rounds. Par time 6 seconds."
       },
       {
-        "title": "Stage 4",
-        "description": ""
+        "title": "Stage 4- 7 Yards",
+        "description": "String A:Start with rifle in the check down position. On command, fire 5 rounds. Par time 5 seconds. String B: Start with rifle in the low ready position. On command, fire 5 rounds. Par Time 4 seconds."
       },
       {
-        "title": "Stage 5",
-        "description": ""
+        "title": "Stage 5- 5 Yards",
+        "description": "Start with rifle in check down position. On command, fire 5 rounds. Par time 3 seconds."
       },
       {
         "title": "Stage 6",
@@ -90,20 +90,20 @@
     "standard": "Minimum qualifying score: 70 / 100 · 10 points per slug",
     "stages": [
       {
-        "title": "Stage 1",
-        "description": ""
+        "title": "Stage 1- 50 Yards",
+        "description": "On command, load 4 slugs and fire 2 STANDING and 2 KNEELING. Par time 35 seconds."
       },
       {
-        "title": "Stage 2",
-        "description": ""
+        "title": "Stage 2- 25 Yards",
+        "description": "On command, combat load 1 and assembly load 2, then fire 1 round. Par time 25 seconds."
       },
       {
-        "title": "Stage 3",
-        "description": ""
+        "title": "Stage 3- 25 Yards",
+        "description": "On the MOVE command, begin walking forward. On FIRE command, fire 2 rounds while moving. Par time 10 seconds. "
       },
       {
-        "title": "Stage 4",
-        "description": ""
+        "title": "Stage 4- 7 Yards",
+        "description": "On command, load and fire 3 rounds. Par time 15 seconds."
       }
     ]
   }
