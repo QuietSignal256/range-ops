@@ -13,9 +13,12 @@
 - Do not change qualification content, stage briefings, scoring standards, or `stages.json` when working on timer layout or general timer presentation.
 - Do not alter the charcoal-and-gold visual identity, typography, spacing, or existing page layouts outside the requested scope.
 - Do not remove, rename, or repurpose existing files, IDs, classes, data attributes, or public interfaces without first explaining why and obtaining approval.
-- Keep standalone-timer presentation separate from stage-timer presentation. A change to one must not unintentionally change the other.
-- Keep timer-specific styling scoped to timer-specific selectors; avoid broad global CSS selectors.
-- Keep general-purpose timer code independent from qualification/course data and navigation code.
+- Keep the standalone timer in `standalone-timer.js` and the stage-page timer in `stage-timer.js`. A change to one must not unintentionally change the other.
+- Keep timer-only presentation rules in `timer-styles.css`, scoped beneath `[data-standalone-countdown]` or `[data-stage-countdown]`.
+- Do not put timer-specific rules in `styles.css` or timer logic in `app.js`.
+- Keep both timer scripts independent from qualification/course data and navigation code. They must not share mutable state.
+- Keep the standalone timer accessible only from its home-screen tile. Keep the stage timer immediately below the stage briefing on stage-detail pages.
+- Preserve the existing timer controls and general-purpose countdown behavior unless the task explicitly requests a change.
 
 ## Safety and feature boundaries
 - Treat timers in this project as general-purpose elapsed/countdown utilities only.
