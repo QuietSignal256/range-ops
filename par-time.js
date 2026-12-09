@@ -9,6 +9,7 @@
 
   let selectedSeconds = 60;
   let manuallySetSeconds = null;
+  let activeDurationSeconds = selectedSeconds;
   let remainingMs = selectedSeconds * 1000;
   let phase = 'ready';
   let pausedPhase = null;
@@ -63,9 +64,10 @@
     render(remainingMs);
   }
 
-  function beginTimedInterval(now) {
+  function beginTimedInterval(now, durationSeconds = activeDurationSeconds) {
     phase = 'running';
-    remainingMs = selectedSeconds * 1000;
+    activeDurationSeconds = durationSeconds;
+    remainingMs = durationSeconds * 1000;
     startedAt = now;
     setStatus(parEnabled ? 'PAR Time running' : 'Running');
     if (parEnabled) playTone();
@@ -76,7 +78,8 @@
     render(left);
 
     if (left <= 0 && phase === 'prestart') {
-      beginTimedInterval(now);
+      // Start the run using the same explicitly set manual duration as the delay.
+      beginTimedInterval(now, activeDurationSeconds);
     } else if (left <= 0 && phase === 'running') {
       phase = 'complete';
       remainingMs = 0;
@@ -100,13 +103,15 @@
         render(selectedSeconds * 1000);
         return;
       }
+      // Capture the manually entered and confirmed value for both the delay and timed run.
+      activeDurationSeconds = manuallySetSeconds;
       phase = 'prestart';
-      // Delayed start uses only the value explicitly entered and set in the custom-time form.
-      remainingMs = manuallySetSeconds * 1000;
+      remainingMs = activeDurationSeconds * 1000;
       startedAt = performance.now();
       setStatus('Get ready');
     } else {
-      beginTimedInterval(performance.now());
+      activeDurationSeconds = selectedSeconds;
+      beginTimedInterval(performance.now(), activeDurationSeconds);
     }
     pausedPhase = null;
     start.textContent = 'Pause';
