@@ -7,7 +7,6 @@
   const reset = document.getElementById('standaloneTimerReset');
   if (!display || !status || !presets || !start || !reset) return;
 
-  const READY_COUNTDOWN_MS = 3000;
   let selectedSeconds = 60;
   let remainingMs = selectedSeconds * 1000;
   let phase = 'ready';
@@ -94,7 +93,8 @@
     stopAnimation();
     if (delayedStartEnabled) {
       phase = 'prestart';
-      remainingMs = READY_COUNTDOWN_MS;
+      // Use the manually selected duration for the delayed-start countdown.
+      remainingMs = selectedSeconds * 1000;
       startedAt = performance.now();
       setStatus('Get ready');
     } else {
