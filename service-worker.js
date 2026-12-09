@@ -1,5 +1,5 @@
-const CACHE='range-utility-v25';
-const FILES=['./','./index.html','./styles.css','./app.js','./par-time.js','./stage-par.js','./stages.json','./manifest.webmanifest','./icons/icon-192.svg','./icons/icon-512.svg'];
+const CACHE='range-utility-v26';
+const FILES=['./','./index.html','./styles.css','./app.js','./stages.json','./manifest.webmanifest','./icons/icon-192.svg','./icons/icon-512.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
   self.skipWaiting();
