@@ -90,11 +90,6 @@
         "title": "Stage 5- 5 Yards",
         "description": "Start with rifle in check down position. On command, fire 5 rounds. Par time 3 seconds.",
         "parSeconds": 3
-      },
-      {
-        "title": "Stage 6",
-        "description": "",
-        "parSeconds": null
       }
     ]
   },
