@@ -3,9 +3,15 @@ const $ = id => document.getElementById(id);
 let courses = [];
 let activeCourse = null;
 let activeStageIndex = 0;
-let returnTo = 'home';
 
-const sections = ['home', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'timerView'];
+// Remove legacy timer markup so the application starts without timer screens or controls.
+['timer', 'timerConcept', 'timerView'].forEach(id => $(id)?.remove());
+document.querySelectorAll('.stage-layout, [data-timer]').forEach(element => element.remove());
+document.querySelectorAll('script[src*="par-time"], script[src*="stage-par"]').forEach(script => script.remove());
+const footerLabel = document.querySelector('footer span');
+if (footerLabel) footerLabel.textContent = 'Reference tools';
+
+const sections = ['home', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
 
 function show(id) {
   sections.forEach(section => $(section)?.classList.toggle('hidden', section !== id));
@@ -16,11 +22,8 @@ function show(id) {
 $('courses')?.addEventListener('click', () => show('courseList'));
 $('safety')?.addEventListener('click', () => show('safetyView'));
 $('medical')?.addEventListener('click', () => show('medicalView'));
-$('timer')?.addEventListener('click', () => { returnTo = 'home'; show('timerView'); });
 $('backCourses')?.addEventListener('click', () => show('courseList'));
-$('backFromTimer')?.addEventListener('click', () => show(returnTo));
 $('backStage')?.addEventListener('click', () => show('courseDetail'));
-$('openTimer')?.addEventListener('click', () => { returnTo = 'courseDetail'; show('timerView'); });
 document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home')));
 
 // Easter egg
@@ -128,7 +131,7 @@ function renderStages() {
     const title = document.createElement('b');
     title.textContent = item.title || `Stage ${index + 1}`;
     const small = document.createElement('small');
-    small.textContent = Number.isFinite(item.parSeconds) ? `PAR: ${item.parSeconds} seconds` : 'No PAR time';
+    small.textContent = 'Open stage briefing';
     span.append(title, small);
     button.append(makeTileIcon('stage'), span);
     button.append(document.createTextNode(' ›'));
@@ -141,15 +144,6 @@ function openStage(item, index) {
   activeStageIndex = index;
   if ($('stageHeading')) $('stageHeading').textContent = item.title || `Stage ${index + 1}`;
   if ($('stageDescriptionDisplay')) $('stageDescriptionDisplay').textContent = item.description || 'Briefing details have not been added.';
-
-  const round = $('stageRoundSelect');
-  const target = $('stageTargetSelect');
-  const par = $('stageParInput');
-  if (round) round.value = '1';
-  if (target) target.value = '1';
-  if (par) par.value = Number.isFinite(item.parSeconds) ? String(item.parSeconds) : '';
-
-  if (window.__stageTimerSet) window.__stageTimerSet(Number.isFinite(item.parSeconds) ? item.parSeconds : 60);
   updateStageNavigation();
   show('stageDetail');
 }
@@ -181,353 +175,6 @@ async function loadCourseData() {
   }
 }
 loadCourseData();
-
-// Shared timer utilities
-window.formatTime = function formatTime(seconds) {
-  const whole = Math.max(0, Math.ceil(seconds));
-  return String(Math.floor(whole / 60)).padStart(2, '0') + ':' + String(whole % 60).padStart(2, '0');
-};
-
-let sharedAudioContext = null;
-function playTone(duration = 0.3, frequency = 1500) {
-  try {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    sharedAudioContext ||= new AudioContext();
-    if (sharedAudioContext.state === 'suspended') sharedAudioContext.resume();
-    const now = sharedAudioContext.currentTime;
-    const oscillator = sharedAudioContext.createOscillator();
-    const gain = sharedAudioContext.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(frequency, now);
-    gain.gain.setValueAtTime(0.3, now);
-    oscillator.connect(gain);
-    gain.connect(sharedAudioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration);
-  } catch (_) {}
-}
-
-function setupTimer(config) {
-  let display = config.display;
-  let status = config.status;
-  let presets = config.presets;
-  let start = config.start;
-  let reset = config.reset;
-
-  if (!display) display = $(config.displayId);
-  if (!status) status = $(config.statusId);
-  if (!presets) presets = $(config.presetsId);
-  if (!start) start = $(config.startId);
-  if (!reset) reset = $(config.resetId);
-  if (!display || !presets || !start || !reset) return null;
-  if (!status) {
-    status = document.createElement('p');
-    status.id = config.statusId || `${config.key}Status`;
-    status.className = 'timer-status';
-    display.insertAdjacentElement('afterend', status);
-  }
-
-  const presetValues = config.presetValues || [60, 35, 25, 15, 10, 8, 6, 5, 4, 3];
-  presetValues.forEach(seconds => {
-    if (!presets.querySelector(`button[data-seconds="${seconds}"]`)) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'preset';
-      button.dataset.seconds = String(seconds);
-      button.textContent = window.formatTime(seconds);
-      button.setAttribute('aria-pressed', 'false');
-      presets.append(button);
-    }
-  });
-
-  let selectedSeconds = config.initialSeconds || 60;
-  let remainingMs = selectedSeconds * 1000;
-  let startedAt = 0;
-  let frame = 0;
-  let phase = 'ready';
-  let pausedPhase = null;
-  let parEnabled = false;
-  let delayedEnabled = false;
-
-  function setStatus(text) {
-    status.textContent = text;
-    status.dataset.state = text.toLowerCase();
-  }
-
-  function render(left = remainingMs) {
-    const safeLeft = Math.max(0, left);
-    if (phase === 'prestart') {
-      display.textContent = `${Math.ceil(safeLeft / 1000)}s`;
-    } else if (!Number.isInteger(selectedSeconds) || selectedSeconds % 1 !== 0) {
-      const hundredths = Math.ceil(safeLeft / 10);
-      const seconds = Math.floor(hundredths / 100);
-      display.textContent = `${window.formatTime(seconds)}.${String(hundredths % 100).padStart(2, '0')}`;
-    } else if (config.allowPar && parEnabled) {
-      display.textContent = `${(Math.ceil(safeLeft / 100) / 10).toFixed(1)}s`;
-    } else {
-      display.textContent = window.formatTime(safeLeft / 1000);
-    }
-  }
-
-  function stopFrame() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-  }
-
-  function select(seconds) {
-    stopFrame();
-    selectedSeconds = Math.round(Number(seconds) * 100) / 100;
-    remainingMs = selectedSeconds * 1000;
-    startedAt = 0;
-    phase = 'ready';
-    pausedPhase = null;
-    start.textContent = 'Start';
-    setStatus('Ready');
-    presets.querySelectorAll('[data-seconds]').forEach(button => {
-      const selected = Number(button.dataset.seconds) === selectedSeconds;
-      button.classList.toggle('selected', selected);
-      button.setAttribute('aria-pressed', String(selected));
-    });
-    render();
-  }
-
-  function ensurePreset(seconds) {
-    let button = presets.querySelector(`button[data-seconds="${Number(seconds)}"]`);
-    if (!button) {
-      button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'preset';
-      button.dataset.seconds = String(Number(seconds));
-      button.textContent = window.formatTime(seconds);
-      button.setAttribute('aria-pressed', 'false');
-      presets.append(button);
-    }
-    return button;
-  }
-
-  function beginTimed(now) {
-    phase = 'running';
-    remainingMs = selectedSeconds * 1000;
-    startedAt = now;
-    setStatus(config.allowPar && parEnabled ? 'PAR Time running' : 'Running');
-    if (config.allowPar && parEnabled) playTone();
-  }
-
-  function draw(now) {
-    const left = Math.max(0, remainingMs - (now - startedAt));
-    render(left);
-
-    if (left <= 0) {
-      if (phase === 'prestart') {
-        beginTimed(now);
-        frame = requestAnimationFrame(draw);
-        return;
-      }
-      if (phase === 'running') {
-        phase = 'complete';
-        remainingMs = 0;
-        start.textContent = 'Start';
-        setStatus('Complete');
-        render(0);
-        playTone();
-        return;
-      }
-    }
-
-    if (phase === 'running' || phase === 'prestart') frame = requestAnimationFrame(draw);
-  }
-
-  presets.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button || !presets.contains(button)) return;
-
-    if (button.dataset.seconds) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      select(Number(button.dataset.seconds));
-      return;
-    }
-
-    if (config.allowPar) {
-      const label = (button.getAttribute('aria-label') || button.textContent || '').toLowerCase();
-      if (label.includes('par time')) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        parEnabled = !parEnabled;
-        button.textContent = `PAR Time: ${parEnabled ? 'On' : 'Off'}`;
-        button.classList.toggle('selected', parEnabled);
-        button.setAttribute('aria-pressed', String(parEnabled));
-        select(selectedSeconds);
-        return;
-      }
-    }
-
-    if (config.allowDelayed) {
-      const label = (button.getAttribute('aria-label') || button.textContent || '').toLowerCase();
-      if (label.includes('delayed')) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        delayedEnabled = !delayedEnabled;
-        button.textContent = `Delayed Start: ${delayedEnabled ? 'On' : 'Off'}`;
-        button.classList.toggle('selected', delayedEnabled);
-        button.setAttribute('aria-pressed', String(delayedEnabled));
-        select(selectedSeconds);
-      }
-    }
-  }, true);
-
-  if (config.allowPar && !presets.querySelector('[aria-label*="PAR Time" i]')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'preset';
-    button.setAttribute('aria-label', 'PAR Time');
-    button.setAttribute('aria-pressed', 'false');
-    button.textContent = 'PAR Time: Off';
-    presets.append(button);
-  }
-
-  if (config.allowDelayed && !presets.querySelector('[aria-label="Delayed Start"]')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'preset';
-    button.setAttribute('aria-label', 'Delayed Start');
-    button.setAttribute('aria-pressed', 'false');
-    button.textContent = 'Delayed Start: Off';
-    presets.append(button);
-  }
-
-  if (config.allowCustom) {
-    let form = presets.nextElementSibling;
-    if (!form || form.tagName !== 'FORM') {
-      form = document.createElement('form');
-      form.setAttribute('aria-label', 'Enter a custom timer duration');
-      form.style.cssText = 'display:flex;flex-wrap:wrap;align-items:end;justify-content:center;gap:8px;margin:12px 0';
-      const field = document.createElement('div');
-      field.style.cssText = 'display:grid;gap:5px;min-width:180px;text-align:left';
-      const label = document.createElement('label');
-      label.textContent = 'Custom time (seconds)';
-      label.htmlFor = `${display.id}-custom-time`;
-      const input = document.createElement('input');
-      input.id = `${display.id}-custom-time`;
-      input.type = 'text';
-      input.inputMode = 'decimal';
-      input.placeholder = '0.00';
-      const setButton = document.createElement('button');
-      setButton.type = 'submit';
-      setButton.className = 'secondary';
-      setButton.textContent = 'Set time';
-      field.append(label, input);
-      form.append(field, setButton);
-      presets.insertAdjacentElement('afterend', form);
-    }
-    const input = form.querySelector('input');
-    if (input) {
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        const value = input.value.trim();
-        if (!/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value) <= 0) {
-          input.setCustomValidity('Enter a positive time in seconds, with no more than two decimal places.');
-          input.reportValidity();
-          return;
-        }
-        input.setCustomValidity('');
-        select(Math.round(Number(value) * 100) / 100);
-      }, true);
-      input.addEventListener('input', () => input.setCustomValidity(''));
-    }
-  }
-
-  start.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    if (phase === 'running' || phase === 'prestart') {
-      remainingMs = Math.max(0, remainingMs - (performance.now() - startedAt));
-      pausedPhase = phase;
-      phase = 'paused';
-      stopFrame();
-      start.textContent = 'Resume';
-      setStatus('Paused');
-      render();
-      return;
-    }
-
-    if (phase === 'paused') {
-      phase = pausedPhase;
-      pausedPhase = null;
-      startedAt = performance.now();
-      start.textContent = 'Pause';
-      setStatus(phase === 'prestart' ? 'Get ready' : (config.allowPar && parEnabled ? 'PAR Time running' : 'Running'));
-      frame = requestAnimationFrame(draw);
-      return;
-    }
-
-    stopFrame();
-    if (config.allowDelayed && delayedEnabled) {
-      phase = 'prestart';
-      remainingMs = 3000;
-      startedAt = performance.now();
-      setStatus('Get ready');
-    } else {
-      beginTimed(performance.now());
-    }
-    pausedPhase = null;
-    start.textContent = 'Pause';
-    render();
-    frame = requestAnimationFrame(draw);
-  }, true);
-
-  reset.addEventListener('click', event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    select(selectedSeconds);
-  }, true);
-
-  select(selectedSeconds);
-
-  return {
-    select,
-    ensurePreset,
-    reset: () => select(selectedSeconds)
-  };
-}
-
-// Standalone timer
-const standalone = setupTimer({
-  key: 'standalone',
-  displayId: 'standaloneDisplay',
-  statusId: 'standaloneTimerStatus',
-  presetsId: 'standalonePresets',
-  startId: 'standaloneTimerStart',
-  resetId: 'standaloneTimerReset',
-  allowPar: true,
-  allowDelayed: true,
-  allowCustom: true,
-  initialSeconds: 60
-});
-
-// Stage timer
-const stage = setupTimer({
-  key: 'stage',
-  displayId: 'stageClockDisplay',
-  statusId: 'stageTimerStatus',
-  presetsId: 'stagePresets',
-  startId: 'stageTimerStart',
-  resetId: 'stageTimerReset',
-  allowPar: false,
-  allowDelayed: false,
-  allowCustom: false,
-  initialSeconds: 60
-});
-
-if (stage) {
-  window.__stageTimerSet = seconds => {
-    stage.ensurePreset(seconds);
-    stage.select(seconds);
-  };
-}
 
 // Service worker
 if ('serviceWorker' in navigator) {
