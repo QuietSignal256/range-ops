@@ -173,7 +173,7 @@
   delayedButton.setAttribute('aria-pressed', 'false');
   presets.append(delayedButton);
   delayedButton.addEventListener('click', event => {
-    event.preventEvent();
+    event.preventDefault();
     event.stopImmediatePropagation();
     delayedStartEnabled = !delayedStartEnabled;
     delayedButton.textContent = `Delayed Start: ${delayedStartEnabled ? 'On' : 'Off'}`;
