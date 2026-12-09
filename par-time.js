@@ -7,6 +7,7 @@
   const reset = document.getElementById('standaloneTimerReset');
   if (!display || !status || !presets || !start || !reset) return;
 
+  const DELAYED_START_SECONDS = 3;
   let selectedSeconds = 60;
   let activeDurationSeconds = selectedSeconds;
   let remainingMs = selectedSeconds * 1000;
@@ -83,14 +84,14 @@
     render(left);
 
     if (left <= 0 && phase === 'prestart') {
-      // Begin the run with the currently selected duration (preset or custom).
+      // The fixed 3-second delayed-start countdown is silent; begin the selected timer now.
       beginTimedInterval(now, activeDurationSeconds);
     } else if (left <= 0 && phase === 'running') {
       phase = 'complete';
       remainingMs = 0;
       start.textContent = 'Start';
       setStatus('Complete');
-      if (parEnabled) playTone();
+      playTone();
       render(0);
       return;
     }
@@ -100,15 +101,13 @@
 
   function begin() {
     stopAnimation();
+    activeDurationSeconds = selectedSeconds;
     if (delayedStartEnabled) {
-      // Use the current selection for both the delay and timed run, including custom values.
-      activeDurationSeconds = selectedSeconds;
       phase = 'prestart';
-      remainingMs = activeDurationSeconds * 1000;
+      remainingMs = DELAYED_START_SECONDS * 1000;
       startedAt = performance.now();
       setStatus('Get ready');
     } else {
-      activeDurationSeconds = selectedSeconds;
       beginTimedInterval(performance.now(), activeDurationSeconds);
     }
     pausedPhase = null;
