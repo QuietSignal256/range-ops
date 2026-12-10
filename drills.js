@@ -120,5 +120,21 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     safety: 'Obey all applicable range safety rules and commands.',
     notes: 'Developed by Matt Pranka (X-Ray Alpha). Designed to induce tension so the shooter learns to stay relaxed and eye-led on the transition.',
     resultLog: 'hf'
+  },
+  {
+    id: 'builtin-four-aces',
+    sourceId: 'four-aces',
+    name: 'Four Aces',
+    category: 'Foundationals',
+    focus: 'Draw speed, controlled pairs, and reload speed under time pressure.',
+    setupTargets: 'One USPSA/IPSC/IDPA target (A-zone). Common distances: 5\u20137 yards (also run at 3 or 10).',
+    roundGear: '4 rounds total (2 + 2) plus a spare magazine.',
+    startPosition: 'Holstered (open or concealment).',
+    procedure: 'On the buzzer: draw.\n\nFire 2 rounds into the A-zone.\n\nReload.\n\nFire 2 more rounds into the A-zone.',
+    scoringPar: 'Typical goals (A-zone hits): ~2.2 s at 3 yd, ~2.3 s at 5 yd, ~2.5 s at 7 yd. Solid ~2.5\u20132.6 s; strong ~2.2 s; elite under ~2.0 s.',
+    safety: 'Obey all applicable range safety rules and commands.',
+    notes: 'Also called Double\u2013Reload\u2013Double. Low round count drill for draw, pairs, and reload work. Common in practical shooting practice.',
+    hideHitFactor: true,
+    resultLog: 'time'
   }
 ];

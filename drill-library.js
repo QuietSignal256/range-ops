@@ -95,9 +95,15 @@
   }
 
   function normalizeLogType(item) {
-    if (item.resultLog === 'hf' || item.resultLog === 'go') return item.resultLog;
+    if (item.resultLog === 'hf' || item.resultLog === 'go' || item.resultLog === 'time') return item.resultLog;
     if (item.resultLog === true) return 'go';
     return null;
+  }
+
+  function emptyRow(type) {
+    if (type === 'hf') return { date: todayISO(), hf: '' };
+    if (type === 'time') return { date: todayISO(), time: '' };
+    return { name: '', result: '' };
   }
 
   function buildResultLog(item) {
@@ -108,21 +114,21 @@
     section.className = 'drill-detail-block drill-result-log';
 
     const heading = document.createElement('h3');
-    heading.textContent = 'Results Log';
+    heading.textContent = type === 'time' ? 'Timer Log' : 'Results Log';
     section.append(heading);
 
     const note = document.createElement('p');
     note.className = 'tiny muted';
-    note.textContent = type === 'hf'
-      ? 'Record date and hit factor. Data stays on this device only.'
-      : 'Record each shooter. Data stays on this device only.';
+    if (type === 'hf') note.textContent = 'Record date and hit factor. Data stays on this device only.';
+    else if (type === 'time') note.textContent = 'Record date and time (seconds). Data stays on this device only.';
+    else note.textContent = 'Record each shooter. Data stays on this device only.';
     section.append(note);
 
     const table = document.createElement('table');
     table.className = 'drill-go-table';
-    table.innerHTML = type === 'hf'
-      ? '<thead><tr><th>Date</th><th>HF Score</th><th></th></tr></thead>'
-      : '<thead><tr><th>Name</th><th>Result</th><th></th></tr></thead>';
+    if (type === 'hf') table.innerHTML = '<thead><tr><th>Date</th><th>HF Score</th><th></th></tr></thead>';
+    else if (type === 'time') table.innerHTML = '<thead><tr><th>Date</th><th>Time (s)</th><th></th></tr></thead>';
+    else table.innerHTML = '<thead><tr><th>Name</th><th>Result</th><th></th></tr></thead>';
     const tbody = document.createElement('tbody');
     table.append(tbody);
     section.append(table);
@@ -142,19 +148,13 @@
 
     const logs = readLogs();
     let rows = Array.isArray(logs[item.id]) ? logs[item.id] : [];
-    if (!rows.length) {
-      rows = type === 'hf'
-        ? [{ date: todayISO(), hf: '' }]
-        : [{ name: '', result: '' }];
-    }
+    if (!rows.length) rows = [emptyRow(type)];
 
     const persist = () => {
       const all = readLogs();
-      if (type === 'hf') {
-        all[item.id] = rows.map(r => ({ date: r.date || '', hf: r.hf || '' }));
-      } else {
-        all[item.id] = rows.map(r => ({ name: r.name || '', result: r.result || '' }));
-      }
+      if (type === 'hf') all[item.id] = rows.map(r => ({ date: r.date || '', hf: r.hf || '' }));
+      else if (type === 'time') all[item.id] = rows.map(r => ({ date: r.date || '', time: r.time || '' }));
+      else all[item.id] = rows.map(r => ({ name: r.name || '', result: r.result || '' }));
       writeLogs(all);
     };
 
@@ -163,7 +163,7 @@
       rows.forEach((row, index) => {
         const tr = document.createElement('tr');
 
-        if (type === 'hf') {
+        if (type === 'hf' || type === 'time') {
           const dateTd = document.createElement('td');
           const dateInput = document.createElement('input');
           dateInput.type = 'date';
@@ -175,19 +175,29 @@
           });
           dateTd.append(dateInput);
 
-          const hfTd = document.createElement('td');
-          const hfInput = document.createElement('input');
-          hfInput.type = 'number';
-          hfInput.step = 'any';
-          hfInput.inputMode = 'decimal';
-          hfInput.placeholder = 'e.g. 12.450';
-          hfInput.value = row.hf || '';
-          hfInput.setAttribute('aria-label', 'Hit factor score');
-          hfInput.addEventListener('input', () => {
-            rows[index].hf = hfInput.value;
-            persist();
-          });
-          hfTd.append(hfInput);
+          const valueTd = document.createElement('td');
+          const valueInput = document.createElement('input');
+          valueInput.type = 'number';
+          valueInput.step = 'any';
+          valueInput.inputMode = 'decimal';
+          if (type === 'hf') {
+            valueInput.placeholder = 'e.g. 12.450';
+            valueInput.value = row.hf || '';
+            valueInput.setAttribute('aria-label', 'Hit factor score');
+            valueInput.addEventListener('input', () => {
+              rows[index].hf = valueInput.value;
+              persist();
+            });
+          } else {
+            valueInput.placeholder = 'e.g. 2.45';
+            valueInput.value = row.time || '';
+            valueInput.setAttribute('aria-label', 'Time in seconds');
+            valueInput.addEventListener('input', () => {
+              rows[index].time = valueInput.value;
+              persist();
+            });
+          }
+          valueTd.append(valueInput);
 
           const removeTd = document.createElement('td');
           const removeBtn = document.createElement('button');
@@ -197,13 +207,13 @@
           removeBtn.textContent = '\u00d7';
           removeBtn.addEventListener('click', () => {
             rows.splice(index, 1);
-            if (!rows.length) rows.push({ date: todayISO(), hf: '' });
+            if (!rows.length) rows.push(emptyRow(type));
             persist();
             renderRows();
           });
           removeTd.append(removeBtn);
 
-          tr.append(dateTd, hfTd, removeTd);
+          tr.append(dateTd, valueTd, removeTd);
         } else {
           const nameTd = document.createElement('td');
           const nameInput = document.createElement('input');
@@ -241,7 +251,7 @@
           removeBtn.textContent = '\u00d7';
           removeBtn.addEventListener('click', () => {
             rows.splice(index, 1);
-            if (!rows.length) rows.push({ name: '', result: '' });
+            if (!rows.length) rows.push(emptyRow(type));
             persist();
             renderRows();
           });
@@ -255,14 +265,14 @@
     };
 
     addBtn.addEventListener('click', () => {
-      rows.push(type === 'hf' ? { date: todayISO(), hf: '' } : { name: '', result: '' });
+      rows.push(emptyRow(type));
       persist();
       renderRows();
     });
 
     clearBtn.addEventListener('click', () => {
       if (!confirm('Clear this results log on this device?')) return;
-      rows = type === 'hf' ? [{ date: todayISO(), hf: '' }] : [{ name: '', result: '' }];
+      rows = [emptyRow(type)];
       persist();
       renderRows();
     });
