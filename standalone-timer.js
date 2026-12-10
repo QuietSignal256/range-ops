@@ -38,7 +38,7 @@
     return `${String(seconds).padStart(2, "0")}.${String(fraction).padStart(2, "0")}`;
   };
 
-  let remaining = parse(input.value) ?? 60;
+  let remaining = parse(input.value) ?? 2;
   let deadline = 0;
   let delayRemaining = 0;
   let interval = null;
