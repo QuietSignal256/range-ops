@@ -11,17 +11,8 @@
   const reset = root.querySelector("[data-timer-reset]");
   if (![display, input, status, start, reset].every(Boolean)) return;
 
-  // Add options here so existing timer markup and layout remain intact.
-  const options = document.createElement("div");
-  options.className = "standalone-timer-options";
-  options.innerHTML = `
-    <label><input type="checkbox" data-timer-par> Par Time (start/end tone)</label>
-    <label><input type="checkbox" data-timer-delayed-start> Delayed Start (random 2–3 seconds)</label>`;
-  const durationLabel = input.closest("label");
-  (durationLabel || input).insertAdjacentElement("afterend", options);
-
-  const parToggle = options.querySelector("[data-timer-par]");
-  const delayedToggle = options.querySelector("[data-timer-delayed-start]");
+  const parToggle = root.querySelector("[data-timer-par]");
+  const delayedToggle = root.querySelector("[data-timer-delayed-start]");
   const parse = value => {
     const text = String(value).trim();
     if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(text)) return null;
