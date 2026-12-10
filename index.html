@@ -53,12 +53,11 @@
   <p class="gold">DRILL REFERENCE</p><h2 id="drillEditorTitle">Add Drill Reference</h2>
   <form id="drillForm" class="drill-form">
     <label>Drill Name<input id="drillName" maxlength="90" required placeholder="Enter a title"></label>
-    <label>Category<select id="drillCategory"><option>Foundationals</option><option>Movement &amp; Transitions</option><option>Low-Light</option><option>Team Training</option><option>Other</option></select></label>
-    <label>Training Focus<textarea id="drillFocus" maxlength="500" placeholder="Summarize the broad learning area"></textarea></label>
-    <label>Instructions (High-Level)<textarea id="drillInstructions" maxlength="1200" placeholder="Add an instructor-approved overview of the drill purpose and training flow; avoid step-by-step weapon-use procedures"></textarea></label>
-    <label>Setup & Equipment<textarea id="drillLogistics" maxlength="700" placeholder="Record facility, personnel, equipment, and time requirements"></textarea></label>
-    <label>Safety &amp; Administrative Notes<textarea id="drillSafety" maxlength="700" placeholder="Record safety oversight, boundaries, and administrative considerations"></textarea></label>
-    <label>Instructor Notes<textarea id="drillInstructorNotes" maxlength="700" placeholder="Add brief administrative reminders"></textarea></label>
+    <label>Setup &amp; Targets<textarea id="drillSetupTargets" maxlength="1200"></textarea></label>
+    <label>Round Count &amp; Gear<textarea id="drillRoundGear" maxlength="1200"></textarea></label>
+    <label>Start Position<textarea id="drillStartPosition" maxlength="1200"></textarea></label>
+    <label>Procedure (Course of Fire)<textarea id="drillProcedure" maxlength="2400"></textarea></label>
+    <label>Scoring &amp; Par Time<textarea id="drillScoringPar" maxlength="1200"></textarea></label>
     <div class="drill-actions"><button class="primary" type="submit">Save Reference</button><button class="secondary" id="drillDelete" type="button">Delete</button></div>
   </form>
   <p class="tiny muted">Keep entries to high-level training focus and administrative planning; this reference card is not a procedural instruction sheet.</p>
