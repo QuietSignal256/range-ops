@@ -1,4 +1,4 @@
-# Range Utility PWA
+# Range Buddy PWA
 
 A mobile-first course overview and reference app. No accounts, qualification record entry, cloud database, or analytics are included. The original source PDF is not bundled.
 
