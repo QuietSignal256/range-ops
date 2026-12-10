@@ -12,15 +12,17 @@
   const avgEl      = root.querySelector("[data-shot-avg]");
   const countEl    = root.querySelector("[data-shot-count]");
   const listEl     = root.querySelector("[data-shot-list]");
-  const startBtn   = root.querySelector("[data-shot-start]");
-  const stopBtn    = root.querySelector("[data-shot-stop]");
-  const clearBtn   = root.querySelector("[data-shot-clear]");
+  const mainBtn    = root.querySelector("[data-shot-start]");
   const delayedCb  = root.querySelector("[data-shot-delayed]");
   const parCb      = root.querySelector("[data-shot-par]");
   const parInput   = root.querySelector("[data-shot-par-time]");
   const sensSlider = root.querySelector("[data-shot-sensitivity]");
 
-  if (!display || !startBtn) return;
+  // Optional legacy buttons (hidden if present)
+  root.querySelector("[data-shot-stop]")?.remove();
+  root.querySelector("[data-shot-clear]")?.remove();
+
+  if (!display || !mainBtn) return;
 
   let audioCtx = null;
   let mediaStream = null;
@@ -31,6 +33,7 @@
   let delayTick = null;
   let running = false;
   let standingBy = false;
+  let mode = "ready"; // ready | active | stopped
   let startTime = 0;
   let shots = [];
   let lastShotTime = 0;
@@ -55,6 +58,13 @@
   };
 
   const setStatus = (t) => { statusEl.textContent = t; };
+
+  const setMainButton = (label) => {
+    mainBtn.textContent = label;
+    mainBtn.disabled = false;
+    mainBtn.classList.toggle("is-stop", label === "STOP");
+    mainBtn.classList.toggle("is-reset", label === "RESET");
+  };
 
   const setStandby = (on) => {
     standingBy = on;
@@ -89,7 +99,6 @@
     } catch (_) {}
   };
 
-  // Short double-blip used only for standby notice (not the start signal)
   const playStandbyCue = () => {
     playTone(880, 0.12, 0.16);
     setTimeout(() => playTone(880, 0.12, 0.16), 160);
@@ -145,9 +154,7 @@
     }
   };
 
-  const getPeakThreshold = () => {
-    return Math.max(MIN_PEAK, 0.75 - (sensitivity - 1) * 0.033);
-  };
+  const getPeakThreshold = () => Math.max(MIN_PEAK, 0.75 - (sensitivity - 1) * 0.033);
 
   const detectLoop = () => {
     if (!running || !analyser) return;
@@ -237,6 +244,36 @@
     return n;
   };
 
+  const doStop = () => {
+    if (standingBy) {
+      clearDelay();
+      mode = "ready";
+      setMainButton("START");
+      setStatus("READY");
+      display.textContent = "00.00";
+      return;
+    }
+    if (!running) return;
+    running = false;
+    stopMic();
+    mode = shots.length ? "stopped" : "ready";
+    setMainButton(mode === "stopped" ? "RESET" : "START");
+    setStatus(shots.length ? "STOPPED" : "READY");
+    updateStats();
+  };
+
+  const doReset = () => {
+    clearDelay();
+    running = false;
+    stopMic();
+    shots = [];
+    parFired = false;
+    mode = "ready";
+    setMainButton("START");
+    setStatus("READY");
+    updateStats();
+  };
+
   const beginTiming = async () => {
     clearDelay();
 
@@ -244,7 +281,8 @@
       await startMic();
     } catch (err) {
       setStatus("MIC DENIED");
-      startBtn.disabled = false;
+      mode = "ready";
+      setMainButton("START");
       console.warn(err);
       return;
     }
@@ -260,7 +298,8 @@
     parMs = parActive ? parSec * 1000 : 0;
 
     running = true;
-    startBtn.disabled = true;
+    mode = "active";
+    setMainButton("STOP");
     setStatus(parActive ? `PAR ${format(parSec)}` : "LISTENING");
     startTime = performance.now();
     ignoreUntil = startTime + ARM_DELAY_MS;
@@ -269,9 +308,7 @@
     detectLoop();
   };
 
-  startBtn.addEventListener("click", async () => {
-    if (running || standingBy) return;
-
+  const doStart = async () => {
     sensitivity = Number(sensSlider?.value) || 4;
 
     if (parCb?.checked) {
@@ -294,7 +331,8 @@
       const delay = 1.5 + Math.random() * 2;
       const endsAt = performance.now() + delay * 1000;
 
-      startBtn.disabled = true;
+      mode = "active";
+      setMainButton("STOP");
       setStandby(true);
       setStatus("STANDBY");
       playStandbyCue();
@@ -308,33 +346,20 @@
     } else {
       beginTiming();
     }
-  });
+  };
 
-  stopBtn.addEventListener("click", () => {
-    if (standingBy) {
-      clearDelay();
-      startBtn.disabled = false;
-      setStatus("READY");
-      display.textContent = "00.00";
+  mainBtn.addEventListener("click", async () => {
+    if (mode === "ready") {
+      await doStart();
       return;
     }
-    if (!running) return;
-    running = false;
-    stopMic();
-    startBtn.disabled = false;
-    setStatus(shots.length ? "STOPPED" : "READY");
-    updateStats();
-  });
-
-  clearBtn.addEventListener("click", () => {
-    clearDelay();
-    running = false;
-    stopMic();
-    shots = [];
-    parFired = false;
-    startBtn.disabled = false;
-    setStatus("READY");
-    updateStats();
+    if (mode === "active") {
+      doStop();
+      return;
+    }
+    if (mode === "stopped") {
+      doReset();
+    }
   });
 
   sensSlider?.addEventListener("input", () => {
@@ -343,4 +368,5 @@
 
   updateStats();
   setStatus("READY");
+  setMainButton("START");
 })();
