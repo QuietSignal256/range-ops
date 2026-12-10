@@ -137,7 +137,7 @@
     $('drillDetailTitle').textContent = item.name;
     $('drillDetailCategory').textContent = item.category;
     const root = $('drillDetailContent'); root.replaceChildren();
-    [['Training Focus',item.focus],['Instructions',item.instructions || 'Not provided yet. Add an instructor-approved high-level overview.'],['Logistical Requirements',item.logistics],['Safety & Administrative Notes',item.safety],['Instructor Notes',item.notes]].forEach(([heading,value]) => {
+    [['Training Focus',item.focus],['Instructions',item.instructions || 'Not provided yet. Add an instructor-approved high-level overview.'],['Setup & Equipment',item.logistics],['Safety & Administrative Notes',item.safety],['Instructor Notes',item.notes]].forEach(([heading,value]) => {
       const section = document.createElement('section'); section.className = 'drill-detail-block';
       const h = document.createElement('h3'); h.textContent = heading;
       const p = document.createElement('p'); p.textContent = value || 'Not provided.';
