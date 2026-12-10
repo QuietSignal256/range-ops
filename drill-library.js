@@ -18,7 +18,7 @@
         sourceId: 'uspsa-99-11',
         name: 'El Presidente — USPSA Classifier 99-11',
         category: 'Movement & Transitions',
-        focus: 'Visual precision and visual discipline, including use of the appropriate visual confirmation level for the engagement while moving. Weapons handling and reload mechanics.',
+        focus: 'Maintaining a consistent visual confirmation standard while moving through the drill. Weapons handling and reload mechanics.',
         logistics: 'Three USPSA cardboard targets; 12 rounds.',
         safety: 'Obey the 180-degree rule and all applicable range safety rules and commands.',
         notes: '',
