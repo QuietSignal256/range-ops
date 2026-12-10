@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#171b20">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="drill-library.css">
   <link rel="stylesheet" href="timer-styles.css">
   <title>Range Buddy</title>
 </head>
@@ -17,6 +18,7 @@
     <h3 class="home-group-title">TRAINING RESOURCES</h3>
     <div class="home-card-grid">
       <button class="tile home-card" id="courses" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><path d="M9 3h6v4H9zM8 12h8M8 16h8"/></svg><span><b>Qualification Courses</b></span><span class="home-card-arrow">›</span></button>
+      <button class="tile home-card" id="drillLibraryLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg><span><b>Drill Library</b></span><span class="home-card-arrow">›</span></button>
       <a class="tile home-card" id="dryFireResource" href="resources/DryFire%20Training%20Program.pdf" target="_blank" rel="noopener"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span><b>Dry Fire Training Resource</b></span><span class="home-card-arrow">›</span></a>
     </div>
   </div>
@@ -35,6 +37,38 @@
     </div>
   </div>
 </section>
+
+<section id="drillLibraryScreen" class="hidden">
+  <button class="back" id="drillBackHome" type="button">‹ Home</button>
+  <p class="gold">TRAINING RESOURCES</p><h2>Drill Library</h2>
+  <p class="muted">Browse saved drill reference cards.</p>
+  <input class="drill-search" id="drillSearch" type="search" placeholder="Search by drill name or focus" aria-label="Search drill library">
+  <select class="drill-search" id="drillFilter" aria-label="Filter by category"><option value="All">All categories</option></select>
+  <div class="drill-actions"><button class="primary" id="drillAdd" type="button">+ Add Drill Reference</button></div>
+  <div id="drillEntries" class="course-list"></div>
+  <p class="tiny muted">References are saved locally on this device. They are not synced between devices.</p>
+</section>
+<section id="drillEditorScreen" class="hidden">
+  <button class="back" id="drillCancel" type="button">‹ Drill Library</button>
+  <p class="gold">DRILL REFERENCE</p><h2 id="drillEditorTitle">Add Drill Reference</h2>
+  <form id="drillForm" class="drill-form">
+    <label>Drill Name<input id="drillName" maxlength="90" required placeholder="Enter a title"></label>
+    <label>Category<select id="drillCategory"><option>Fundamentals</option><option>Movement &amp; Transitions</option><option>Decision-Making</option><option>Low-Light</option><option>Team Training</option><option>Other</option></select></label>
+    <label>Training Focus<textarea id="drillFocus" maxlength="500" placeholder="Summarize the broad learning area"></textarea></label>
+    <label>Logistical Requirements<textarea id="drillLogistics" maxlength="700" placeholder="Record facility, personnel, equipment, and time requirements"></textarea></label>
+    <label>Safety &amp; Administrative Notes<textarea id="drillSafety" maxlength="700" placeholder="Record safety oversight, boundaries, and administrative considerations"></textarea></label>
+    <label>Instructor Notes<textarea id="drillInstructorNotes" maxlength="700" placeholder="Add brief administrative reminders"></textarea></label>
+    <div class="drill-actions"><button class="primary" type="submit">Save Reference</button><button class="secondary" id="drillDelete" type="button">Delete</button></div>
+  </form>
+  <p class="tiny muted">Keep entries to high-level training focus and administrative planning; this reference card is not a procedural instruction sheet.</p>
+</section>
+<section id="drillDetailScreen" class="hidden">
+  <button class="back" id="drillDetailBack" type="button">‹ Drill Library</button>
+  <p class="gold" id="drillDetailCategory">DRILL REFERENCE</p><h2 id="drillDetailTitle"></h2>
+  <div id="drillDetailContent"></div>
+  <div class="drill-actions"><button class="primary" id="drillEdit" type="button">Edit Reference</button></div>
+</section>
+
 <section id="hitFactorScreen" class="hidden"><button class="back" data-home type="button">‹ Home</button><h2>Hit Factor Calculator</h2><p class="muted">Enter the total points earned and the elapsed time in seconds. Hit factor is points divided by time.</p><div class="hit-factor-card"><fieldset class="hf-breakdown"><legend>Optional hit breakdown</legend><p class="tiny muted">Enter hit counts to calculate points automatically, or skip this section and enter total points below.</p><div class="hf-hit-grid"><label for="hfAlpha">Alpha <span>5 points each</span><input id="hfAlpha" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfCharlie">Charlie <span>3 points each</span><input id="hfCharlie" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfDelta">Delta <span>1 point each</span><input id="hfDelta" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label></div></fieldset><label for="hfPoints">Total points</label><input id="hfPoints" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120"><label for="hfTime">Time (seconds)</label><input id="hfTime" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45"><div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong id="hfResult">—</strong><small id="hfExplanation">Enter points and time to calculate.</small></div><button class="secondary" id="hfClear" type="button">Clear</button></div><p class="tiny muted">Formula: total points ÷ elapsed time = hit factor (points per second).</p></section>
 <section id="standaloneTimerScreen" class="hidden timer-screen standalone-timer-screen" aria-label="Dry fire timer"><button class="back" data-home type="button">‹ Home</button><h2 class="dry-fire-page-title">Dry Fire Timer</h2><div class="timer-interface standalone-interface clock" data-standalone-countdown><div class="timer-interface-header"><span>DRY FIRE TIMER</span><span class="interface-status" data-timer-status>READY</span></div><div class="timer-interface-display stage-clock-display" data-timer-display>02.00</div><label class="timer-duration-label">Duration<input class="timer-duration-input" data-timer-duration type="text" inputmode="decimal" value="2" aria-label="Standalone timer duration in seconds, hundredths optional"></label><div class="standalone-timer-options"><label><input type="checkbox" role="switch" aria-label="Par Time" data-timer-par> Par Time (start/end tone)</label><label><input type="checkbox" role="switch" aria-label="Delayed Start" data-timer-delayed-start> Delayed Start (random 2–3 seconds)</label></div><div class="timer-interface-actions timer-controls"><button class="primary" type="button" data-timer-start>START</button><button class="secondary" type="button" data-timer-reset>RESET</button></div></div></section>
 <section id="safetyView" class="hidden"><button class="back" data-home>‹ Home</button><p class="gold">SAFETY REFERENCE</p><h2>Four Fundamental Safety Rules</h2><div class="rule-list"><article><b>1</b><div><h3>Know the status of your weapon at all times.</h3></div></article><article><b>2</b><div><h3>Keep your finger off the trigger until the proper sighting confirmation is acquired.</h3></div></article><article><b>3</b><div><h3>Don't muzzle anything you are not willing to destroy.</h3></div></article><article><b>4</b><div><h3>Consider your targets backdrop, what's between the muzzle and the target, and to the flanks.</h3></div></article></div></section>
@@ -55,6 +89,7 @@
 <div id="easterEggMessage" class="easter-egg-message" role="status" aria-live="polite" hidden>Developed by Michael South<br>🖕😎</div>
 <footer>RANGE BUDDY <span>Reference &amp; timer</span></footer>
 <script src="app.js"></script>
+<script src="drill-library.js"></script>
 <script src="par-time.js"></script>
 <script src="stage-par.js"></script>
 <script src="standalone-timer.js"></script>
