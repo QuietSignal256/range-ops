@@ -16,7 +16,7 @@
   options.className = "standalone-timer-options";
   options.innerHTML = `
     <label><input type="checkbox" data-timer-par> Par Time (start/end tone)</label>
-    <label><input type="checkbox" data-timer-delayed-start> Delayed Start (3 seconds)</label>`;
+    <label><input type="checkbox" data-timer-delayed-start> Delayed Start (random 2–3 seconds)</label>`;
   const durationLabel = input.closest("label");
   (durationLabel || input).insertAdjacentElement("afterend", options);
 
@@ -147,9 +147,9 @@
     }
     if (delayedToggle.checked) {
       phase = "delay";
-      delayRemaining = 3;
-      deadline = Date.now() + 3000;
-      setStatus("DELAY 3");
+      delayRemaining = 2 + Math.random();
+      deadline = Date.now() + delayRemaining * 1000;
+      setStatus(`DELAY ${delayRemaining.toFixed(2)}`);
       render(delayRemaining);
       startClock();
       return;
