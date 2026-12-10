@@ -444,6 +444,25 @@
   font-weight: 700;
 }
 
+/* Delayed-start standby cue */
+[data-shot-timer].is-standby {
+  border-color: var(--gold);
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 0 0 2px #a0a77a55, 0 8px 24px #0002;
+}
+[data-shot-timer].is-standby .interface-status {
+  color: var(--gold);
+}
+[data-shot-timer] .shot-standby-text {
+  font-size: clamp(2.2rem, 12vw, 3.6rem) !important;
+  letter-spacing: .12em !important;
+  color: var(--gold);
+  animation: shot-standby-pulse 1s ease-in-out infinite;
+}
+@keyframes shot-standby-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
 @media (max-width: 520px) {
   [data-shot-timer] { padding: 20px 10px; }
   .shot-stats { grid-template-columns: repeat(2, 1fr); }

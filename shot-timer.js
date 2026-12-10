@@ -27,7 +27,10 @@
   let analyser = null;
   let dataArray = null;
   let rafId = null;
+  let delayTimer = null;
+  let delayTick = null;
   let running = false;
+  let standingBy = false;
   let startTime = 0;
   let shots = [];
   let lastShotTime = 0;
@@ -38,11 +41,10 @@
   let parMs = 0;
   let parFired = false;
 
-  // Detection tuning (conservative to reduce false positives)
   const REFRACTORY_MS = 220;
-  const ARM_DELAY_MS = 450;       // ignore mic after start tone
-  const MIN_PEAK = 0.42;          // absolute floor even at max sensitivity
-  const RATIO_ABOVE_NOISE = 4.5;  // peak must exceed noise floor by this factor
+  const ARM_DELAY_MS = 450;
+  const MIN_PEAK = 0.42;
+  const RATIO_ABOVE_NOISE = 4.5;
 
   const format = (sec) => {
     if (sec == null || !Number.isFinite(sec)) return "\u2014";
@@ -53,6 +55,17 @@
   };
 
   const setStatus = (t) => { statusEl.textContent = t; };
+
+  const setStandby = (on) => {
+    standingBy = on;
+    root.classList.toggle("is-standby", on);
+    if (on) {
+      display.textContent = "STANDBY";
+      display.classList.add("shot-standby-text");
+    } else {
+      display.classList.remove("shot-standby-text");
+    }
+  };
 
   const playTone = (freq = 2000, dur = 0.28, gainLevel = 0.22) => {
     try {
@@ -72,9 +85,26 @@
       gain.connect(audioCtx.destination);
       osc.start(now);
       osc.stop(now + dur);
-      // Keep mic deaf while tone plays so we don't self-trigger
       ignoreUntil = performance.now() + dur * 1000 + 80;
     } catch (_) {}
+  };
+
+  // Short double-blip used only for standby notice (not the start signal)
+  const playStandbyCue = () => {
+    playTone(880, 0.12, 0.16);
+    setTimeout(() => playTone(880, 0.12, 0.16), 160);
+  };
+
+  const clearDelay = () => {
+    if (delayTimer) {
+      clearTimeout(delayTimer);
+      delayTimer = null;
+    }
+    if (delayTick) {
+      clearInterval(delayTick);
+      delayTick = null;
+    }
+    setStandby(false);
   };
 
   const updateStats = () => {
@@ -83,7 +113,7 @@
       firstEl.textContent = "\u2014";
       totalEl.textContent = "\u2014";
       avgEl.textContent = "\u2014";
-      if (!running) display.textContent = "00.00";
+      if (!running && !standingBy) display.textContent = "00.00";
       listEl.replaceChildren();
       return;
     }
@@ -91,7 +121,7 @@
     const total = shots[shots.length - 1];
     firstEl.textContent = format(first);
     totalEl.textContent = format(total);
-    if (!running) display.textContent = format(total);
+    if (!running && !standingBy) display.textContent = format(total);
 
     if (shots.length >= 2) {
       const splits = [];
@@ -115,9 +145,7 @@
     }
   };
 
-  // Map sensitivity 1-10 -> threshold (higher sensitivity = lower threshold)
   const getPeakThreshold = () => {
-    // sens 1 => ~0.72, sens 10 => ~0.42
     return Math.max(MIN_PEAK, 0.75 - (sensitivity - 1) * 0.033);
   };
 
@@ -125,7 +153,6 @@
     if (!running || !analyser) return;
     analyser.getByteTimeDomainData(dataArray);
 
-    // Peak + RMS of this frame
     let peak = 0;
     let sumSq = 0;
     for (let i = 0; i < dataArray.length; i++) {
@@ -136,7 +163,6 @@
     }
     const rms = Math.sqrt(sumSq / dataArray.length);
 
-    // Slowly track ambient noise (only when not in a loud event)
     if (peak < noiseFloor * 2.2) {
       noiseFloor = noiseFloor * 0.98 + rms * 0.02;
       noiseFloor = Math.max(0.008, Math.min(noiseFloor, 0.12));
@@ -145,16 +171,13 @@
     const now = performance.now();
     const elapsed = (now - startTime) / 1000;
 
-    // Par time end tone
     if (parActive && !parFired && elapsed * 1000 >= parMs) {
       parFired = true;
       playTone(1600, 0.35, 0.25);
     }
 
-    // Live running clock
     display.textContent = format(elapsed);
 
-    // Shot detection gates
     if (now < ignoreUntil) {
       rafId = requestAnimationFrame(detectLoop);
       return;
@@ -166,11 +189,9 @@
 
     if (loudEnough && aboveNoise && (now - lastShotTime) > REFRACTORY_MS) {
       lastShotTime = now;
-      ignoreUntil = now + 60; // short mute after accept
-      const t = elapsed;
-      shots.push(t);
+      ignoreUntil = now + 60;
+      shots.push(elapsed);
       updateStats();
-      // No confirmation beep on shot — avoids feedback loops with the mic
     }
 
     rafId = requestAnimationFrame(detectLoop);
@@ -217,6 +238,8 @@
   };
 
   const beginTiming = async () => {
+    clearDelay();
+
     try {
       await startMic();
     } catch (err) {
@@ -242,12 +265,12 @@
     startTime = performance.now();
     ignoreUntil = startTime + ARM_DELAY_MS;
 
-    playTone(2000, 0.32, 0.24); // start beep
+    playTone(2000, 0.32, 0.24);
     detectLoop();
   };
 
   startBtn.addEventListener("click", async () => {
-    if (running) return;
+    if (running || standingBy) return;
 
     sensitivity = Number(sensSlider?.value) || 4;
 
@@ -269,15 +292,32 @@
 
     if (delayedCb?.checked) {
       const delay = 1.5 + Math.random() * 2;
-      setStatus(`DELAY ${delay.toFixed(1)}`);
+      const endsAt = performance.now() + delay * 1000;
+
       startBtn.disabled = true;
-      setTimeout(() => beginTiming(), delay * 1000);
+      setStandby(true);
+      setStatus("STANDBY");
+      playStandbyCue();
+
+      delayTick = setInterval(() => {
+        const left = Math.max(0, (endsAt - performance.now()) / 1000);
+        setStatus(`STANDBY ${left.toFixed(1)}`);
+      }, 100);
+
+      delayTimer = setTimeout(() => beginTiming(), delay * 1000);
     } else {
       beginTiming();
     }
   });
 
   stopBtn.addEventListener("click", () => {
+    if (standingBy) {
+      clearDelay();
+      startBtn.disabled = false;
+      setStatus("READY");
+      display.textContent = "00.00";
+      return;
+    }
     if (!running) return;
     running = false;
     stopMic();
@@ -287,6 +327,7 @@
   });
 
   clearBtn.addEventListener("click", () => {
+    clearDelay();
     running = false;
     stopMic();
     shots = [];
