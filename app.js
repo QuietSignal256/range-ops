@@ -11,7 +11,7 @@ document.querySelectorAll('script[src*="par-time"], script[src*="stage-par"]').f
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'Reference tools';
 
-const sections = ['home', 'hitFactorScreen', 'standaloneTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail'];
+const sections = ['home', 'hitFactorScreen', 'standaloneTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen'];
 
 function show(id) {
   sections.forEach(section => $(section)?.classList.toggle('hidden', section !== id));
