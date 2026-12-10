@@ -202,3 +202,25 @@
 [data-stage-countdown] .timer-interface-actions button { min-height:52px; font-size:1rem; }
 [data-standalone-countdown] [data-timer-start] { min-height:76px; font-size:1.3rem; }
 [data-standalone-countdown] .standalone-timer-options label { min-height:42px; font-size:.98rem; line-height:1.4; }
+
+
+/* Ranger Green theme accents for timer surfaces and controls. */
+[data-standalone-countdown], [data-stage-countdown] {
+  background: var(--panel);
+  border-color: var(--line);
+}
+[data-standalone-countdown] .interface-status,
+[data-stage-countdown] .interface-status { color: var(--gold); }
+[data-standalone-countdown] .timer-duration-input,
+[data-stage-countdown] .timer-duration-input {
+  background: #1B241D;
+  border-color: var(--line);
+  color: var(--text);
+}
+[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:focus-visible {
+  outline-color: var(--gold);
+}
