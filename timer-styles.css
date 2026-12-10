@@ -224,3 +224,30 @@
 [data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:focus-visible {
   outline-color: var(--gold);
 }
+
+
+/* Subtle topographic treatment keeps timer panels in the same visual family. */
+[data-standalone-countdown], [data-stage-countdown] {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(145deg,#2B382D,#202820);
+  box-shadow:inset 0 1px 0 #ffffff0a,0 8px 24px #0002;
+}
+[data-standalone-countdown]:before, [data-stage-countdown]:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.13;
+  background:url("assets/topo-pattern.svg") right top / 260px 175px no-repeat;
+}
+[data-standalone-countdown] .timer-interface-header,
+[data-stage-countdown] .timer-interface-header {
+  border-bottom:1px solid #A0A77A35;
+}
+[data-standalone-countdown] .timer-interface-display,
+[data-stage-countdown] .timer-interface-display {
+  text-shadow:0 0 28px #A0A77A20;
+}
