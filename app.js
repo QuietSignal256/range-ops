@@ -25,44 +25,48 @@ $('medical')?.addEventListener('click', () => show('medicalView'));
 $('standaloneTimerLink')?.addEventListener('click', event => { event.preventDefault(); show('standaloneTimerScreen'); });
 $('hitFactorLink')?.addEventListener('click', () => show('hitFactorScreen'));
 
-// Hit factor calculator: total points divided by elapsed time in seconds.
-const hfPoints = $('hfPoints');
-const hfTime = $('hfTime');
-const hfAlpha = $('hfAlpha');
-const hfCharlie = $('hfCharlie');
-const hfDelta = $('hfDelta');
-function updatePointsFromHits() {
-  const fields = [hfAlpha, hfCharlie, hfDelta];
-  const hasHitCounts = fields.some(field => field?.value !== '');
-  if (!hasHitCounts) return;
-  const counts = fields.map(field => field?.value === '' ? 0 : Number(field.value));
-  if (counts.some(count => !Number.isInteger(count) || count < 0)) return;
-  if (hfPoints) hfPoints.value = String(counts[0] * 5 + counts[1] * 3 + counts[2]);
-  calculateHitFactor();
-}
-[hfAlpha, hfCharlie, hfDelta].forEach(field => field?.addEventListener('input', updatePointsFromHits));
-function calculateHitFactor() {
-  const points = Number(hfPoints?.value);
-  const seconds = Number(hfTime?.value);
-  const result = $('hfResult');
-  const explanation = $('hfExplanation');
-  if (!hfPoints?.value || !hfTime?.value || !Number.isFinite(points) || !Number.isFinite(seconds) || points < 0 || seconds <= 0) {
-    if (result) result.textContent = '—';
-    if (explanation) explanation.textContent = seconds === 0 ? 'Time must be greater than zero.' : 'Enter valid points and a time greater than zero.';
-    return;
+// Shared Hit Factor Calculator behavior for the home screen and drill detail pages.
+window.initRangeBuddyHitFactorCalculator = function(root) {
+  if (!root || root.dataset.hfInitialized === 'true') return;
+  root.dataset.hfInitialized = 'true';
+  const field = name => root.querySelector(`[data-hf="${name}"]`);
+  const points = field('points');
+  const time = field('time');
+  const alpha = field('alpha');
+  const charlie = field('charlie');
+  const delta = field('delta');
+  const result = field('result');
+  const explanation = field('explanation');
+  function calculate() {
+    const rawPoints = points?.value ?? '';
+    const rawTime = time?.value ?? '';
+    const p = Number(rawPoints);
+    const seconds = Number(rawTime);
+    if (rawPoints === '' || rawTime === '' || !Number.isFinite(p) || !Number.isFinite(seconds) || p < 0 || seconds <= 0) {
+      if (result) result.textContent = '—';
+      if (explanation) explanation.textContent = rawTime !== '' && seconds <= 0 ? 'Time must be greater than zero.' : 'Enter valid points and a time greater than zero.';
+      return;
+    }
+    if (result) result.textContent = (p / seconds).toFixed(3);
+    if (explanation) explanation.textContent = p + ' points ÷ ' + seconds + ' seconds';
   }
-  const factor = points / seconds;
-  if (result) result.textContent = factor.toFixed(3);
-  if (explanation) explanation.textContent = points + ' points ÷ ' + seconds + ' seconds';
-}
-hfPoints?.addEventListener('input', calculateHitFactor);
-hfTime?.addEventListener('input', calculateHitFactor);
-$('hfClear')?.addEventListener('click', () => {
-  if (hfPoints) hfPoints.value = '';
-  if (hfTime) hfTime.value = '';
-  [hfAlpha, hfCharlie, hfDelta].forEach(field => { if (field) field.value = ''; });
-  calculateHitFactor();
-});
+  function updatePointsFromHits() {
+    const fields = [alpha, charlie, delta];
+    if (!fields.some(input => input?.value !== '')) return;
+    const counts = fields.map(input => input?.value === '' ? 0 : Number(input.value));
+    if (counts.some(count => !Number.isInteger(count) || count < 0)) return;
+    if (points) points.value = String(counts[0] * 5 + counts[1] * 3 + counts[2]);
+    calculate();
+  }
+  [alpha, charlie, delta].forEach(input => input?.addEventListener('input', updatePointsFromHits));
+  points?.addEventListener('input', calculate);
+  time?.addEventListener('input', calculate);
+  field('clear')?.addEventListener('click', () => {
+    [points, time, alpha, charlie, delta].forEach(input => { if (input) input.value = ''; });
+    calculate();
+  });
+};
+window.initRangeBuddyHitFactorCalculator(document.getElementById('hitFactorScreen'));
 
 $('backCourses')?.addEventListener('click', () => show('courseList'));
 $('backStage')?.addEventListener('click', () => show('courseDetail'));
