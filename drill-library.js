@@ -2,11 +2,27 @@
 (() => {
   const $ = id => document.getElementById(id);
   const key = 'rangeBuddyDrillLibrary';
+  const logKey = 'rangeBuddyDrillResultLogs';
   const categories = ['Foundationals','Movement & Transitions','Low-Light','Team Training','Other'];
   let entries = [];
   let editingId = null;
   let query = '';
   let filter = 'All';
+
+  const readLogs = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(logKey) || '{}');
+      return saved && typeof saved === 'object' ? saved : {};
+    } catch (_) {
+      return {};
+    }
+  };
+
+  const writeLogs = (logs) => {
+    try { localStorage.setItem(logKey, JSON.stringify(logs)); }
+    catch (_) {}
+  };
+
   const read = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
@@ -15,8 +31,6 @@
       entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
       entries = entries.filter(item => item.name !== 'Bill Drill' || item.sourceId === 'bill-drill' || item.id === 'builtin-bill-drill');
 
-      // Built-in reference text comes from drills.js. This makes the descriptions
-      // easy to maintain without editing the library's display or behavior code.
       const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
         ? window.RANGE_BUDDY_BUILTIN_DRILLS
         : [];
@@ -30,6 +44,7 @@
   };
   const save = () => localStorage.setItem(key, JSON.stringify(entries));
   const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
   function render() {
     const root = $('drillEntries');
     if (!root) return;
@@ -46,21 +61,23 @@
     found.sort((a,b) => a.name.localeCompare(b.name)).forEach(item => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'drill-entry';
-      const icon = document.createElement('span'); icon.textContent = '▤'; icon.style.color = 'var(--gold)';
+      const icon = document.createElement('span'); icon.textContent = '\u25a4'; icon.style.color = 'var(--gold)';
       const body = document.createElement('span'); body.style.flex = '1';
       const title = document.createElement('strong'); title.textContent = item.name;
-      const sub = document.createElement('small'); sub.textContent = item.category + ' · ' + (item.focus || 'No focus summary');
+      const sub = document.createElement('small'); sub.textContent = item.category + ' \u00b7 ' + (item.focus || 'No focus summary');
       body.append(title,sub); button.append(icon,body);
       button.addEventListener('click', () => detail(item.id));
       root.append(button);
     });
   }
+
   function openLibrary() { show('drillLibraryScreen'); render(); }
+
   function editor(item) {
     editingId = item ? item.id : null;
     $('drillEditorTitle').textContent = item ? 'Edit Reference' : 'Add Drill Reference';
     $('drillName').value = item?.name || '';
-    $('drillCategory').value = item?.category || categories[0];
+    if ($('drillCategory')) $('drillCategory').value = item?.category || categories[0];
     $('drillSetupTargets').value = item?.setupTargets || '';
     $('drillRoundGear').value = item?.roundGear || '';
     $('drillStartPosition').value = item?.startPosition || '';
@@ -69,6 +86,119 @@
     $('drillDelete').classList.toggle('hidden', !item);
     show('drillEditorScreen');
   }
+
+  function buildResultLog(item) {
+    const section = document.createElement('section');
+    section.className = 'drill-detail-block drill-result-log';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Results Log';
+    section.append(heading);
+
+    const note = document.createElement('p');
+    note.className = 'tiny muted';
+    note.textContent = 'Record each shooter. Data stays on this device only.';
+    section.append(note);
+
+    const table = document.createElement('table');
+    table.className = 'drill-go-table';
+    table.innerHTML = '<thead><tr><th>Name</th><th>Result</th><th></th></tr></thead>';
+    const tbody = document.createElement('tbody');
+    table.append(tbody);
+    section.append(table);
+
+    const actions = document.createElement('div');
+    actions.className = 'drill-log-actions';
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'secondary';
+    addBtn.textContent = '+ Add row';
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'secondary';
+    clearBtn.textContent = 'Clear log';
+    actions.append(addBtn, clearBtn);
+    section.append(actions);
+
+    const logs = readLogs();
+    let rows = Array.isArray(logs[item.id]) ? logs[item.id] : [];
+    if (!rows.length) rows = [{ name: '', result: '' }];
+
+    const persist = () => {
+      const all = readLogs();
+      all[item.id] = rows.map(r => ({ name: r.name || '', result: r.result || '' }));
+      writeLogs(all);
+    };
+
+    const renderRows = () => {
+      tbody.replaceChildren();
+      rows.forEach((row, index) => {
+        const tr = document.createElement('tr');
+
+        const nameTd = document.createElement('td');
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.placeholder = 'Shooter name';
+        nameInput.value = row.name || '';
+        nameInput.setAttribute('aria-label', 'Shooter name');
+        nameInput.addEventListener('input', () => {
+          rows[index].name = nameInput.value;
+          persist();
+        });
+        nameTd.append(nameInput);
+
+        const resultTd = document.createElement('td');
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', 'Go or No-Go');
+        [['', '\u2014'], ['go', 'Go'], ['no-go', 'No-Go']].forEach(([value, label]) => {
+          const opt = document.createElement('option');
+          opt.value = value;
+          opt.textContent = label;
+          select.append(opt);
+        });
+        select.value = row.result || '';
+        select.addEventListener('change', () => {
+          rows[index].result = select.value;
+          persist();
+        });
+        resultTd.append(select);
+
+        const removeTd = document.createElement('td');
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'drill-row-remove';
+        removeBtn.setAttribute('aria-label', 'Remove row');
+        removeBtn.textContent = '\u00d7';
+        removeBtn.addEventListener('click', () => {
+          rows.splice(index, 1);
+          if (!rows.length) rows.push({ name: '', result: '' });
+          persist();
+          renderRows();
+        });
+        removeTd.append(removeBtn);
+
+        tr.append(nameTd, resultTd, removeTd);
+        tbody.append(tr);
+      });
+    };
+
+    addBtn.addEventListener('click', () => {
+      rows.push({ name: '', result: '' });
+      persist();
+      renderRows();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('Clear this results log on this device?')) return;
+      rows = [{ name: '', result: '' }];
+      persist();
+      renderRows();
+    });
+
+    renderRows();
+    return section;
+  }
+
   function detail(id) {
     const item = entries.find(entry => entry.id === id);
     if (!item) return;
@@ -87,9 +217,15 @@
       const link = document.createElement('a'); link.href = item.sourceUrl; link.textContent = item.sourceLabel || 'Open source'; link.target = '_blank'; link.rel = 'noopener noreferrer';
       source.append(heading, link); root.append(source);
     }
-    const calculator = document.createElement('section');
-    calculator.className = 'drill-detail-block drill-hit-factor';
-    calculator.innerHTML = `
+
+    if (item.resultLog) {
+      root.append(buildResultLog(item));
+    }
+
+    if (!item.hideHitFactor) {
+      const calculator = document.createElement('section');
+      calculator.className = 'drill-detail-block drill-hit-factor';
+      calculator.innerHTML = `
       <h3>Hit Factor Calculator</h3>
       <p class="tiny muted">Enter total points and elapsed time in seconds. Hit factor is points divided by time.</p>
       <div class="hit-factor-card" data-hit-factor-calculator>
@@ -104,22 +240,25 @@
         <fieldset class="hf-breakdown">
           <legend>Penalties</legend>
           <div class="hf-hit-grid">
-            <label>Misses <span>−10 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="misses"></label>
-            <label>No-shoots <span>−10 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="noShoots"></label>
+            <label>Misses <span>\u221210 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="misses"></label>
+            <label>No-shoots <span>\u221210 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="noShoots"></label>
           </div>
         </fieldset>
         </fieldset>
         <label>Total points</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120" data-hf="points">
         <label>Time (seconds)</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45" data-hf="time">
-        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and time to calculate.</small></div>
+        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">\u2014</strong><small data-hf="explanation">Enter points and time to calculate.</small></div>
         <button class="secondary" type="button" data-hf="clear">Clear</button>
       </div>
-      <p class="tiny muted">Formula: total points ÷ elapsed time = hit factor (points per second).</p>`;
-    root.append(calculator);
-    window.initRangeBuddyHitFactorCalculator?.(calculator);
+      <p class="tiny muted">Formula: total points \u00f7 elapsed time = hit factor (points per second).</p>`;
+      root.append(calculator);
+      window.initRangeBuddyHitFactorCalculator?.(calculator);
+    }
+
     $('drillEdit').onclick = () => editor(item);
     show('drillDetailScreen');
   }
+
   function init() {
     read();
     const category = $('drillFilter');
@@ -134,7 +273,7 @@
     $('drillDetailBack')?.addEventListener('click', openLibrary);
     $('drillForm')?.addEventListener('submit', event => {
       event.preventDefault();
-      const item = {id:editingId || String(Date.now()),name:$('drillName').value.trim(),category:$('drillCategory').value,setupTargets:$('drillSetupTargets').value.trim(),roundGear:$('drillRoundGear').value.trim(),startPosition:$('drillStartPosition').value.trim(),procedure:$('drillProcedure').value.trim(),scoringPar:$('drillScoringPar').value.trim(),updatedAt:new Date().toISOString()};
+      const item = {id:editingId || String(Date.now()),name:$('drillName').value.trim(),category:$('drillCategory')?.value || categories[0],setupTargets:$('drillSetupTargets').value.trim(),roundGear:$('drillRoundGear').value.trim(),startPosition:$('drillStartPosition').value.trim(),procedure:$('drillProcedure').value.trim(),scoringPar:$('drillScoringPar').value.trim(),updatedAt:new Date().toISOString()};
       if (!item.name) return;
       if (editingId) entries=entries.map(old => old.id===editingId ? item : old); else entries.push(item);
       save(); openLibrary();

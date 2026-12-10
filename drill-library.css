@@ -29,8 +29,6 @@
   #drillDetailContent .drill-detail-block h3{padding-top:3px}
 }
 
-
-
 /* Drill library: comfortable mobile reading and touch targets. */
 .drill-search { min-height:48px; padding:13px 14px; font-size:16px; }
 .drill-entry { min-height:58px; padding:16px; }
@@ -51,7 +49,6 @@
  #drillDetailContent .drill-detail-block p { font-size:1rem; line-height:1.7; }
  .drill-actions>button { flex:1 1 100%; min-height:48px; }
 }
-
 
 /* Stronger scan hierarchy for drill briefing/reference cards. */
 #drillDetailScreen > .gold {
@@ -104,7 +101,6 @@
   #drillDetailContent .drill-detail-block p { font-size: 1.02rem; line-height: 1.75; }
 }
 
-
 /* Ranger Green theme accents for drill reference cards and forms. */
 .drill-search, .drill-entry, .drill-form input,
 .drill-form textarea, .drill-form select {
@@ -116,7 +112,6 @@
 #drillDetailContent { border-color: var(--line); border-top-color: var(--gold); }
 #drillDetailContent .drill-detail-block h3 { color: var(--gold); }
 #drillDetailContent .drill-detail-block h3:before { background: var(--gold); }
-
 
 /* Coordinated field-guide artwork for drill cards and reference pages. */
 #drillLibraryScreen .course-list .tile,
@@ -156,4 +151,69 @@
   border-radius:50%;
   background:var(--gold);
   box-shadow:0 0 0 3px #A0A77A22;
+}
+
+/* Go / No-Go results log */
+.drill-result-log {
+  display: block !important;
+}
+.drill-go-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: .95rem;
+}
+.drill-go-table th {
+  text-align: left;
+  padding: 8px 6px;
+  color: var(--muted);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.drill-go-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid #A0A77A22;
+  vertical-align: middle;
+}
+.drill-go-table input,
+.drill-go-table select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1B241D;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.drill-go-table select {
+  min-width: 110px;
+}
+.drill-row-remove {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #222930;
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.drill-log-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.drill-log-actions .secondary {
+  min-height: 42px;
+}
+@media (max-width: 600px) {
+  .drill-go-table th:last-child,
+  .drill-go-table td:last-child {
+    width: 48px;
+  }
 }

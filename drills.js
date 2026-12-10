@@ -61,7 +61,7 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
     id: 'builtin-uspsa-99-11',
     sourceId: 'uspsa-99-11',
-    name: 'El Presidente — USPSA Classifier 99-11',
+    name: 'El Presidente \u2014 USPSA Classifier 99-11',
     category: 'Movement & Transitions',
     focus: 'Maintaining a consistent visual confirmation standard while moving through the drill. Weapons handling and reload mechanics.',
     setupTargets: 'Three USPSA cardboard targets.',
@@ -73,5 +73,37 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     notes: '',
     sourceUrl: 'https://uspsa.org/classifiers',
     sourceLabel: 'Official USPSA Classifier Library'
+  },
+  {
+    id: 'builtin-stand-and-deliver',
+    sourceId: 'stand-and-deliver',
+    name: 'Stand and Deliver',
+    category: 'Foundationals',
+    focus: 'Single hit on steel at 50 yards under a 3-second par.',
+    setupTargets: 'Steel at 50 yards.',
+    roundGear: 'As required for three attempts.',
+    startPosition: 'Low Ready',
+    procedure: 'Single hit on steel at 50 yards in 3 seconds.',
+    scoringPar: 'Must complete 2 out of 3 attempts.',
+    safety: 'Obey all applicable range safety rules and commands.',
+    notes: '',
+    hideHitFactor: true,
+    resultLog: true
+  },
+  {
+    id: 'builtin-team-invite',
+    sourceId: 'team-invite',
+    name: 'Team Invite',
+    category: 'Team Training',
+    focus: 'Position transitions and bolt-lock reload on steel at 50 yards under an 18-second par.',
+    setupTargets: 'Steel at 50 yards.',
+    roundGear: 'As required for three attempts; include reload capability.',
+    startPosition: 'Low Ready',
+    procedure: 'One hit from each position on steel at 50 yards in 18 seconds.\n\nOn signal: shoot one standing, bolt-lock reload, one prone, one kneeling.',
+    scoringPar: 'Must complete 2 out of 3 attempts.',
+    safety: 'Obey all applicable range safety rules and commands.',
+    notes: '',
+    hideHitFactor: true,
+    resultLog: true
   }
 ];
