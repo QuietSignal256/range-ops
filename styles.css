@@ -364,7 +364,7 @@ footer { background:#1B241D; color:var(--muted); }
 
 /* Full-card home tiles: oversized artwork with titles overlaid */
 #home .tile.home-card {
-  min-height: 158px;
+  min-height: 132px;
   padding: 0;
   display: block;
   position: relative;
