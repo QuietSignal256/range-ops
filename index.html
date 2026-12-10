@@ -29,6 +29,15 @@
     <h3 class="home-group-title">TOOLS</h3>
     <div class="home-card-grid">
       <a class="tile home-card" id="standaloneTimerLink" href="#standaloneTimerScreen"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 2v3M12 9v4l3 2"/></svg><span><b>Dry Fire Timer</b></span><span class="home-card-arrow">›</span></a>
+      <button class="tile home-card" id="shotTimerLink" type="button">
+        <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+          <path d="M8 16h8"/>
+        </svg>
+        <span><b>Shot Timer</b></span>
+        <span class="home-card-arrow">›</span>
+      </button>
       <button class="tile home-card" id="hitFactorLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-7"/></svg><span><b>Hit Factor Calculator</b></span><span class="home-card-arrow">›</span></button>
     </div>
   </div>
@@ -74,6 +83,54 @@
 
 <section id="hitFactorScreen" class="hidden"><button class="back" data-home type="button">‹ Home</button><h2>Hit Factor Calculator</h2><p class="muted">Enter the total points earned and the elapsed time in seconds. Hit factor is points divided by time.</p><div class="hit-factor-card"><fieldset class="hf-breakdown"><legend>Optional hit breakdown</legend><p class="tiny muted">Enter hit counts to calculate points automatically, or skip this section and enter total points below.</p><div class="hf-hit-grid"><label for="hfAlpha">Alpha <span>5 points each</span><input id="hfAlpha" data-hf="alpha" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfCharlie">Charlie <span>3 points each</span><input id="hfCharlie" data-hf="charlie" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfDelta">Delta <span>1 point each</span><input id="hfDelta" data-hf="delta" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label></div><fieldset class="hf-breakdown"><legend>Penalties</legend><div class="hf-hit-grid"><label for="hfMisses">Misses <span>−10 points each</span><input id="hfMisses" data-hf="misses" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label for="hfNoShoots">No-shoots <span>−10 points each</span><input id="hfNoShoots" data-hf="noShoots" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label></div></fieldset></fieldset><label for="hfPoints">Total points</label><input id="hfPoints" data-hf="points" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120"><label for="hfTime">Time (seconds)</label><input id="hfTime" data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45"><div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong id="hfResult" data-hf="result">—</strong><small id="hfExplanation" data-hf="explanation">Enter points and time to calculate.</small></div><button class="secondary" id="hfClear" data-hf="clear" type="button">Clear</button></div><p class="tiny muted">Formula: total points ÷ elapsed time = hit factor (points per second).</p></section>
 <section id="standaloneTimerScreen" class="hidden timer-screen standalone-timer-screen" aria-label="Dry fire timer"><button class="back" data-home type="button">‹ Home</button><h2 class="dry-fire-page-title">Dry Fire Timer</h2><div class="timer-interface standalone-interface clock" data-standalone-countdown><div class="timer-interface-header"><span>DRY FIRE TIMER</span><span class="interface-status" data-timer-status>READY</span></div><div class="timer-interface-display stage-clock-display" data-timer-display>02.00</div><label class="timer-duration-label">Duration<input class="timer-duration-input" data-timer-duration type="text" inputmode="decimal" value="2" aria-label="Standalone timer duration in seconds, hundredths optional"></label><div class="standalone-timer-options"><label><input type="checkbox" role="switch" aria-label="Par Time" data-timer-par> Par Time (start/end tone)</label><label><input type="checkbox" role="switch" aria-label="Delayed Start" data-timer-delayed-start> Delayed Start (random 2–3 seconds)</label></div><div class="timer-interface-actions timer-controls"><button class="primary" type="button" data-timer-start>START</button><button class="secondary" type="button" data-timer-reset>RESET</button></div></div></section>
+
+<section id="shotTimerScreen" class="hidden timer-screen" aria-label="Shot timer">
+  <button class="back" data-home type="button">‹ Home</button>
+  <h2 class="dry-fire-page-title">Shot Timer</h2>
+
+  <div class="timer-interface standalone-interface" data-shot-timer>
+    <div class="timer-interface-header">
+      <span>SHOT TIMER</span>
+      <span class="interface-status" data-shot-status>READY</span>
+    </div>
+
+    <div class="timer-interface-display" data-shot-display>00.00</div>
+
+    <div class="shot-stats" data-shot-stats>
+      <div><span>FIRST</span><strong data-shot-first>—</strong></div>
+      <div><span>TOTAL</span><strong data-shot-total>—</strong></div>
+      <div><span>AVG</span><strong data-shot-avg>—</strong></div>
+      <div><span>SHOTS</span><strong data-shot-count>0</strong></div>
+    </div>
+
+    <div class="standalone-timer-options">
+      <label>
+        <input type="checkbox" role="switch" data-shot-delayed>
+        Delayed Start (random 1.5–3.5 s)
+      </label>
+      <label class="shot-sensitivity">
+        Sensitivity
+        <input type="range" min="1" max="10" value="6" data-shot-sensitivity>
+      </label>
+    </div>
+
+    <div class="timer-interface-actions timer-controls">
+      <button class="primary" type="button" data-shot-start>START</button>
+      <button class="secondary" type="button" data-shot-stop>STOP</button>
+      <button class="secondary" type="button" data-shot-clear>CLEAR</button>
+    </div>
+
+    <div class="shot-list-wrap">
+      <div class="shot-list-header">SPLITS</div>
+      <ol class="shot-list" data-shot-list></ol>
+    </div>
+
+    <p class="tiny muted" style="margin-top:16px">
+      Hold the phone near the shooter. Mic permission is required. Best results outdoors or with less background noise.
+    </p>
+  </div>
+</section>
+
 <section id="safetyView" class="hidden"><button class="back" data-home>‹ Home</button><p class="gold">SAFETY REFERENCE</p><h2>Four Fundamental Safety Rules</h2><div class="rule-list"><article><b>1</b><div><h3>Know the status of your weapon at all times.</h3></div></article><article><b>2</b><div><h3>Keep your finger off the trigger until the proper sighting confirmation is acquired.</h3></div></article><article><b>3</b><div><h3>Do not muzzle anything you are not willing to destroy.</h3></div></article><article><b>4</b><div><h3>Consider your targets backdrop, what's between the muzzle and the target, and to the flanks.</h3></div></article></div></section>
 <section id="medicalView" class="hidden"><button class="back" data-home>‹ Home</button><p class="gold">PRE-EVENT CHECKLIST</p><h2>Medical Briefing</h2><p class="muted">Enter the range-specific information for the event.</p>
 <div class="briefing-group"><h3>Range Identification</h3><div class="field-group"><label for="rangeAddress">Range address</label><textarea id="rangeAddress" rows="2" placeholder="Enter the full range address"></textarea></div><div class="field-group"><label for="landingCoordinates">Emergency landing coordinates</label><input id="landingCoordinates" type="text" placeholder="Enter verified coordinates"></div></div>
@@ -98,5 +155,6 @@
 <script src="stage-par.js"></script>
 <script src="standalone-timer.js"></script>
 <script src="stage-timer.js"></script>
+<script src="shot-timer.js"></script>
 </body>
 </html>
