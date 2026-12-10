@@ -98,3 +98,28 @@
 [data-standalone-countdown] .timer-interface-actions {
   gap: 12px;
 }
+
+
+/* Keep standalone timer options visible and separate from the large action buttons. */
+[data-standalone-countdown] .standalone-timer-options {
+  display: grid;
+  gap: 12px;
+  max-width: 320px;
+  margin: 18px auto 22px;
+  text-align: left;
+}
+[data-standalone-countdown] .standalone-timer-options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+}
+[data-standalone-countdown] .standalone-timer-options input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 0;
+  accent-color: var(--gold);
+}
