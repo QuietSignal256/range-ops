@@ -8,9 +8,8 @@
   const input = root.querySelector("[data-timer-duration]");
   const status = root.querySelector("[data-timer-status]");
   const start = root.querySelector("[data-timer-start]");
-  const pause = root.querySelector("[data-timer-pause]");
   const reset = root.querySelector("[data-timer-reset]");
-  if (![display, input, status, start, pause, reset].every(Boolean)) return;
+  if (![display, input, status, start, reset].every(Boolean)) return;
 
   // Add options here so existing timer markup and layout remain intact.
   const options = document.createElement("div");
@@ -52,7 +51,6 @@
     if (interval !== null) window.clearInterval(interval);
     interval = null;
     start.disabled = false;
-    pause.disabled = true;
   };
   const tone = () => {
     try {
@@ -109,7 +107,6 @@
   };
   const startClock = () => {
     start.disabled = true;
-    pause.disabled = false;
     interval = window.setInterval(tick, 10);
     tick();
   };
@@ -131,21 +128,6 @@
   input.addEventListener("change", resetTimer);
   start.addEventListener("click", () => {
     if (phase === "timer" || phase === "delay") return;
-    if (phase === "paused-timer") {
-      phase = "timer";
-      deadline = Date.now() + remaining * 1000;
-      setStatus("RUNNING");
-      startClock();
-      return;
-    }
-    if (phase === "paused-delay") {
-      phase = "delay";
-      deadline = Date.now() + delayRemaining * 1000;
-      setStatus(`DELAY ${Math.ceil(delayRemaining)}`);
-      startClock();
-      return;
-    }
-
     const seconds = parse(input.value);
     if (seconds === null) {
       setStatus("SET DURATION");
@@ -176,20 +158,6 @@
     beginParTimer();
     render(remaining);
     startClock();
-  });
-  pause.addEventListener("click", () => {
-    if (phase !== "timer" && phase !== "delay") return;
-    if (phase === "delay") {
-      delayRemaining = Math.max(0, (deadline - Date.now()) / 1000);
-      phase = "paused-delay";
-      render(delayRemaining);
-    } else {
-      remaining = Math.max(0, (deadline - Date.now()) / 1000);
-      phase = "paused-timer";
-      render(remaining);
-    }
-    stopClock();
-    setStatus("PAUSED");
   });
   reset.addEventListener("click", resetTimer);
   render(remaining);
