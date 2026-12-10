@@ -28,7 +28,7 @@
   <div class="home-group">
     <h3 class="home-group-title">TOOLS</h3>
     <div class="home-card-grid">
-            <button class="tile home-card" id="shotTimerLink" type="button">
+      <button class="tile home-card" id="shotTimerLink" type="button">
         <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
           <path d="M12 7v5l3 2"/>
@@ -84,7 +84,7 @@
 
 <section id="shotTimerScreen" class="hidden timer-screen" aria-label="Shot timer">
   <button class="back" data-home type="button">\u2039 Home</button>
-  <h2 class="dry-fire-page-title">Shot Timer</h2>
+  <h2 class="dry-fire-page-title shot-timer-title">Shot Timer</h2>
 
   <div class="timer-interface standalone-interface" data-shot-timer>
     <div class="timer-interface-header">
@@ -101,22 +101,18 @@
       <div><span>SHOTS</span><strong data-shot-count>0</strong></div>
     </div>
 
-    <div class="standalone-timer-options">
+    <div class="standalone-timer-options shot-options-top">
       <label>
         <input type="checkbox" role="switch" data-shot-par>
         Par Time
       </label>
       <label class="shot-par-time-label">
-        Par (seconds)
+        Par (s)
         <input class="timer-duration-input" type="text" inputmode="decimal" value="5.00" data-shot-par-time aria-label="Par time in seconds">
       </label>
       <label>
         <input type="checkbox" role="switch" data-shot-delayed>
-        Delayed Start (random 1.5\u20133.5 s)
-      </label>
-      <label class="shot-sensitivity">
-        Sensitivity (lower = fewer false triggers)
-        <input type="range" min="1" max="10" value="4" data-shot-sensitivity>
+        Delayed Start
       </label>
     </div>
 
@@ -131,9 +127,13 @@
       <ol class="shot-list" data-shot-list></ol>
     </div>
 
-    <p class="tiny muted" style="margin-top:16px">
-      Hold the phone near the shooter. Mic permission is required. Start at lower sensitivity and raise only if real shots are missed. No beep is played on each shot (prevents false triggers).
-    </p>
+    <div class="shot-sensitivity-block">
+      <label class="shot-sensitivity">
+        Sensitivity
+        <input type="range" min="1" max="10" value="4" data-shot-sensitivity>
+      </label>
+      <p class="tiny muted shot-help">Lower = fewer false triggers. Hold phone near shooter.</p>
+    </div>
   </div>
 </section>
 
