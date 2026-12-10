@@ -17,7 +17,7 @@
         {
           id: 'builtin-pistol-bill-drill',
           sourceId: 'pistol-bill-drill',
-          name: 'Pistol Bill Drill',
+          name: 'Pistol Bill Drill Rundown',
           category: 'Movement & Transitions',
           focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
           logistics: 'One USPSA cardboard target.',
@@ -28,7 +28,7 @@
         {
           id: 'builtin-rifle-bill-drill',
           sourceId: 'rifle-bill-drill',
-          name: 'Rifle Bill Drill',
+          name: 'Rifle Bill Drill Rundown',
           category: 'Movement & Transitions',
           focus: 'Developing consistent visual confirmation and stable rifle handling in a multi-distance training context.',
           logistics: 'One USPSA cardboard target.',
