@@ -374,14 +374,14 @@ footer { background:#1B241D; color:var(--muted); }
 }
 #home .tile.home-card .tile-icon {
   position: absolute;
-  inset: 0;
+  inset: 7%;
   z-index: 0;
-  width: 100%;
-  height: 100%;
+  width: 86%;
+  height: 86%;
   max-width: none;
   max-height: none;
   box-sizing: border-box;
-  padding: 13px;
+  padding: 8px;
   border: 0;
   border-radius: 0;
   background: transparent;
