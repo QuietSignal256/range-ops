@@ -450,3 +450,148 @@ footer { background:#1B241D; color:var(--muted); }
   #home .tile.home-card > span:not(.home-card-arrow) { font-size: 1rem; }
 }
 
+/* Firearm Safety reference — premium field-manual presentation */
+#safetyView {
+  position: relative;
+}
+#safetyView > .gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 5px;
+  padding: 7px 11px;
+  border: 1px solid #65765B;
+  border-radius: 5px;
+  background: linear-gradient(135deg,#2D3B2D,#1B251D);
+  color: #C0CBA7;
+  font-family: var(--font-heading);
+  font-size: .76rem;
+  letter-spacing: .2em;
+  box-shadow: inset 0 1px 0 #FFFFFF12, 0 3px 8px #0004;
+}
+#safetyView > .gold:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 9px #A0A77A99;
+}
+#safetyView > h2 {
+  margin: 12px 0 22px;
+  max-width: 520px;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem,8vw,2.8rem);
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.08;
+  color: var(--text);
+  text-shadow: 0 2px 12px #0006;
+}
+#safetyView .rule-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  counter-reset: safety-rule;
+}
+#safetyView .rule-list article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 112px;
+  padding: 18px 18px 18px 16px;
+  overflow: hidden;
+  border: 1px solid #50634C;
+  border-top-color: #75866A;
+  border-radius: 13px;
+  background:
+    linear-gradient(115deg,#30402F 0%,#263328 48%,#1D281F 100%);
+  box-shadow:
+    inset 0 1px 0 #E1E8D31A,
+    inset 0 -3px 9px #080D0980,
+    0 3px 0 #111A12,
+    0 7px 15px #0006;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+#safetyView .rule-list article:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .14;
+  background: url("assets/topo-pattern.svg") right center / 180px 120px no-repeat;
+}
+#safetyView .rule-list article > b {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #9AA985;
+  border-radius: 11px;
+  background: linear-gradient(145deg,#53654B 0%,#354632 52%,#202D22 100%);
+  color: #E3E9D6;
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 1px 1px #111A12;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF40,
+    inset 0 -3px 5px #10191099,
+    0 2px 0 #111A12,
+    0 4px 8px #0007;
+}
+#safetyView .rule-list article > div {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+#safetyView .rule-list article h3 {
+  margin: 0;
+  color: #E8EBDD;
+  font-size: clamp(1rem,3.8vw,1.12rem);
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: .005em;
+}
+#safetyView .rule-list article:hover {
+  transform: translateY(-2px);
+  border-color: #91A17C;
+  box-shadow:
+    inset 0 1px 0 #E1E8D329,
+    inset 0 -3px 9px #080D0980,
+    0 5px 0 #111A12,
+    0 11px 20px #0008;
+}
+#safetyView .rule-list article:hover > b {
+  border-color: #C1CCA9;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF55,
+    inset 0 -3px 5px #10191099,
+    0 2px 0 #111A12,
+    0 5px 10px #0008;
+}
+@media(max-width:420px) {
+  #safetyView .rule-list { gap: 12px; }
+  #safetyView .rule-list article {
+    grid-template-columns: 48px minmax(0,1fr);
+    gap: 13px;
+    min-height: 104px;
+    padding: 15px 13px;
+  }
+  #safetyView .rule-list article > b {
+    width: 46px;
+    height: 46px;
+    border-radius: 9px;
+    font-size: 1.6rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #safetyView .rule-list article { transition: none; }
+}
+
