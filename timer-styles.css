@@ -140,8 +140,8 @@
 [data-standalone-countdown] .standalone-timer-options label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 10px;
   cursor: pointer;
   color: var(--text);
   font-size: .9rem;
