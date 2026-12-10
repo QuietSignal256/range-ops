@@ -35,6 +35,8 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
   const alpha = field('alpha');
   const charlie = field('charlie');
   const delta = field('delta');
+  const misses = field('misses');
+  const noShoots = field('noShoots');
   const result = field('result');
   const explanation = field('explanation');
   function calculate() {
@@ -42,13 +44,22 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
     const rawTime = time?.value ?? '';
     const p = Number(rawPoints);
     const seconds = Number(rawTime);
-    if (rawPoints === '' || rawTime === '' || !Number.isFinite(p) || !Number.isFinite(seconds) || p < 0 || seconds <= 0) {
+    const missCount = misses?.value === '' || misses?.value == null ? 0 : Number(misses.value);
+    const noShootCount = noShoots?.value === '' || noShoots?.value == null ? 0 : Number(noShoots.value);
+    if ([missCount, noShootCount].some(count => !Number.isInteger(count) || count < 0)) {
+      if (result) result.textContent = '—';
+      if (explanation) explanation.textContent = 'Enter valid penalty counts.';
+      return;
+    }
+    if (rawPoints === '' || rawTime === '' || !Number.isFinite(p) || !Number.isFinite(seconds) || seconds <= 0) {
       if (result) result.textContent = '—';
       if (explanation) explanation.textContent = rawTime !== '' && seconds <= 0 ? 'Time must be greater than zero.' : 'Enter valid points and a time greater than zero.';
       return;
     }
-    if (result) result.textContent = (p / seconds).toFixed(3);
-    if (explanation) explanation.textContent = p + ' points ÷ ' + seconds + ' seconds';
+    const penalty = (missCount + noShootCount) * 10;
+    const adjustedPoints = p - penalty;
+    if (result) result.textContent = (adjustedPoints / seconds).toFixed(3);
+    if (explanation) explanation.textContent = adjustedPoints + ' points (' + p + ' − ' + penalty + ' penalty points) ÷ ' + seconds + ' seconds';
   }
   function updatePointsFromHits() {
     const fields = [alpha, charlie, delta];
@@ -58,11 +69,14 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
     if (points) points.value = String(counts[0] * 5 + counts[1] * 3 + counts[2]);
     calculate();
   }
-  [alpha, charlie, delta].forEach(input => input?.addEventListener('input', updatePointsFromHits));
+  [alpha, charlie, delta, misses, noShoots].forEach(input => input?.addEventListener('input', input => {
+    if (input.target === misses || input.target === noShoots) calculate();
+    else updatePointsFromHits();
+  }));
   points?.addEventListener('input', calculate);
   time?.addEventListener('input', calculate);
   field('clear')?.addEventListener('click', () => {
-    [points, time, alpha, charlie, delta].forEach(input => { if (input) input.value = ''; });
+    [points, time, alpha, charlie, delta, misses, noShoots].forEach(input => { if (input) input.value = ''; });
     calculate();
   });
 };
