@@ -446,8 +446,8 @@ footer { background:#1B241D; color:var(--muted); }
   box-shadow: inset 0 2px 7px #080D09A8, 0 1px 0 #101710, 0 3px 7px #0008;
 }
 @media(max-width:360px) {
-  #home .tile.home-card { min-height: 148px; padding: 0; }
-  #home .tile.home-card > span:not(.home-card-arrow) { font-size: 1rem; }
+  #home .tile.home-card { min-height: 124px; padding: 0; }
+  #home .tile.home-card > span:not(.home-card-arrow) { font-size: .94rem; }
 }
 
 /* Firearm Safety reference — premium field-manual presentation */
