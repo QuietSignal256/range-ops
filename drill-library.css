@@ -103,3 +103,16 @@
   #drillDetailContent .drill-detail-block { padding: 17px 1px; }
   #drillDetailContent .drill-detail-block p { font-size: 1.02rem; line-height: 1.75; }
 }
+
+
+/* Ranger Green theme accents for drill reference cards and forms. */
+.drill-search, .drill-entry, .drill-form input,
+.drill-form textarea, .drill-form select {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+}
+#drillDetailScreen #drillDetailCategory { border-color: color-mix(in srgb,var(--gold) 55%,transparent); color: var(--gold); }
+#drillDetailContent { border-color: var(--line); border-top-color: var(--gold); }
+#drillDetailContent .drill-detail-block h3 { color: var(--gold); }
+#drillDetailContent .drill-detail-block h3:before { background: var(--gold); }
