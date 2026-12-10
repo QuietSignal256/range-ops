@@ -123,3 +123,6 @@
   margin: 0;
   accent-color: var(--gold);
 }
+
+/* The standalone page title is the only heading above its display. */
+[data-standalone-countdown] .timer-interface-header { display: none; }
