@@ -16,7 +16,7 @@
     const text = String(value).trim();
     if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(text)) return null;
     const seconds = Number(text);
-    return Number.isFinite(seconds) && seconds > 0 && seconds <= 999.99
+    return Number.isFinite(seconds) && seconds >= 0 && seconds <= 999.99
       ? seconds
       : null;
   };
@@ -27,7 +27,7 @@
     return `${String(seconds).padStart(2, "0")}.${String(fraction).padStart(2, "0")}`;
   };
 
-  let remaining = parse(input.value) ?? 60;
+  let remaining = parse(input.value) ?? 0;
   let deadline = 0;
   let interval = null;
   let running = false;
@@ -89,7 +89,7 @@
     if (running) return;
     if (remaining <= 0) {
       const seconds = parse(input.value);
-      if (seconds === null) {
+      if (seconds === null || seconds <= 0) {
         setStatus("SET DURATION");
         return;
       }
