@@ -132,3 +132,30 @@
 #home .tile.home-card b{font-weight:750}
 #home .tile.home-card .home-card-arrow{position:absolute;right:13px;bottom:13px;color:#9b8557;font-size:1.25rem;line-height:1}
 @media(max-width:360px){#home .home-card-grid{gap:9px}#home .tile.home-card{min-height:124px;padding:14px 12px}#home .tile.home-card>span:not(.home-card-arrow){font-size:.9rem}}
+
+
+/* Range Buddy typography system */
+:root {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Oswald", "Arial Narrow", sans-serif;
+  --font-numeric: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+body {
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4,
+.home-group-title,
+.gold,
+.timer-interface-header,
+.hit-factor-result span,
+.drill-detail-block h3 {
+  font-family: var(--font-heading);
+}
+.timer-interface-display,
+.hit-factor-result strong,
+#hfPoints, #hfTime,
+.hf-hit-grid input,
+.timer-duration-input {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
