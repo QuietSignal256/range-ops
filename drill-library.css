@@ -29,3 +29,25 @@
   #drillDetailContent .drill-detail-block h3{padding-top:3px}
 }
 
+
+
+/* Drill library: comfortable mobile reading and touch targets. */
+.drill-search { min-height:48px; padding:13px 14px; font-size:16px; }
+.drill-entry { min-height:58px; padding:16px; }
+.drill-entry strong { font-size:1.05rem; line-height:1.4; }
+.drill-entry small { font-size:.88rem; line-height:1.45; }
+.drill-form { gap:16px; }
+.drill-form label { gap:8px; font-size:.98rem; line-height:1.45; }
+.drill-form input, .drill-form textarea, .drill-form select { min-height:48px; padding:13px; font-size:16px; line-height:1.5; }
+.drill-form textarea { min-height:104px; }
+#drillDetailScreen #drillDetailTitle { font-size:clamp(1.65rem,7vw,2.1rem); line-height:1.2; }
+#drillDetailContent { padding:16px; }
+#drillDetailContent:before { font-size:.75rem; letter-spacing:.14em; }
+#drillDetailContent .drill-detail-block { gap:8px; padding:16px 2px; }
+#drillDetailContent .drill-detail-block h3 { font-size:.82rem; line-height:1.4; }
+#drillDetailContent .drill-detail-block p { font-size:1rem; line-height:1.7; overflow-wrap:anywhere; }
+@media (max-width:600px) {
+ #drillDetailContent { padding:14px; }
+ #drillDetailContent .drill-detail-block p { font-size:1rem; line-height:1.7; }
+ .drill-actions>button { flex:1 1 100%; min-height:48px; }
+}
