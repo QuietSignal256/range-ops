@@ -13,21 +13,22 @@
       if (!Array.isArray(entries)) entries = [];
       entries = entries.filter(item => item.category !== 'Decision-Making');
       entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
-      if (!entries.some(item => item.sourceId === 'uspsa-99-11')) {
-        entries.push({
-          id: 'builtin-uspsa-99-11',
-          sourceId: 'uspsa-99-11',
-          name: 'El Presidente — USPSA Classifier 99-11',
-          category: 'Movement & Transitions',
-          focus: 'A standardized USPSA classifier reference. Use this entry to identify the classifier and document a training session at a high level. Consult the official USPSA source for the current course specifications and scoring requirements.',
-          logistics: 'Approved range facility; qualified range officer and appropriate supervision; verify all target, equipment, and range requirements directly against the current official classifier and local range procedures before scheduling.',
-          safety: 'Follow current USPSA rules, range commands, and local range SOP. The designated range officer controls the session. Confirm range boundaries, emergency communications, and the facility medical plan before training.',
-          notes: 'Instructor reference: review the official classifier document before the session. Use the journal or local training records for attendance, date, and post-session observations. This card intentionally does not reproduce course-of-fire procedures.',
-          sourceUrl: 'https://uspsa.org/classifiers',
-          sourceLabel: 'Official USPSA Classifier Library',
-          updatedAt: '2026-12-09T00:00:00.000Z'
-        });
-      }
+      const elPresidente = {
+        id: 'builtin-uspsa-99-11',
+        sourceId: 'uspsa-99-11',
+        name: 'El Presidente — USPSA Classifier 99-11',
+        category: 'Movement & Transitions',
+        focus: 'Visual precision and visual discipline, including use of the appropriate visual confirmation level for the engagement while moving. Weapons handling and reload mechanics.',
+        logistics: 'Three USPSA cardboard targets; 12 rounds.',
+        safety: 'Obey the 180-degree rule and all applicable range safety rules and commands.',
+        notes: '',
+        sourceUrl: 'https://uspsa.org/classifiers',
+        sourceLabel: 'Official USPSA Classifier Library',
+        updatedAt: '2026-12-09T00:00:00.000Z'
+      };
+      const elPresidenteIndex = entries.findIndex(item => item.sourceId === 'uspsa-99-11');
+      if (elPresidenteIndex === -1) entries.push(elPresidente);
+      else entries[elPresidenteIndex] = { ...entries[elPresidenteIndex], ...elPresidente };
       localStorage.setItem(key, JSON.stringify(entries));
     } catch (_) { entries = []; }
   };
@@ -89,6 +90,29 @@
       const link = document.createElement('a'); link.href = item.sourceUrl; link.textContent = item.sourceLabel || 'Open source'; link.target = '_blank'; link.rel = 'noopener noreferrer';
       source.append(heading, link); root.append(source);
     }
+    const calculator = document.createElement('section');
+    calculator.className = 'drill-detail-block drill-hit-factor';
+    calculator.innerHTML = `
+      <h3>Hit Factor Calculator</h3>
+      <p class="tiny muted">Enter total points and elapsed time in seconds. Hit factor is points divided by time.</p>
+      <div class="hit-factor-card" data-hit-factor-calculator>
+        <fieldset class="hf-breakdown">
+          <legend>Optional hit breakdown</legend>
+          <p class="tiny muted">Enter hit counts to calculate points automatically, or skip this section and enter total points below.</p>
+          <div class="hf-hit-grid">
+            <label>Alpha <span>5 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="alpha"></label>
+            <label>Charlie <span>3 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="charlie"></label>
+            <label>Delta <span>1 point each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="delta"></label>
+          </div>
+        </fieldset>
+        <label>Total points</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120" data-hf="points">
+        <label>Time (seconds)</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45" data-hf="time">
+        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and time to calculate.</small></div>
+        <button class="secondary" type="button" data-hf="clear">Clear</button>
+      </div>
+      <p class="tiny muted">Formula: total points ÷ elapsed time = hit factor (points per second).</p>`;
+    root.append(calculator);
+    window.initRangeBuddyHitFactorCalculator?.(calculator);
     $('drillEdit').onclick = () => editor(item);
     show('drillDetailScreen');
   }
