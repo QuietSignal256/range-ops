@@ -8,7 +8,7 @@
   let query = '';
   let filter = 'All';
   const read = () => {
-    try { entries = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(entries)) entries = []; entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; if (item.category === 'Decision-Making') item.category = 'Other'; }); }
+    try { entries = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(entries)) entries = []; entries = entries.filter(item => item.category !== 'Decision-Making'); entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; }); localStorage.setItem(key, JSON.stringify(entries)); }
     catch (_) { entries = []; }
   };
   const save = () => localStorage.setItem(key, JSON.stringify(entries));
