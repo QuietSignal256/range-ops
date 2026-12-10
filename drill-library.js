@@ -9,85 +9,22 @@
   let filter = 'All';
   const read = () => {
     try {
-      entries = JSON.parse(localStorage.getItem(key) || '[]');
-      if (!Array.isArray(entries)) entries = [];
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      entries = Array.isArray(saved) ? saved : [];
       entries = entries.filter(item => item.category !== 'Decision-Making');
       entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
       entries = entries.filter(item => item.name !== 'Bill Drill' || item.sourceId === 'bill-drill' || item.id === 'builtin-bill-drill');
-      const foundationalReferences = [
-        {
-          id: 'builtin-bill-drill',
-          sourceId: 'bill-drill',
-          name: 'Bill Drill',
-          category: 'Foundationals',
-          focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
-          logistics: 'One USPSA cardboard target.',
-          safety: 'Obey all applicable range safety rules and commands.',
-          notes: '',
-          updatedAt: '2026-12-10T00:00:00.000Z'
-        },
-        {
-          id: 'builtin-blake-drill',
-          sourceId: 'blake-drill',
-          name: 'Blake Drill',
-          category: 'Foundationals',
-          focus: 'Developing consistent visual confirmation and target-to-target transitions.',
-          logistics: 'Three USPSA cardboard targets.',
-          safety: 'Obey all applicable range safety rules and commands.',
-          notes: '',
-          updatedAt: '2026-12-10T00:00:00.000Z'
-        }
-      ];
-      foundationalReferences.forEach(reference => {
-        const index = entries.findIndex(item => item.sourceId === reference.sourceId);
-        if (index === -1) entries.push(reference);
-        else entries[index] = { ...entries[index], ...reference };
+
+      // Built-in reference text comes from drills.js. This makes the descriptions
+      // easy to maintain without editing the library's display or behavior code.
+      const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
+        ? window.RANGE_BUDDY_BUILTIN_DRILLS
+        : [];
+      builtins.forEach(reference => {
+        const index = entries.findIndex(item => item.sourceId === reference.sourceId || item.id === reference.id);
+        if (index === -1) entries.push({ ...reference, updatedAt: new Date().toISOString() });
+        else entries[index] = { ...entries[index], ...reference, updatedAt: entries[index].updatedAt || new Date().toISOString() };
       });
-      const billDrillReferences = [
-        {
-          id: 'builtin-pistol-bill-drill',
-          sourceId: 'pistol-bill-drill',
-          name: 'Pistol Bill Drill Rundown',
-          category: 'Movement & Transitions',
-          focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
-          logistics: 'One USPSA cardboard target.',
-          safety: 'Obey all applicable range safety rules and commands.',
-          notes: '',
-          updatedAt: '2026-12-10T00:00:00.000Z'
-        },
-        {
-          id: 'builtin-rifle-bill-drill',
-          sourceId: 'rifle-bill-drill',
-          name: 'Rifle Bill Drill Rundown',
-          category: 'Movement & Transitions',
-          focus: 'Developing consistent visual confirmation and stable rifle handling in a multi-distance training context.',
-          logistics: 'One USPSA cardboard target.',
-          safety: 'Obey all applicable range safety rules and commands.',
-          notes: '',
-          updatedAt: '2026-12-10T00:00:00.000Z'
-        }
-      ];
-      billDrillReferences.forEach(reference => {
-        const index = entries.findIndex(item => item.sourceId === reference.sourceId);
-        if (index === -1) entries.push(reference);
-        else entries[index] = { ...entries[index], ...reference };
-      });
-      const elPresidente = {
-        id: 'builtin-uspsa-99-11',
-        sourceId: 'uspsa-99-11',
-        name: 'El Presidente — USPSA Classifier 99-11',
-        category: 'Movement & Transitions',
-        focus: 'Maintaining a consistent visual confirmation standard while moving through the drill. Weapons handling and reload mechanics.',
-        logistics: 'Three USPSA cardboard targets; 12 rounds.',
-        safety: 'Obey the 180-degree rule and all applicable range safety rules and commands.',
-        notes: '',
-        sourceUrl: 'https://uspsa.org/classifiers',
-        sourceLabel: 'Official USPSA Classifier Library',
-        updatedAt: '2026-12-09T00:00:00.000Z'
-      };
-      const elPresidenteIndex = entries.findIndex(item => item.sourceId === 'uspsa-99-11');
-      if (elPresidenteIndex === -1) entries.push(elPresidente);
-      else entries[elPresidenteIndex] = { ...entries[elPresidenteIndex], ...elPresidente };
       localStorage.setItem(key, JSON.stringify(entries));
     } catch (_) { entries = []; }
   };
