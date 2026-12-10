@@ -123,11 +123,11 @@
     $('drillEditorTitle').textContent = item ? 'Edit Reference' : 'Add Drill Reference';
     $('drillName').value = item?.name || '';
     $('drillCategory').value = item?.category || categories[0];
-    $('drillFocus').value = item?.focus || '';
-    $('drillInstructions').value = item?.instructions || '';
-    $('drillLogistics').value = item?.logistics || '';
-    $('drillSafety').value = item?.safety || '';
-    $('drillInstructorNotes').value = item?.notes || '';
+    $('drillSetupTargets').value = item?.setupTargets || '';
+    $('drillRoundGear').value = item?.roundGear || '';
+    $('drillStartPosition').value = item?.startPosition || '';
+    $('drillProcedure').value = item?.procedure || '';
+    $('drillScoringPar').value = item?.scoringPar || '';
     $('drillDelete').classList.toggle('hidden', !item);
     show('drillEditorScreen');
   }
@@ -137,7 +137,7 @@
     $('drillDetailTitle').textContent = item.name;
     $('drillDetailCategory').textContent = item.category;
     const root = $('drillDetailContent'); root.replaceChildren();
-    [['Drill Name',item.name],['Setup & Targets','Not provided.'],['Round Count & Gear','Not provided.'],['Start Position','Not provided.'],['Procedure (Course of Fire)','Not provided.'],['Scoring & Par Time','Not provided.'],['Existing Reference Notes',item.focus],['Existing Setup / Logistics',item.logistics],['Safety & Administrative Notes',item.safety],['Instructor Notes',item.notes]].forEach(([heading,value]) => {
+    [['Drill Name',item.name],['Setup & Targets',item.setupTargets],['Round Count & Gear',item.roundGear],['Start Position',item.startPosition],['Procedure (Course of Fire)',item.procedure],['Scoring & Par Time',item.scoringPar]].forEach(([heading,value]) => {
       const section = document.createElement('section'); section.className = 'drill-detail-block';
       const h = document.createElement('h3'); h.textContent = heading;
       const p = document.createElement('p'); p.textContent = value || 'Not provided.';
@@ -189,7 +189,7 @@
     $('drillDetailBack')?.addEventListener('click', openLibrary);
     $('drillForm')?.addEventListener('submit', event => {
       event.preventDefault();
-      const item = {id:editingId || String(Date.now()),name:$('drillName').value.trim(),category:$('drillCategory').value,focus:$('drillFocus').value.trim(),instructions:$('drillInstructions').value.trim(),logistics:$('drillLogistics').value.trim(),safety:$('drillSafety').value.trim(),notes:$('drillInstructorNotes').value.trim(),updatedAt:new Date().toISOString()};
+      const item = {id:editingId || String(Date.now()),name:$('drillName').value.trim(),category:$('drillCategory').value,setupTargets:$('drillSetupTargets').value.trim(),roundGear:$('drillRoundGear').value.trim(),startPosition:$('drillStartPosition').value.trim(),procedure:$('drillProcedure').value.trim(),scoringPar:$('drillScoringPar').value.trim(),updatedAt:new Date().toISOString()};
       if (!item.name) return;
       if (editingId) entries=entries.map(old => old.id===editingId ? item : old); else entries.push(item);
       save(); openLibrary();
