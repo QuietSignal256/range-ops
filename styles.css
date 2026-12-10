@@ -229,3 +229,46 @@ footer { font-size:.75rem; }
 @media (prefers-reduced-motion:reduce) {
  *, *:before, *:after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
 }
+
+
+/* Clear information hierarchy for stage briefings. */
+#stageDetail > .gold {
+  display: inline-block;
+  margin: 8px 0 4px;
+  color: var(--gold);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+#stageDetail > #stageHeading {
+  margin: 6px 0 18px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 8vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.12;
+}
+#stageDetail > .note {
+  border-left: 4px solid var(--gold);
+  padding: 18px 18px 20px;
+}
+#stageDetail > .note > b {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: .82rem;
+  letter-spacing: .18em;
+}
+#stageDetail > .note > #stageDescriptionDisplay {
+  margin: 0;
+  font-size: clamp(1.05rem, 4.2vw, 1.16rem);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: .005em;
+}
+#stageDetail [data-stage-countdown] {
+  margin-top: 22px;
+}
+#stageDetail .stage-navigation {
+  margin-top: 22px;
+}
