@@ -64,7 +64,7 @@
       const gain = audioContext.createGain();
       const now = audioContext.currentTime;
       oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(1400, now);
+      oscillator.frequency.setValueAtTime(1800, now);
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.setValueAtTime(0.18, now + 0.28);
       gain.gain.linearRampToValueAtTime(0, now + 0.3);
