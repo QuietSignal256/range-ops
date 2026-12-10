@@ -13,6 +13,35 @@
       if (!Array.isArray(entries)) entries = [];
       entries = entries.filter(item => item.category !== 'Decision-Making');
       entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
+      const billDrillReferences = [
+        {
+          id: 'builtin-pistol-bill-drill',
+          sourceId: 'pistol-bill-drill',
+          name: 'Pistol Bill Drill',
+          category: 'Movement & Transitions',
+          focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
+          logistics: 'One USPSA cardboard target.',
+          safety: 'Obey all applicable range safety rules and commands.',
+          notes: '',
+          updatedAt: '2026-12-10T00:00:00.000Z'
+        },
+        {
+          id: 'builtin-rifle-bill-drill',
+          sourceId: 'rifle-bill-drill',
+          name: 'Rifle Bill Drill',
+          category: 'Movement & Transitions',
+          focus: 'Developing consistent visual confirmation and stable rifle handling in a multi-distance training context.',
+          logistics: 'One USPSA cardboard target.',
+          safety: 'Obey all applicable range safety rules and commands.',
+          notes: '',
+          updatedAt: '2026-12-10T00:00:00.000Z'
+        }
+      ];
+      billDrillReferences.forEach(reference => {
+        const index = entries.findIndex(item => item.sourceId === reference.sourceId);
+        if (index === -1) entries.push(reference);
+        else entries[index] = { ...entries[index], ...reference };
+      });
       const elPresidente = {
         id: 'builtin-uspsa-99-11',
         sourceId: 'uspsa-99-11',
