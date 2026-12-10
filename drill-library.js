@@ -12,6 +12,7 @@
       entries = JSON.parse(localStorage.getItem(key) || '[]');
       if (!Array.isArray(entries)) entries = [];
       entries = entries.filter(item => item.category !== 'Decision-Making');
+      entries = entries.filter(item => item.sourceId !== 'pistol-bill-drill');
       entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
       const foundationalReferences = [
         {
@@ -43,17 +44,6 @@
         else entries[index] = { ...entries[index], ...reference };
       });
       const billDrillReferences = [
-        {
-          id: 'builtin-pistol-bill-drill',
-          sourceId: 'pistol-bill-drill',
-          name: 'Pistol Bill Drill Rundown',
-          category: 'Movement & Transitions',
-          focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
-          logistics: 'One USPSA cardboard target.',
-          safety: 'Obey all applicable range safety rules and commands.',
-          notes: '',
-          updatedAt: '2026-12-10T00:00:00.000Z'
-        },
         {
           id: 'builtin-rifle-bill-drill',
           sourceId: 'rifle-bill-drill',
