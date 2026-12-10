@@ -137,7 +137,7 @@
     $('drillDetailTitle').textContent = item.name;
     $('drillDetailCategory').textContent = item.category;
     const root = $('drillDetailContent'); root.replaceChildren();
-    [['Drill Name',item.name],['Setup & Targets',item.setupTargets],['Round Count & Gear',item.roundGear],['Start Position',item.startPosition],['Procedure (Course of Fire)',item.procedure],['Scoring & Par Time',item.scoringPar]].forEach(([heading,value]) => {
+    [['Setup & Targets',item.setupTargets],['Round Count & Gear',item.roundGear],['Start Position',item.startPosition],['Procedure (Course of Fire)',item.procedure],['Scoring & Par Time',item.scoringPar]].forEach(([heading,value]) => {
       const section = document.createElement('section'); section.className = 'drill-detail-block';
       const h = document.createElement('h3'); h.textContent = heading;
       const p = document.createElement('p'); p.textContent = value || 'Not provided.';
