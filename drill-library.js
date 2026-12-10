@@ -164,6 +164,13 @@
             <label>Charlie <span>3 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="charlie"></label>
             <label>Delta <span>1 point each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="delta"></label>
           </div>
+        <fieldset class="hf-breakdown">
+          <legend>Penalties</legend>
+          <div class="hf-hit-grid">
+            <label>Misses <span>−10 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="misses"></label>
+            <label>No-shoots <span>−10 points each</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-hf="noShoots"></label>
+          </div>
+        </fieldset>
         </fieldset>
         <label>Total points</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 120" data-hf="points">
         <label>Time (seconds)</label><input type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 18.45" data-hf="time">
