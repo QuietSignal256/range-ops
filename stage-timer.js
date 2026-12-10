@@ -8,9 +8,8 @@
   const input = root.querySelector("[data-timer-duration]");
   const status = root.querySelector("[data-timer-status]");
   const start = root.querySelector("[data-timer-start]");
-  const pause = root.querySelector("[data-timer-pause]");
   const reset = root.querySelector("[data-timer-reset]");
-  if (![display, input, status, start, pause, reset].every(Boolean)) return;
+  if (![display, input, status, start, reset].every(Boolean)) return;
 
   // Match Dry Fire Timer: whole seconds or seconds.hundredths.
   const parse = value => {
@@ -41,7 +40,6 @@
     interval = null;
     running = false;
     start.disabled = false;
-    pause.disabled = true;
   };
   const tone = () => {
     try {
@@ -107,18 +105,9 @@
     deadline = Date.now() + remaining * 1000;
     running = true;
     start.disabled = true;
-    pause.disabled = false;
     setStatus("RUNNING");
     interval = window.setInterval(tick, 10);
     tick();
-  });
-  pause.addEventListener("click", () => {
-    if (!running) return;
-    tick();
-    if (running) {
-      stop();
-      setStatus("PAUSED");
-    }
   });
   reset.addEventListener("click", resetTimer);
   render();
