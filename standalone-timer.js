@@ -4,6 +4,24 @@
   const root = document.querySelector("[data-standalone-countdown]");
   if (!root) return;
 
+  // Keep one options panel and one control for each setting.
+  const optionPanels = root.querySelectorAll(".standalone-timer-options");
+  optionPanels.forEach((panel, index) => {
+    if (index > 0) panel.remove();
+  });
+  const optionsPanel = root.querySelector(".standalone-timer-options");
+  if (optionsPanel) {
+    const seenOptions = new Set();
+    optionsPanel.querySelectorAll("label").forEach(label => {
+      const checkbox = label.querySelector("input[type='checkbox']");
+      const key = checkbox?.hasAttribute("data-timer-par") ? "par"
+        : checkbox?.hasAttribute("data-timer-delayed-start") ? "delayed"
+        : label.textContent.trim().toLowerCase();
+      if (seenOptions.has(key)) label.remove();
+      else seenOptions.add(key);
+    });
+  }
+
   const display = root.querySelector("[data-timer-display]");
   const input = root.querySelector("[data-timer-duration]");
   const status = root.querySelector("[data-timer-status]");
