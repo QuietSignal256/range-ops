@@ -83,3 +83,18 @@
   font-size: clamp(2rem, 8vw, 2.6rem);
   line-height: 1.1;
 }
+
+
+/* Make the standalone Dry Fire Timer start action prominent on mobile. */
+[data-standalone-countdown] [data-timer-start] {
+  flex: 1 1 100%;
+  min-height: 76px;
+  padding: 20px 28px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  border-radius: 14px;
+}
+[data-standalone-countdown] .timer-interface-actions {
+  gap: 12px;
+}
