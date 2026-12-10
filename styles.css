@@ -321,3 +321,43 @@ header #status { color: #C5D1BD; border-color: var(--line); }
 #drillDetailContent .drill-detail-block h3 { color: var(--gold); }
 #drillDetailContent .drill-detail-block h3:before { background: var(--gold); }
 button:focus-visible, :focus-visible { outline-color: var(--gold); }
+
+
+/* Range Buddy field-mark artwork and restrained topographic texture. */
+:root { --brand-ink:#151A16; --brand-panel:#252F27; --brand-line:#465744; --brand-sage:#A0A77A; }
+header { background:#1B241D; position:sticky; isolation:isolate; }
+header:after {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.13; pointer-events:none;
+  background-image:url("assets/topo-pattern.svg"); background-size:240px 160px; background-position:right center;
+}
+.mark {
+  width:48px; height:48px; flex:0 0 48px; padding:5px; display:grid; place-items:center;
+  border:1px solid var(--brand-line); border-radius:13px;
+  background:linear-gradient(145deg,#344333,#1b241d);
+  box-shadow:inset 0 1px 0 #ffffff12,0 3px 10px #0003;
+}
+.brand-mark { width:100%; height:100%; overflow:visible; }
+.brand-ring { fill:none; stroke:var(--brand-sage); stroke-width:1.5; }
+.brand-ring-inner { stroke-opacity:.45; stroke-dasharray:2.5 3; }
+.brand-tick { fill:none; stroke:#C5CBAA; stroke-width:1.5; stroke-linecap:round; }
+.brand-reticle { fill:none; stroke:#E5E8DE; stroke-width:2; stroke-linecap:round; }
+.brand-center { fill:var(--brand-sage); stroke:#151A16; stroke-width:.8; stroke-linejoin:round; }
+header h1 { font-family:var(--font-heading); font-size:1.28rem; letter-spacing:.035em; }
+#home .tile.home-card { overflow:hidden; isolation:isolate; }
+#home .tile.home-card:before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.16;
+  background:url("assets/topo-pattern.svg") right bottom / 190px 125px no-repeat;
+}
+#home .tile.home-card .tile-icon {
+  width:31px; height:31px; flex-basis:31px; padding:5px;
+  border:1px solid #71806488; border-radius:9px;
+  background:#151A1640; color:var(--gold);
+}
+#home .tile.home-card:hover .tile-icon { background:#A0A77A18; border-color:var(--gold); }
+.home-group-title { display:flex; align-items:center; gap:10px; }
+.home-group-title:after { content:""; height:1px; flex:1; background:linear-gradient(90deg,var(--line),transparent); }
+#drillEntries .tile, #courseButtons .tile {
+  background-image:linear-gradient(110deg,#2b382d,#202820);
+  box-shadow:inset 0 1px 0 #ffffff08,0 4px 14px #0002;
+}
+footer { background:#1B241D; color:var(--muted); }
