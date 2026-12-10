@@ -184,3 +184,21 @@
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
+
+
+/* Timer displays: high contrast, large numerals and comfortable controls. */
+[data-standalone-countdown] .timer-interface-display,
+[data-stage-countdown] .timer-interface-display {
+ font-family:var(--font-numeric,"JetBrains Mono",monospace);
+ font-size:clamp(3.35rem,17vw,5.5rem);
+ line-height:1.15;
+ letter-spacing:-.045em;
+}
+[data-standalone-countdown] .timer-duration-label,
+[data-stage-countdown] .timer-duration-label { font-size:.95rem; line-height:1.45; }
+[data-standalone-countdown] .timer-duration-input,
+[data-stage-countdown] .timer-duration-input { min-height:50px; font-size:1.2rem; }
+[data-standalone-countdown] .timer-interface-actions button,
+[data-stage-countdown] .timer-interface-actions button { min-height:52px; font-size:1rem; }
+[data-standalone-countdown] [data-timer-start] { min-height:76px; font-size:1.3rem; }
+[data-standalone-countdown] .standalone-timer-options label { min-height:42px; font-size:.98rem; line-height:1.4; }
