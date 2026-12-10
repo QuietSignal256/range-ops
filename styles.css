@@ -361,3 +361,59 @@ header h1 { font-family:var(--font-heading); font-size:1.28rem; letter-spacing:.
   box-shadow:inset 0 1px 0 #ffffff08,0 4px 14px #0002;
 }
 footer { background:#1B241D; color:var(--muted); }
+
+/* Full-card home tiles: oversized artwork with titles overlaid */
+#home .tile.home-card {
+  min-height: 158px;
+  padding: 0;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg,#2B382D,#202820);
+}
+#home .tile.home-card .tile-icon {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold);
+  stroke-width: .72;
+  opacity: .38;
+}
+#home .tile.home-card > span:not(.home-card-arrow) {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: linear-gradient(0deg,#151A16 4%,#151A16E8 68%,transparent 100%);
+  color: var(--text);
+  font-size: .94rem;
+  line-height: 1.25;
+}
+#home .tile.home-card b { font-weight: 750; }
+#home .tile.home-card .home-card-arrow { display: none; }
+#home .tile.home-card:hover .tile-icon {
+  opacity: .55;
+  background: transparent;
+  border: 0;
+}
+@media(max-width:360px) {
+  #home .tile.home-card { min-height: 148px; padding: 0; }
+  #home .tile.home-card > span:not(.home-card-arrow) { font-size: 1rem; }
+}
+
