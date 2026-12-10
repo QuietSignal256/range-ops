@@ -1,4 +1,4 @@
-const CACHE='range-buddy-v70';
+const CACHE='range-buddy-v71';
 const FILES=['./','./index.html','./styles.css','./app.js','./standalone-timer.js','./standalone-timer.legacy.js','./stage-timer.js','./timer-styles.css','./par-time.js','./stage-par.js','./stages.json','./resources/DryFire Training Program.pdf','./manifest.webmanifest','./drill-library.css','./drill-library.js','./icons/icon-192.svg','./icons/icon-512.svg','./assets/topo-pattern.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
