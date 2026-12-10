@@ -10,3 +10,22 @@
 .drill-detail-block{padding:15px 0;border-bottom:1px solid var(--line)}
 .drill-detail-block h3{margin:0 0 8px;color:var(--gold);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
 .drill-detail-block p{margin:0;white-space:pre-wrap;line-height:1.55}
+
+/* Stage-briefing inspired presentation for drill reference pages */
+#drillDetailScreen{position:relative}
+#drillDetailScreen #drillDetailTitle{margin:8px 0 6px;font-size:1.65rem;letter-spacing:.015em}
+#drillDetailScreen #drillDetailCategory{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:5px 9px;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);border-radius:4px;color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#drillDetailContent{margin-top:20px;padding:14px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,var(--gold) 4%),var(--panel));}
+#drillDetailContent:before{content:"STAGE BRIEFING";display:block;padding:0 0 12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.2em}
+#drillDetailContent .drill-detail-block{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:15px 2px;border-bottom:1px solid var(--line)}
+#drillDetailContent .drill-detail-block:last-child{border-bottom:0}
+#drillDetailContent .drill-detail-block h3{display:flex;align-items:center;gap:8px;margin:0;color:var(--gold);font-size:.72rem;letter-spacing:.12em}
+#drillDetailContent .drill-detail-block h3:before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+#drillDetailContent .drill-detail-block p{font-size:.96rem;line-height:1.6;color:var(--text)}
+#drillDetailScreen #drillEdit{margin-top:16px}
+@media(min-width:700px){
+  #drillDetailContent{padding:20px 24px}
+  #drillDetailContent .drill-detail-block{grid-template-columns:minmax(180px, .34fr) minmax(0,1fr);gap:18px;align-items:start}
+  #drillDetailContent .drill-detail-block h3{padding-top:3px}
+}
+
