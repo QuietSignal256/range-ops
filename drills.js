@@ -88,7 +88,7 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     safety: 'Obey all applicable range safety rules and commands.',
     notes: '',
     hideHitFactor: true,
-    resultLog: true
+    resultLog: 'go'
   },
   {
     id: 'builtin-team-invite',
@@ -104,6 +104,21 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     safety: 'Obey all applicable range safety rules and commands.',
     notes: '',
     hideHitFactor: true,
-    resultLog: true
+    resultLog: 'go'
+  },
+  {
+    id: 'builtin-mxad',
+    sourceId: 'mxad',
+    name: 'MXAD',
+    category: 'Foundationals',
+    focus: 'Aggressive close-range shooting while staying relaxed, then a precise visual transition to a farther target.',
+    setupTargets: 'Two USPSA/IPSC targets. Target 1 at 5 yards. Target 2 at 12 yards (slightly offset).',
+    roundGear: '8 rounds.',
+    startPosition: 'Holstered; draw from concealment (OWB also common).',
+    procedure: 'On the buzzer: draw.\n\nEngage the 5-yard target with 6 rounds (A-zone focus).\n\nTransition to the 12-yard target and fire 2 rounds (A-zone).',
+    scoringPar: 'Common goal: 8 Alphas under about 2.50 seconds. Some trainers also use hit-factor scoring (points \u00f7 time).',
+    safety: 'Obey all applicable range safety rules and commands.',
+    notes: 'Developed by Matt Pranka (X-Ray Alpha). Designed to induce tension so the shooter learns to stay relaxed and eye-led on the transition.',
+    resultLog: 'hf'
   }
 ];

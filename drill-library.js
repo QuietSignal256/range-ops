@@ -23,6 +23,14 @@
     catch (_) {}
   };
 
+  const todayISO = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
   const read = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
@@ -43,7 +51,6 @@
     } catch (_) { entries = []; }
   };
   const save = () => localStorage.setItem(key, JSON.stringify(entries));
-  const esc = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function render() {
     const root = $('drillEntries');
@@ -87,7 +94,16 @@
     show('drillEditorScreen');
   }
 
+  function normalizeLogType(item) {
+    if (item.resultLog === 'hf' || item.resultLog === 'go') return item.resultLog;
+    if (item.resultLog === true) return 'go';
+    return null;
+  }
+
   function buildResultLog(item) {
+    const type = normalizeLogType(item);
+    if (!type) return null;
+
     const section = document.createElement('section');
     section.className = 'drill-detail-block drill-result-log';
 
@@ -97,12 +113,16 @@
 
     const note = document.createElement('p');
     note.className = 'tiny muted';
-    note.textContent = 'Record each shooter. Data stays on this device only.';
+    note.textContent = type === 'hf'
+      ? 'Record date and hit factor. Data stays on this device only.'
+      : 'Record each shooter. Data stays on this device only.';
     section.append(note);
 
     const table = document.createElement('table');
     table.className = 'drill-go-table';
-    table.innerHTML = '<thead><tr><th>Name</th><th>Result</th><th></th></tr></thead>';
+    table.innerHTML = type === 'hf'
+      ? '<thead><tr><th>Date</th><th>HF Score</th><th></th></tr></thead>'
+      : '<thead><tr><th>Name</th><th>Result</th><th></th></tr></thead>';
     const tbody = document.createElement('tbody');
     table.append(tbody);
     section.append(table);
@@ -122,11 +142,19 @@
 
     const logs = readLogs();
     let rows = Array.isArray(logs[item.id]) ? logs[item.id] : [];
-    if (!rows.length) rows = [{ name: '', result: '' }];
+    if (!rows.length) {
+      rows = type === 'hf'
+        ? [{ date: todayISO(), hf: '' }]
+        : [{ name: '', result: '' }];
+    }
 
     const persist = () => {
       const all = readLogs();
-      all[item.id] = rows.map(r => ({ name: r.name || '', result: r.result || '' }));
+      if (type === 'hf') {
+        all[item.id] = rows.map(r => ({ date: r.date || '', hf: r.hf || '' }));
+      } else {
+        all[item.id] = rows.map(r => ({ name: r.name || '', result: r.result || '' }));
+      }
       writeLogs(all);
     };
 
@@ -135,62 +163,106 @@
       rows.forEach((row, index) => {
         const tr = document.createElement('tr');
 
-        const nameTd = document.createElement('td');
-        const nameInput = document.createElement('input');
-        nameInput.type = 'text';
-        nameInput.placeholder = 'Shooter name';
-        nameInput.value = row.name || '';
-        nameInput.setAttribute('aria-label', 'Shooter name');
-        nameInput.addEventListener('input', () => {
-          rows[index].name = nameInput.value;
-          persist();
-        });
-        nameTd.append(nameInput);
+        if (type === 'hf') {
+          const dateTd = document.createElement('td');
+          const dateInput = document.createElement('input');
+          dateInput.type = 'date';
+          dateInput.value = row.date || todayISO();
+          dateInput.setAttribute('aria-label', 'Date');
+          dateInput.addEventListener('input', () => {
+            rows[index].date = dateInput.value;
+            persist();
+          });
+          dateTd.append(dateInput);
 
-        const resultTd = document.createElement('td');
-        const select = document.createElement('select');
-        select.setAttribute('aria-label', 'Go or No-Go');
-        [['', '\u2014'], ['go', 'Go'], ['no-go', 'No-Go']].forEach(([value, label]) => {
-          const opt = document.createElement('option');
-          opt.value = value;
-          opt.textContent = label;
-          select.append(opt);
-        });
-        select.value = row.result || '';
-        select.addEventListener('change', () => {
-          rows[index].result = select.value;
-          persist();
-        });
-        resultTd.append(select);
+          const hfTd = document.createElement('td');
+          const hfInput = document.createElement('input');
+          hfInput.type = 'number';
+          hfInput.step = 'any';
+          hfInput.inputMode = 'decimal';
+          hfInput.placeholder = 'e.g. 12.450';
+          hfInput.value = row.hf || '';
+          hfInput.setAttribute('aria-label', 'Hit factor score');
+          hfInput.addEventListener('input', () => {
+            rows[index].hf = hfInput.value;
+            persist();
+          });
+          hfTd.append(hfInput);
 
-        const removeTd = document.createElement('td');
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.className = 'drill-row-remove';
-        removeBtn.setAttribute('aria-label', 'Remove row');
-        removeBtn.textContent = '\u00d7';
-        removeBtn.addEventListener('click', () => {
-          rows.splice(index, 1);
-          if (!rows.length) rows.push({ name: '', result: '' });
-          persist();
-          renderRows();
-        });
-        removeTd.append(removeBtn);
+          const removeTd = document.createElement('td');
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'drill-row-remove';
+          removeBtn.setAttribute('aria-label', 'Remove row');
+          removeBtn.textContent = '\u00d7';
+          removeBtn.addEventListener('click', () => {
+            rows.splice(index, 1);
+            if (!rows.length) rows.push({ date: todayISO(), hf: '' });
+            persist();
+            renderRows();
+          });
+          removeTd.append(removeBtn);
 
-        tr.append(nameTd, resultTd, removeTd);
+          tr.append(dateTd, hfTd, removeTd);
+        } else {
+          const nameTd = document.createElement('td');
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.placeholder = 'Shooter name';
+          nameInput.value = row.name || '';
+          nameInput.setAttribute('aria-label', 'Shooter name');
+          nameInput.addEventListener('input', () => {
+            rows[index].name = nameInput.value;
+            persist();
+          });
+          nameTd.append(nameInput);
+
+          const resultTd = document.createElement('td');
+          const select = document.createElement('select');
+          select.setAttribute('aria-label', 'Go or No-Go');
+          [['', '\u2014'], ['go', 'Go'], ['no-go', 'No-Go']].forEach(([value, label]) => {
+            const opt = document.createElement('option');
+            opt.value = value;
+            opt.textContent = label;
+            select.append(opt);
+          });
+          select.value = row.result || '';
+          select.addEventListener('change', () => {
+            rows[index].result = select.value;
+            persist();
+          });
+          resultTd.append(select);
+
+          const removeTd = document.createElement('td');
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'drill-row-remove';
+          removeBtn.setAttribute('aria-label', 'Remove row');
+          removeBtn.textContent = '\u00d7';
+          removeBtn.addEventListener('click', () => {
+            rows.splice(index, 1);
+            if (!rows.length) rows.push({ name: '', result: '' });
+            persist();
+            renderRows();
+          });
+          removeTd.append(removeBtn);
+
+          tr.append(nameTd, resultTd, removeTd);
+        }
+
         tbody.append(tr);
       });
     };
 
     addBtn.addEventListener('click', () => {
-      rows.push({ name: '', result: '' });
+      rows.push(type === 'hf' ? { date: todayISO(), hf: '' } : { name: '', result: '' });
       persist();
       renderRows();
     });
 
     clearBtn.addEventListener('click', () => {
       if (!confirm('Clear this results log on this device?')) return;
-      rows = [{ name: '', result: '' }];
+      rows = type === 'hf' ? [{ date: todayISO(), hf: '' }] : [{ name: '', result: '' }];
       persist();
       renderRows();
     });
@@ -211,15 +283,21 @@
       const p = document.createElement('p'); p.textContent = value || 'Not provided.';
       section.append(h,p); root.append(section);
     });
+    if (item.notes) {
+      const notes = document.createElement('section');
+      notes.className = 'drill-detail-block';
+      const h = document.createElement('h3');
+      h.textContent = 'Notes';
+      const p = document.createElement('p');
+      p.textContent = item.notes;
+      notes.append(h, p);
+      root.append(notes);
+    }
     if (item.sourceUrl) {
       const source = document.createElement('section'); source.className = 'drill-detail-block';
       const heading = document.createElement('h3'); heading.textContent = 'Official Source';
       const link = document.createElement('a'); link.href = item.sourceUrl; link.textContent = item.sourceLabel || 'Open source'; link.target = '_blank'; link.rel = 'noopener noreferrer';
       source.append(heading, link); root.append(source);
-    }
-
-    if (item.resultLog) {
-      root.append(buildResultLog(item));
     }
 
     if (!item.hideHitFactor) {
@@ -254,6 +332,9 @@
       root.append(calculator);
       window.initRangeBuddyHitFactorCalculator?.(calculator);
     }
+
+    const log = buildResultLog(item);
+    if (log) root.append(log);
 
     $('drillEdit').onclick = () => editor(item);
     show('drillDetailScreen');
