@@ -92,25 +92,36 @@ $('easterEggTrigger')?.addEventListener('keydown', event => {
   }
 });
 
-// Medical checklist
-const medicalChecks = [...document.querySelectorAll('[data-med-check]')];
-function updateMedicalProgress() {
-  const done = medicalChecks.filter(check => check.checked).length;
-  const total = medicalChecks.length;
-  if ($('medicalProgress')) $('medicalProgress').textContent = `${done} of ${total} items verified`;
-  if ($('medicalStatus')) $('medicalStatus').textContent = done === total && total > 0 ? 'Complete' : 'Not complete';
-  if ($('medicalProgressBar')) $('medicalProgressBar').style.width = `${total ? (done / total * 100) : 0}%`;
+// Medical briefing: automatically persist entered information on this device.
+const medicalStorageKey = 'rangeUtilityMedicalBriefing';
+const medicalFields = [...document.querySelectorAll('#medicalView input:not([type="checkbox"]), #medicalView textarea')];
+function saveMedicalBriefing() {
+  const values = {};
+  medicalFields.forEach(field => { values[field.id] = field.value; });
+  try { localStorage.setItem(medicalStorageKey, JSON.stringify(values)); }
+  catch (error) { console.warn('Medical briefing could not be saved on this device.', error); }
 }
-medicalChecks.forEach(check => check.addEventListener('change', updateMedicalProgress));
-$('newMedicalBriefing')?.addEventListener('click', () => {
-  if (!window.confirm('Start a new medical briefing? This clears all entered information and checklist marks.')) return;
-  document.querySelectorAll('#medicalView input, #medicalView textarea').forEach(field => {
-    if (field.type === 'checkbox') field.checked = false;
-    else field.value = '';
-  });
-  updateMedicalProgress();
+function restoreMedicalBriefing() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(medicalStorageKey) || '{}');
+    medicalFields.forEach(field => {
+      if (Object.prototype.hasOwnProperty.call(saved, field.id)) field.value = saved[field.id];
+    });
+  } catch (error) {
+    console.warn('Saved medical briefing could not be restored.', error);
+  }
+}
+medicalFields.forEach(field => {
+  field.addEventListener('input', saveMedicalBriefing);
+  field.addEventListener('change', saveMedicalBriefing);
 });
-updateMedicalProgress();
+restoreMedicalBriefing();
+$('newMedicalBriefing')?.addEventListener('click', () => {
+  if (!window.confirm('Start a new medical briefing? This clears all entered information saved on this device.')) return;
+  medicalFields.forEach(field => { field.value = ''; });
+  try { localStorage.removeItem(medicalStorageKey); }
+  catch (error) { console.warn('Saved medical briefing could not be cleared.', error); }
+});
 
 // Course loading and navigation
 function makeTileIcon(kind) {
