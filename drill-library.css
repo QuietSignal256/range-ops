@@ -1,0 +1,12 @@
+
+.drill-search{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-size:16px;margin:12px 0}
+.drill-entry{display:flex;align-items:center;gap:12px;width:100%;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);text-align:left}
+.drill-entry strong{display:block}.drill-entry small{display:block;color:var(--muted);margin-top:4px}
+.drill-form{display:grid;gap:12px;margin:18px 0}
+.drill-form label{display:grid;gap:7px;font-size:.85rem;font-weight:700}
+.drill-form input,.drill-form textarea,.drill-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.drill-form textarea{min-height:82px;resize:vertical}
+.drill-actions{display:flex;gap:10px;flex-wrap:wrap}
+.drill-detail-block{padding:15px 0;border-bottom:1px solid var(--line)}
+.drill-detail-block h3{margin:0 0 8px;color:var(--gold);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.drill-detail-block p{margin:0;white-space:pre-wrap;line-height:1.55}
