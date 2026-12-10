@@ -116,3 +116,44 @@
 #drillDetailContent { border-color: var(--line); border-top-color: var(--gold); }
 #drillDetailContent .drill-detail-block h3 { color: var(--gold); }
 #drillDetailContent .drill-detail-block h3:before { background: var(--gold); }
+
+
+/* Coordinated field-guide artwork for drill cards and reference pages. */
+#drillLibraryScreen .course-list .tile,
+#drillDetailContent {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background-image:linear-gradient(135deg,#2B382D 0%,#202820 72%);
+}
+#drillLibraryScreen .course-list .tile:after,
+#drillDetailContent:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
+  background:url("assets/topo-pattern.svg") right bottom / 220px 145px no-repeat;
+}
+#drillLibraryScreen .drill-search,
+#drillEditorScreen .drill-form input,
+#drillEditorScreen .drill-form textarea {
+  box-shadow:inset 0 1px 2px #0003;
+}
+#drillDetailScreen #drillDetailCategory {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#1B241D;
+}
+#drillDetailScreen #drillDetailCategory:before {
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 3px #A0A77A22;
+}
