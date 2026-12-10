@@ -2,13 +2,13 @@
 (() => {
   const $ = id => document.getElementById(id);
   const key = 'rangeBuddyDrillLibrary';
-  const categories = ['Fundamentals','Movement & Transitions','Decision-Making','Low-Light','Team Training','Other'];
+  const categories = ['Foundationals','Movement & Transitions','Low-Light','Team Training','Other'];
   let entries = [];
   let editingId = null;
   let query = '';
   let filter = 'All';
   const read = () => {
-    try { entries = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(entries)) entries = []; }
+    try { entries = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(entries)) entries = []; entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; if (item.category === 'Decision-Making') item.category = 'Other'; }); }
     catch (_) { entries = []; }
   };
   const save = () => localStorage.setItem(key, JSON.stringify(entries));
