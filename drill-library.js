@@ -100,10 +100,140 @@
     if (drill.id === 'bill-drill' || drill.name.trim().toLocaleLowerCase() === 'bill drill') {
       addBillDrillPerformanceTools(root, drill);
     }
+    const excludedSessionLogs = ['stand and deliver', 'team invite'];
+    if (!excludedSessionLogs.includes(drill.name.trim().toLocaleLowerCase())) {
+      addDrillSessionNotes(root, drill);
+    }
     $('drillEdit').hidden = drill.source === 'code';
     $('drillEdit').onclick = () => openEditor(drill);
     $('drillDetailBack').onclick = () => show('drillLibraryScreen');
     show('drillDetailScreen');
+  }
+
+  function addDrillSessionNotes(root, drill) {
+    const section = document.createElement('section');
+    section.className = 'drill-session-notes';
+    section.innerHTML = `
+      <h3>SESSION NOTES</h3>
+      <p class="muted">Record a date and notes from each training session. Entries are saved on this device.</p>
+      <form class="drill-session-notes-form" data-session-form>
+        <label>Date<input type="date" data-session-date required></label>
+        <label>Notes<textarea data-session-text rows="3" placeholder="Add notes from this session..." required></textarea></label>
+        <input type="hidden" data-session-edit-id>
+        <div class="drill-log-actions">
+          <button class="primary" type="submit" data-session-submit>Save Session</button>
+          <button class="secondary" type="button" data-session-cancel hidden>Cancel Edit</button>
+        </div>
+      </form>
+      <div data-session-list></div>`;
+    root.append(section);
+
+    const form = section.querySelector('[data-session-form]');
+    const dateInput = section.querySelector('[data-session-date]');
+    const notesInput = section.querySelector('[data-session-text]');
+    const editInput = section.querySelector('[data-session-edit-id]');
+    const submitButton = section.querySelector('[data-session-submit]');
+    const cancelButton = section.querySelector('[data-session-cancel]');
+    const list = section.querySelector('[data-session-list]');
+    const storageKey = 'rangeBuddySessionNotes:' + drill.id;
+
+    const readEntries = () => {
+      try {
+        const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        return Array.isArray(entries) ? entries.filter(entry =>
+          entry && typeof entry.id === 'string' &&
+          typeof entry.date === 'string' && typeof entry.notes === 'string'
+        ) : [];
+      } catch (_) { return []; }
+    };
+    const writeEntries = entries => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(entries));
+        return true;
+      } catch (_) {
+        alert('Could not save session notes on this device. Check available browser storage.');
+        return false;
+      }
+    };
+    const resetForm = () => {
+      form.reset();
+      editInput.value = '';
+      submitButton.textContent = 'Save Session';
+      cancelButton.hidden = true;
+    };
+    const renderEntries = () => {
+      const entries = readEntries().sort((a,b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+      list.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = 'No session notes yet. Add your first session above.';
+        list.append(empty);
+        return;
+      }
+      entries.forEach(entry => {
+        const card = document.createElement('article');
+        card.className = 'drill-session-note-entry';
+        const date = document.createElement('strong');
+        date.textContent = entry.date;
+        const notes = document.createElement('p');
+        notes.textContent = entry.notes;
+        const actions = document.createElement('div');
+        actions.className = 'drill-log-actions';
+        const edit = makeButton('Edit', 'secondary drill-row-action', () => {
+          dateInput.value = entry.date;
+          notesInput.value = entry.notes;
+          editInput.value = entry.id;
+          submitButton.textContent = 'Save Changes';
+          cancelButton.hidden = false;
+          dateInput.focus();
+        });
+        const remove = makeButton('Delete', 'secondary drill-row-action', () => {
+          if (!confirm('Delete this session note?')) return;
+          if (writeEntries(readEntries().filter(item => item.id !== entry.id))) {
+            if (editInput.value === entry.id) resetForm();
+            renderEntries();
+          }
+        });
+        actions.append(edit, remove);
+        card.append(date, notes, actions);
+        list.append(card);
+      });
+    };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const date = dateInput.value;
+      const notes = notesInput.value.trim();
+      if (!date || !notes) {
+        alert('Enter a date and session notes.');
+        return;
+      }
+      const entries = readEntries();
+      const editing = editInput.value;
+      const now = Date.now();
+      let updated;
+      if (editing) {
+        if (!entries.some(entry => entry.id === editing)) {
+          alert('That session note could not be found. Please add it again.');
+          resetForm();
+          renderEntries();
+          return;
+        }
+        updated = entries.map(entry => entry.id === editing
+          ? {...entry, date, notes, updatedAt: now} : entry);
+      } else {
+        updated = [...entries, {
+          id: window.crypto?.randomUUID ? crypto.randomUUID() : String(now) + Math.random(),
+          date, notes, createdAt: now
+        }];
+      }
+      if (writeEntries(updated)) {
+        resetForm();
+        renderEntries();
+      }
+    });
+    cancelButton.addEventListener('click', resetForm);
+    renderEntries();
   }
 
   function addBillDrillPerformanceTools(root, drill) {
