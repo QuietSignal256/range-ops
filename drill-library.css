@@ -225,3 +225,19 @@
 .drill-category.active{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--panel));color:var(--text)}
 .drill-empty{padding:18px 14px;border:1px dashed var(--line);border-radius:10px;line-height:1.55}
 @media(max-width:420px){.drill-category-tabs{grid-template-columns:1fr}.drill-category{min-height:44px}}
+
+
+/* Bill Drill hit-factor calculator and date / hit-factor history */
+.drill-performance{display:grid;gap:14px;margin-top:22px;padding:16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;background:linear-gradient(145deg,#263327,#1b241d)}
+.drill-performance>h3,.drill-performance-log>h3{margin:0;color:var(--gold);font-family:var(--font-heading);font-size:1.05rem;letter-spacing:.12em}
+.drill-performance>.muted{margin:0;font-size:.9rem}
+.drill-performance .hit-factor-card{margin:0;padding:12px;background:transparent;border:0}
+.drill-performance .hit-factor-card>label{display:grid;gap:6px}
+.drill-performance .hit-factor-card>input{width:100%;min-height:48px}
+.drill-performance .hf-penalty-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.drill-performance-log{padding-top:12px;border-top:1px solid var(--line)}
+.drill-performance-table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+.drill-performance-table th,.drill-performance-table td{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.drill-performance-table th{color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.drill-performance-table td:last-child{font-family:var(--font-numeric);font-weight:700;color:var(--gold)}
+@media(max-width:380px){.drill-performance{padding:12px}.drill-performance .hf-penalty-grid{gap:7px}}
