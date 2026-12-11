@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const KEY = 'rangeBuddyDrillLibrary';
-  const categories = ['Foundational Skills', 'Movement & Transitions'];
+  const categories = ['Foundational Skills', 'Movement & Transitions', 'Team'];
   const fields = [
     ['setupTargets', 'Setup & Targets'],
     ['roundGear', 'Round Count & Gear'],

@@ -55,7 +55,7 @@
   <p class="muted">Browse saved drill reference cards.</p>
   <p class="tiny muted" id="builtinUnavailable" hidden>Built-in drill references are temporarily unavailable. You can still view, search, and add your own saved references.</p>
   <input class="drill-search" id="drillSearch" type="search" placeholder="Search drills by name..." aria-label="Search drills by name">
-  <div class="drill-category-tabs" role="group" aria-label="Drill categories"><button class="drill-category active" type="button" data-drill-category="All">All Drills</button><button class="drill-category" type="button" data-drill-category="Foundational Skills">Foundational Skills</button><button class="drill-category" type="button" data-drill-category="Movement &amp; Transitions">Movement &amp; Transitions</button></div>
+  <div class="drill-category-tabs" role="group" aria-label="Drill categories"><button class="drill-category active" type="button" data-drill-category="All">All Drills</button><button class="drill-category" type="button" data-drill-category="Foundational Skills">Foundational Skills</button><button class="drill-category" type="button" data-drill-category="Movement &amp; Transitions">Movement &amp; Transitions</button><button class="drill-category" type="button" data-drill-category="Team">Team</button></div>
   <div class="drill-actions"><button class="primary" id="drillAdd" type="button">+ Add Drill Reference</button></div>
   <div id="drillEntries" class="course-list"></div>
   <p class="tiny muted">References are saved locally on this device. They are not synced between devices.</p>
@@ -64,7 +64,7 @@
   <button class="back" id="drillCancel" type="button">‹ Drill Library</button>
   <p class="gold">DRILL REFERENCE</p><h2 id="drillEditorTitle">Add Drill Reference</h2>
   <form id="drillForm" class="drill-form">
-    <label>Category<select id="drillCategory" required><option value="Foundational Skills">Foundational Skills</option><option value="Movement &amp; Transitions">Movement &amp; Transitions</option></select></label>
+    <label>Category<select id="drillCategory" required><option value="Foundational Skills">Foundational Skills</option><option value="Movement &amp; Transitions">Movement &amp; Transitions</option><option value="Team">Team</option></select></label>
     <label>Drill Name<input id="drillName" maxlength="90" required placeholder="Enter a title"></label>
     <label>Setup & Targets<textarea id="drillSetupTargets" maxlength="1200"></textarea></label>
     <label>Round Count & Gear<textarea id="drillRoundGear" maxlength="1200"></textarea></label>

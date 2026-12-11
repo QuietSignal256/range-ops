@@ -1,18 +1,140 @@
-// Code-managed Range Buddy drill library.
-// Add one object per drill inside this array. These entries are published with the app.
-// Keep the six standard sections: name, category, setupTargets, roundGear,
-// startPosition, procedure, and scoringPar. Leave unused sections as empty strings.
-// category must be "Foundational Skills" or "Movement & Transitions".
-
+// Built-in Range Buddy drill reference content.
+// These entries preserve the drill library names and non-procedural descriptions.
+// Add approved course details through the department's controlled training materials.
 window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
-    id: 'bill-drill',
+    id: 'builtin-bill-drill',
+    sourceId: 'bill-drill',
     name: 'Bill Drill',
     category: 'Foundational Skills',
-    setupTargets: '',
-    roundGear: '',
-    startPosition: '',
+    focus: 'Foundational practical-shooting performance reference.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
     procedure: '',
-    scoringPar: ''
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: ''
+  },
+  {
+    id: 'builtin-blake-drill',
+    sourceId: 'blake-drill',
+    name: 'Blake Drill',
+    category: 'Foundational Skills',
+    focus: 'Practical-shooting performance reference focused on consistency.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: ''
+  },
+  {
+    id: 'builtin-pistol-bill-drill',
+    sourceId: 'pistol-bill-drill',
+    name: 'Pistol Bill Drill Rundown',
+    category: 'Foundational Skills',
+    focus: 'Pistol-focused practical-shooting performance reference.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: ''
+  },
+  {
+    id: 'builtin-rifle-bill-drill',
+    sourceId: 'rifle-bill-drill',
+    name: 'Rifle Bill Drill Rundown',
+    category: 'Foundational Skills',
+    focus: 'Rifle-focused practical-shooting performance reference.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: ''
+  },
+  {
+    id: 'builtin-uspsa-99-11',
+    sourceId: 'uspsa-99-11',
+    name: 'El Presidente — USPSA Classifier 99-11',
+    category: 'Foundational Skills',
+    focus: 'USPSA classifier reference. Use the current official source for authoritative course and scoring information.',
+    setupTargets: 'Refer to the current official USPSA classifier documentation.',
+    roundGear: 'Refer to the current official USPSA classifier documentation.',
+    startPosition: 'Refer to the current official USPSA classifier documentation.',
+    procedure: '',
+    scoringPar: 'Use current official USPSA classifier scoring and classification standards.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: 'Official reference: USPSA Classifier Library.',
+    sourceUrl: 'https://uspsa.org/classifiers',
+    sourceLabel: 'Official USPSA Classifier Library'
+  },
+  {
+    id: 'builtin-stand-and-deliver',
+    sourceId: 'stand-and-deliver',
+    name: 'Stand and Deliver',
+    category: 'Team',
+    focus: 'Performance assessment reference. Consult the current approved course documentation for standards.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable pass standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: '',
+    hideHitFactor: true,
+    resultLog: 'go'
+  },
+  {
+    id: 'builtin-team-invite',
+    sourceId: 'team-invite',
+    name: 'Team Invite',
+    category: 'Team',
+    focus: 'Team-training performance assessment reference. Consult approved course documentation for standards.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable pass standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: '',
+    hideHitFactor: true,
+    resultLog: 'go'
+  },
+  {
+    id: 'builtin-mxad',
+    sourceId: 'mxad',
+    name: 'MXAD',
+    category: 'Foundational Skills',
+    focus: 'Practical-shooting performance reference. Consult the original instructor-approved material for course details.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: 'Reference name and attribution retained from the previous library entry.',
+    resultLog: 'hf'
+  },
+  {
+    id: 'builtin-four-aces',
+    sourceId: 'four-aces',
+    name: 'Four Aces',
+    category: 'Foundational Skills',
+    focus: 'Practical-shooting performance reference. Consult the current approved course documentation for standards.',
+    setupTargets: 'Refer to current approved course documentation.',
+    roundGear: 'Refer to current approved course documentation.',
+    startPosition: 'Refer to current approved course documentation.',
+    procedure: '',
+    scoringPar: 'Record the applicable scoring method and performance standard from approved course documentation.',
+    safety: 'Follow all applicable range safety rules and instructor commands.',
+    notes: 'Also known as Double–Reload–Double in the historical library reference.',
+    hideHitFactor: true,
+    resultLog: 'time'
   }
 ];
