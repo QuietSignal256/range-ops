@@ -1,1 +1,0 @@
-/* Timer behavior is consolidated in app.js. */
