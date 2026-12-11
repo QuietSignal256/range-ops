@@ -6,7 +6,7 @@ let activeCourseIndex = -1;
 let activeStageIndex = 0;
 
 const footerLabel = document.querySelector('footer span');
-if (footerLabel) footerLabel.textContent = 'Reference tools';
+if (footerLabel) footerLabel.textContent = 'v1.0';
 
 const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen'];
 
