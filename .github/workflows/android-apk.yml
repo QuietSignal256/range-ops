@@ -40,6 +40,9 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Enable Android microphone permissions
+        run: node scripts/enable-android-microphone.js
+
       - name: Apply Range Ops launcher icon
         run: node scripts/apply-android-icon.js
 
