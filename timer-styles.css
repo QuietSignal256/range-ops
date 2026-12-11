@@ -515,3 +515,58 @@
   .shot-stats { grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .shot-stats strong { font-size: .85rem; }
 }
+
+
+/* Shot Timer options: compact side-by-side toggle row */
+[data-shot-timer] .shot-options-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  max-width: 320px;
+  margin: 0 auto 10px;
+}
+[data-shot-timer] .shot-options-top > label:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+[data-shot-timer] .shot-options-top > .shot-par-time-label {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  max-width: 220px;
+  justify-self: center;
+}
+[data-shot-timer] .shot-options-top > label:last-child {
+  grid-column: 2;
+  grid-row: 1;
+}
+[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+  min-height: 28px;
+  gap: 7px;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
+  width: 30px;
+  height: 17px;
+  flex-basis: 30px;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+  transform: translateX(13px);
+}
+@media (max-width: 360px) {
+  [data-shot-timer] .shot-options-top {
+    column-gap: 6px;
+  }
+  [data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+    gap: 5px;
+    font-size: .72rem;
+  }
+}
