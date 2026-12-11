@@ -220,13 +220,13 @@
   };
 
   const startMic = async () => {
-    const stream = await navigator.mediaDevices.getUserMedia([
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: {
         echoCancellation: false,
         noiseSuppression: false,
         autoGainControl: false
       }
-    ]);
+    });
     mediaStream = stream;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     audioCtx = audioCtx || new Ctx();
