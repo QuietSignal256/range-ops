@@ -32,32 +32,54 @@
   };
 
   const read = () => {
+    let saved = [];
     try {
-      const saved = JSON.parse(localStorage.getItem(key) || '[]');
-      entries = Array.isArray(saved) ? saved : [];
-      entries = entries.filter(item => item.category !== 'Decision-Making');
-      entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
-      entries = entries.filter(item => item.name !== 'Bill Drill' || item.sourceId === 'bill-drill' || item.id === 'builtin-bill-drill');
+      saved = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch (_) {
+      saved = [];
+    }
 
-      const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
-        ? window.RANGE_BUDDY_BUILTIN_DRILLS
-        : [];
-      builtins.forEach(reference => {
-        const index = entries.findIndex(item => item.sourceId === reference.sourceId || item.id === reference.id);
-        if (index === -1) entries.push({ ...reference, updatedAt: new Date().toISOString() });
-        else entries[index] = { ...entries[index], ...reference, updatedAt: entries[index].updatedAt || new Date().toISOString() };
-      });
-      localStorage.setItem(key, JSON.stringify(entries));
-    } catch (_) { entries = []; }
+    // Ignore invalid saved rows instead of allowing one bad record to break the library.
+    entries = Array.isArray(saved)
+      ? saved.filter(item => item && typeof item === 'object' && !Array.isArray(item) &&
+          typeof item.name === 'string' && item.name.trim())
+          .map(item => ({
+            ...item,
+            id: String(item.id || item.sourceId || item.name),
+            category: typeof item.category === 'string' && item.category ? item.category : categories[0],
+            focus: typeof item.focus === 'string' ? item.focus : ''
+          }))
+      : [];
+
+    entries = entries.filter(item => item.category !== 'Decision-Making');
+    entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
+    entries = entries.filter(item => item.name !== 'Bill Drill' || item.sourceId === 'bill-drill' || item.id === 'builtin-bill-drill');
+
+    // A missing or invalid built-in collection should not prevent saved references from loading.
+    const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
+      ? window.RANGE_BUDDY_BUILTIN_DRILLS.filter(item =>
+          item && typeof item === 'object' && !Array.isArray(item) &&
+          typeof item.id === 'string' && typeof item.name === 'string' && item.name.trim())
+      : [];
+
+    builtins.forEach(reference => {
+      const index = entries.findIndex(item => item.sourceId === reference.sourceId || item.id === reference.id);
+      if (index === -1) entries.push({ ...reference, updatedAt: new Date().toISOString() });
+      else entries[index] = { ...entries[index], ...reference, updatedAt: entries[index].updatedAt || new Date().toISOString() };
+    });
+
+    try { localStorage.setItem(key, JSON.stringify(entries)); } catch (_) {}
   };
-  const save = () => localStorage.setItem(key, JSON.stringify(entries));
+  const save = () => {
+    try { localStorage.setItem(key, JSON.stringify(entries)); } catch (_) {}
+  };
 
   function render() {
     const root = $('drillEntries');
     if (!root) return;
     root.replaceChildren();
-    const found = entries.filter(item => (filter === 'All' || item.category === filter) &&
-      [item.name,item.category,item.focus].join(' ').toLowerCase().includes(query.toLowerCase()));
+    const found = entries.filter(item => item && (filter === 'All' || item.category === filter) &&
+      [item.name || '', item.category || '', item.focus || ''].join(' ').toLowerCase().includes(query.toLowerCase()));
     if (!found.length) {
       const p = document.createElement('p');
       p.className = 'muted';
@@ -65,7 +87,7 @@
       root.append(p);
       return;
     }
-    found.sort((a,b) => a.name.localeCompare(b.name)).forEach(item => {
+    found.sort((a,b) => String(a.name || '').localeCompare(String(b.name || ''))).forEach(item => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'drill-entry';
       const icon = document.createElement('span'); icon.textContent = '\u25a4'; icon.style.color = 'var(--gold)';
@@ -353,7 +375,7 @@
   function init() {
     read();
     const category = $('drillFilter');
-    categories.forEach(name => { const option = document.createElement('option'); option.value=name; option.textContent=name; category.append(option); });
+    if (category) categories.forEach(name => { const option = document.createElement('option'); option.value=name; option.textContent=name; category.append(option); });
     $('drillLibraryLink')?.addEventListener('click', openLibrary);
     $('drillBackHome')?.addEventListener('click', () => show('home'));
     $('drillAdd')?.addEventListener('click', () => editor(null));
