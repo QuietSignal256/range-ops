@@ -1,16 +1,18 @@
-const CACHE = 'range-ops-v103';
+const CACHE = 'range-ops-v104';
 const FILES = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './qualifications.js',
   './shot-timer.js',
   './stage-timer.js',
   './timer-styles.css',
   './drill-library.css',
+  './training-center.css',
+  './qualification-manager.css',
   './drill-library.js',
   './drills.js',
-  './stages.json',
   './manifest.webmanifest',
   './resources/DryFire Training Program.pdf',
   './icons/icon-192.svg',
