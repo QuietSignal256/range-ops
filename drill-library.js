@@ -97,10 +97,99 @@
       const value = document.createElement('p'); value.textContent = drill[key] || 'Not entered.';
       section.append(heading,value); root.append(section);
     });
+    if (drill.id === 'bill-drill' || drill.name.trim().toLocaleLowerCase() === 'bill drill') {
+      addBillDrillPerformanceTools(root, drill);
+    }
     $('drillEdit').hidden = drill.source === 'code';
     $('drillEdit').onclick = () => openEditor(drill);
     $('drillDetailBack').onclick = () => show('drillLibraryScreen');
     show('drillDetailScreen');
+  }
+
+  function addBillDrillPerformanceTools(root, drill) {
+    const section = document.createElement('section');
+    section.className = 'drill-performance';
+    section.innerHTML = `
+      <h3>HIT FACTOR CALCULATOR</h3>
+      <p class="muted">Enter points and elapsed time, or use the hit breakdown. Save each result to the performance log below.</p>
+      <div class="hit-factor-card" data-bill-hf>
+        <fieldset class="hf-breakdown"><legend>Hit breakdown</legend>
+          <div class="hf-hit-grid">
+            <label>Alpha <span>5 points each</span><input data-hf="alpha" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label>Charlie <span>3 points each</span><input data-hf="charlie" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label>Delta <span>1 point each</span><input data-hf="delta" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <div class="hf-hit-grid hf-penalty-grid">
+            <label>Misses <span>−10 points each</span><input data-hf="misses" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label>No-shoots <span>−10 points each</span><input data-hf="noShoots" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          </div>
+        </fieldset>
+        <label>Total points</label><input data-hf="points" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter total points">
+        <label>Time (seconds)</label><input data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 2.35">
+        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and time to calculate.</small></div>
+        <div class="drill-log-actions"><button class="secondary" type="button" data-hf="clear">Clear</button><button class="primary" type="button" data-save-bill-result>Save Result to Log</button></div>
+      </div>
+      <div class="drill-performance-log">
+        <h3>PERFORMANCE LOG</h3>
+        <div data-bill-log></div>
+      </div>`;
+    root.append(section);
+    const calculator = section.querySelector('[data-bill-hf]');
+    window.initRangeBuddyHitFactorCalculator?.(calculator);
+    const logRoot = section.querySelector('[data-bill-log]');
+    const storageKey = 'rangeBuddyPerformanceLog:' + drill.id;
+    const readLog = () => {
+      try {
+        const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        return Array.isArray(entries) ? entries : [];
+      } catch (_) { return []; }
+    };
+    const renderLog = () => {
+      const entries = readLog().sort((a,b) => b.createdAt - a.createdAt);
+      logRoot.replaceChildren();
+      if (!entries.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = 'No performances recorded yet.';
+        logRoot.append(empty);
+        return;
+      }
+      const table = document.createElement('table');
+      table.className = 'drill-performance-table';
+      const thead = document.createElement('thead');
+      const header = document.createElement('tr');
+      ['Date','Hit Factor'].forEach(label => {
+        const th = document.createElement('th'); th.textContent = label; header.append(th);
+      });
+      thead.append(header); table.append(thead);
+      const tbody = document.createElement('tbody');
+      entries.forEach(entry => {
+        const row = document.createElement('tr');
+        const date = document.createElement('td'); date.textContent = entry.date;
+        const factor = document.createElement('td'); factor.textContent = Number(entry.hitFactor).toFixed(3);
+        row.append(date,factor); tbody.append(row);
+      });
+      table.append(tbody); logRoot.append(table);
+    };
+    section.querySelector('[data-save-bill-result]').addEventListener('click', () => {
+      const value = calculator.querySelector('[data-hf="result"]')?.textContent || '';
+      const hitFactor = Number(value);
+      if (!value || value === '—' || !Number.isFinite(hitFactor)) {
+        alert('Enter valid points and a time greater than zero before saving.');
+        return;
+      }
+      const now = new Date();
+      const date = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+      const entries = readLog();
+      entries.push({date,hitFactor,createdAt:now.getTime()});
+      try {
+        localStorage.setItem(storageKey,JSON.stringify(entries));
+        renderLog();
+      } catch (_) {
+        alert('Could not save the performance log on this device. Check available browser storage.');
+      }
+    });
+    renderLog();
   }
 
   $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
