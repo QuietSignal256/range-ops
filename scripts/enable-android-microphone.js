@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const manifestPath = path.join("android", "app", "src", "main", "AndroidManifest.xml");
 if (!fs.existsSync(manifestPath)) {
-  throw new Error(\`Android manifest not found: \${manifestPath}\`);
+  throw new Error("Android manifest not found: " + manifestPath);
 }
 
 let manifest = fs.readFileSync(manifestPath, "utf8");
@@ -13,9 +13,9 @@ const permissions = [
 ];
 
 for (const permission of permissions) {
-  const declaration = \`    <uses-permission android:name="\${permission}" />\`;
-  if (!manifest.includes(\`android:name="\${permission}"\`)) {
-    manifest = manifest.replace(/(<manifest\\b[^>]*>)/, \`$1\\n\${declaration}\`);
+  const declaration = '    <uses-permission android:name="' + permission + '" />';
+  if (!manifest.includes('android:name="' + permission + '"')) {
+    manifest = manifest.replace(/(<manifest\b[^>]*>)/, "$1\n" + declaration);
   }
 }
 
