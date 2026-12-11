@@ -63,6 +63,16 @@
       // Timer operation must remain available if audio is unsupported or blocked.
     }
   };
+  const vibrate = () => {
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate([300, 100, 300]);
+      }
+    } catch (_) {
+      // Vibration is optional and may be unsupported by the browser or device.
+    }
+  };
+
   const tick = () => {
     remaining = Math.max(0, (deadline - Date.now()) / 1000);
     render();
@@ -70,6 +80,7 @@
       stop();
       setStatus("COMPLETE");
       tone();
+      vibrate();
     }
   };
   const resetTimer = () => {
