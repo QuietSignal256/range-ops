@@ -373,6 +373,11 @@
   }
 
   function init() {
+    const builtinNote = $('builtinUnavailable');
+    if (builtinNote) {
+      const hasBuiltins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS) && window.RANGE_BUDDY_BUILTIN_DRILLS.some(item => item && typeof item.name === 'string' && item.name.trim());
+      builtinNote.hidden = hasBuiltins;
+    }
     read();
     const category = $('drillFilter');
     if (category) categories.forEach(name => { const option = document.createElement('option'); option.value=name; option.textContent=name; category.append(option); });
