@@ -53,13 +53,16 @@
 
     entries = entries.filter(item => item.category !== 'Decision-Making');
     entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
-    entries = entries.filter(item => item.name !== 'Bill Drill' || item.sourceId === 'bill-drill' || item.id === 'builtin-bill-drill');
+    // Remove every Bill Drill variant from the library, regardless of who created it.
+    const isBillDrill = item => /bill\\s*drill/i.test(String(item?.name || ''));
+    entries = entries.filter(item => !isBillDrill(item));
 
     // A missing or invalid built-in collection should not prevent saved references from loading.
     const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
       ? window.RANGE_BUDDY_BUILTIN_DRILLS.filter(item =>
           item && typeof item === 'object' && !Array.isArray(item) &&
-          typeof item.id === 'string' && typeof item.name === 'string' && item.name.trim())
+          typeof item.id === 'string' && typeof item.name === 'string' && item.name.trim() &&
+          !isBillDrill(item))
       : [];
 
     builtins.forEach(reference => {
