@@ -14,7 +14,7 @@
   <title>Range Buddy</title>
 </head>
 <body>
-<header><div class="mark" id="easterEggTrigger" role="button" tabindex="0" aria-label="Range Buddy"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="brand-ring" cx="32" cy="32" r="27"/><circle class="brand-ring brand-ring-inner" cx="32" cy="32" r="19"/><path class="brand-tick" d="M32 2v9M32 53v9M2 32h9M53 32h9M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6"/><path class="brand-reticle" d="M32 17v9m0 12v9M17 32h9m12 0h9"/><path class="brand-center" d="M25 39l7-14 7 14-7-4z"/></svg></div><div><small>FIELD REFERENCE &amp; TOOLS</small><h1>Range Buddy</h1></div><span id="status">Ready</span></header>
+<header><div class="mark" id="easterEggTrigger" role="button" tabindex="0" aria-label="Range Buddy"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="brand-ring" cx="32" cy="32" r="27"/><circle class="brand-ring brand-ring-inner" cx="32" cy="32" r="19"/><path class="brand-tick" d="M32 2v9M32 53v9M2 32h9M53 32h9M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6"/><path class="brand-reticle" d="M32 17v9m0 12v9M17 32h9m12 0h9"/><path class="brand-center" d="M25 39l7-14 7 14-7-4z"/></svg></div><div><small>FIELD REFERENCE & TOOLS</small><h1>Range Buddy</h1></div><span id="status">Ready</span></header>
 <main>
 <section id="home">
   <div class="home-group">
@@ -41,7 +41,7 @@
     </div>
   </div>
   <div class="home-group">
-    <h3 class="home-group-title">SAFETY &amp; PREPARATION</h3>
+    <h3 class="home-group-title">SAFETY & PREPARATION</h3>
     <div class="home-card-grid">
       <button class="tile home-card" id="safety" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Firearm Safety Rules</b></span><span class="home-card-arrow">›</span></button>
       <button class="tile home-card" id="medical" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 5V3h8v2M12 9v8M8 13h8"/></svg><span><b>Medical Briefing</b></span><span class="home-card-arrow">›</span></button>
@@ -53,6 +53,7 @@
   <button class="back" id="drillBackHome" type="button">‹ Home</button>
   <h2>Drill Library</h2>
   <p class="muted">Browse saved drill reference cards.</p>
+  <p class="tiny muted" id="builtinUnavailable" hidden>Built-in drill references are temporarily unavailable. You can still view, search, and add your own saved references.</p>
   <input class="drill-search" id="drillSearch" type="search" placeholder="Search by drill name or focus" aria-label="Search drill library">
   <select class="drill-search" id="drillFilter" aria-label="Filter by category"><option value="All">All categories</option></select>
   <div class="drill-actions"><button class="primary" id="drillAdd" type="button">+ Add Drill Reference</button></div>
@@ -64,11 +65,11 @@
   <p class="gold">DRILL REFERENCE</p><h2 id="drillEditorTitle">Add Drill Reference</h2>
   <form id="drillForm" class="drill-form">
     <label>Drill Name<input id="drillName" maxlength="90" required placeholder="Enter a title"></label>
-    <label>Setup &amp; Targets<textarea id="drillSetupTargets" maxlength="1200"></textarea></label>
-    <label>Round Count &amp; Gear<textarea id="drillRoundGear" maxlength="1200"></textarea></label>
+    <label>Setup & Targets<textarea id="drillSetupTargets" maxlength="1200"></textarea></label>
+    <label>Round Count & Gear<textarea id="drillRoundGear" maxlength="1200"></textarea></label>
     <label>Start Position<textarea id="drillStartPosition" maxlength="1200"></textarea></label>
     <label>Procedure (Course of Fire)<textarea id="drillProcedure" maxlength="2400"></textarea></label>
-    <label>Scoring &amp; Par Time<textarea id="drillScoringPar" maxlength="1200"></textarea></label>
+    <label>Scoring & Par Time<textarea id="drillScoringPar" maxlength="1200"></textarea></label>
     <div class="drill-actions"><button class="primary" type="submit">Save Reference</button><button class="secondary" id="drillDelete" type="button">Delete</button></div>
   </form>
   <p class="tiny muted">Keep entries to high-level training focus and administrative planning; this reference card is not a procedural instruction sheet.</p>
@@ -151,9 +152,8 @@
 
 </main>
 <div id="easterEggMessage" class="easter-egg-message" role="status" aria-live="polite" hidden>Developed by Michael South<br>🖕😎</div>
-<footer>RANGE BUDDY <span>Reference &amp; timer</span></footer>
+<footer>RANGE BUDDY <span>Reference & timer</span></footer>
 <script src="app.js"></script>
-<script src="drills.js"></script>
 <script src="drill-library.js"></script>
 <script src="par-time.js"></script>
 <script src="stage-par.js"></script>
