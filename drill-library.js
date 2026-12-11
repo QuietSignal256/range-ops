@@ -111,7 +111,7 @@
     section.className = 'drill-performance';
     section.innerHTML = `
       <h3>HIT FACTOR CALCULATOR</h3>
-      <p class="muted">Enter points and elapsed time, or use the hit breakdown. Save each result to the performance log below.</p>
+      <p class="muted">Calculate a hit factor here. Calculator results are not added to your log automatically.</p>
       <div class="hit-factor-card" data-bill-hf>
         <fieldset class="hf-breakdown"><legend>Hit breakdown</legend>
           <div class="hf-hit-grid">
@@ -126,31 +126,66 @@
         </fieldset>
         <label>Total points</label><input data-hf="points" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter total points">
         <label>Time (seconds)</label><input data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 2.35">
-        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and time to calculate.</small></div>
-        <div class="drill-log-actions"><button class="secondary" type="button" data-hf="clear">Clear</button><button class="primary" type="button" data-save-bill-result>Save Result to Log</button></div>
+        <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and a time greater than zero.</small></div>
+        <div class="drill-log-actions"><button class="secondary" type="button" data-hf="clear">Clear Calculator</button></div>
       </div>
       <div class="drill-performance-log">
         <h3>PERFORMANCE LOG</h3>
+        <p class="muted">Enter the date and hit factor manually. This log is separate from the calculator.</p>
+        <form class="drill-manual-log-form" data-manual-log-form>
+          <label>Date<input type="date" data-log-date required></label>
+          <label>Hit Factor<input type="number" data-log-factor min="0" step="0.001" inputmode="decimal" placeholder="Example: 5.432" required></label>
+          <input type="hidden" data-log-edit-id>
+          <div class="drill-log-actions">
+            <button class="primary" type="submit" data-log-submit>Add Entry</button>
+            <button class="secondary" type="button" data-log-cancel hidden>Cancel Edit</button>
+          </div>
+        </form>
         <div data-bill-log></div>
       </div>`;
     root.append(section);
     const calculator = section.querySelector('[data-bill-hf]');
     window.initRangeBuddyHitFactorCalculator?.(calculator);
     const logRoot = section.querySelector('[data-bill-log]');
+    const form = section.querySelector('[data-manual-log-form]');
+    const dateInput = section.querySelector('[data-log-date]');
+    const factorInput = section.querySelector('[data-log-factor]');
+    const editInput = section.querySelector('[data-log-edit-id]');
+    const submitButton = section.querySelector('[data-log-submit]');
+    const cancelButton = section.querySelector('[data-log-cancel]');
     const storageKey = 'rangeBuddyPerformanceLog:' + drill.id;
     const readLog = () => {
       try {
         const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        return Array.isArray(entries) ? entries : [];
+        return Array.isArray(entries) ? entries.filter(entry =>
+          entry && typeof entry.id === 'string' &&
+          typeof entry.date === 'string' &&
+          Number.isFinite(Number(entry.hitFactor)) && Number(entry.hitFactor) >= 0
+        ) : [];
       } catch (_) { return []; }
     };
+    const writeLog = entries => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(entries));
+        return true;
+      } catch (_) {
+        alert('Could not save the performance log on this device. Check available browser storage.');
+        return false;
+      }
+    };
+    const resetForm = () => {
+      form.reset();
+      editInput.value = '';
+      submitButton.textContent = 'Add Entry';
+      cancelButton.hidden = true;
+    };
     const renderLog = () => {
-      const entries = readLog().sort((a,b) => b.createdAt - a.createdAt);
+      const entries = readLog().sort((a,b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
       logRoot.replaceChildren();
       if (!entries.length) {
         const empty = document.createElement('p');
         empty.className = 'muted';
-        empty.textContent = 'No performances recorded yet.';
+        empty.textContent = 'No performances recorded yet. Add your first entry above.';
         logRoot.append(empty);
         return;
       }
@@ -158,7 +193,7 @@
       table.className = 'drill-performance-table';
       const thead = document.createElement('thead');
       const header = document.createElement('tr');
-      ['Date','Hit Factor'].forEach(label => {
+      ['Date','Hit Factor','Actions'].forEach(label => {
         const th = document.createElement('th'); th.textContent = label; header.append(th);
       });
       thead.append(header); table.append(thead);
@@ -167,28 +202,58 @@
         const row = document.createElement('tr');
         const date = document.createElement('td'); date.textContent = entry.date;
         const factor = document.createElement('td'); factor.textContent = Number(entry.hitFactor).toFixed(3);
-        row.append(date,factor); tbody.append(row);
+        const actions = document.createElement('td');
+        const edit = makeButton('Edit','secondary drill-row-action',() => {
+          dateInput.value = entry.date;
+          factorInput.value = String(entry.hitFactor);
+          editInput.value = entry.id;
+          submitButton.textContent = 'Save Changes';
+          cancelButton.hidden = false;
+          dateInput.focus();
+        });
+        const remove = makeButton('Delete','secondary drill-row-action',() => {
+          if (!confirm('Delete this performance entry?')) return;
+          const remaining = readLog().filter(item => item.id !== entry.id);
+          if (writeLog(remaining)) {
+            if (editInput.value === entry.id) resetForm();
+            renderLog();
+          }
+        });
+        actions.append(edit,remove);
+        row.append(date,factor,actions); tbody.append(row);
       });
       table.append(tbody); logRoot.append(table);
     };
-    section.querySelector('[data-save-bill-result]').addEventListener('click', () => {
-      const value = calculator.querySelector('[data-hf="result"]')?.textContent || '';
-      const hitFactor = Number(value);
-      if (!value || value === '—' || !Number.isFinite(hitFactor)) {
-        alert('Enter valid points and a time greater than zero before saving.');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const date = dateInput.value;
+      const hitFactor = Number(factorInput.value);
+      if (!date || factorInput.value === '' || !Number.isFinite(hitFactor) || hitFactor < 0) {
+        alert('Enter a valid date and a hit factor of zero or greater.');
         return;
       }
-      const now = new Date();
-      const date = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
       const entries = readLog();
-      entries.push({date,hitFactor,createdAt:now.getTime()});
-      try {
-        localStorage.setItem(storageKey,JSON.stringify(entries));
+      const editing = editInput.value;
+      const now = Date.now();
+      let updated;
+      if (editing) {
+        updated = entries.map(entry => entry.id === editing
+          ? {...entry,date,hitFactor,updatedAt:now} : entry);
+        if (!entries.some(entry => entry.id === editing)) {
+          alert('That log entry could not be found. Please add it again.');
+          resetForm();
+          renderLog();
+          return;
+        }
+      } else {
+        updated = [...entries,{id:window.crypto?.randomUUID ? crypto.randomUUID() : String(now)+Math.random(),date,hitFactor,createdAt:now}];
+      }
+      if (writeLog(updated)) {
+        resetForm();
         renderLog();
-      } catch (_) {
-        alert('Could not save the performance log on this device. Check available browser storage.');
       }
     });
+    cancelButton.addEventListener('click', resetForm);
     renderLog();
   }
 
