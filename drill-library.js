@@ -401,7 +401,7 @@
 
   $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
   $('drillBackHome')?.addEventListener('click', () => show('home', 'replace'));
-  $('drillCancel')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
+  $('drillCancel')?.addEventListener('click', () => { render(); show('drillLibraryScreen', 'replace'); });
   $('drillAdd')?.addEventListener('click', () => openEditor(null));
   $('drillSearch')?.addEventListener('input', render);
   document.querySelectorAll('[data-drill-category]').forEach(button =>
