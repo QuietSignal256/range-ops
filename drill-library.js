@@ -12,7 +12,20 @@
   ];
   let drills = [];
   let codeDrills = [];
-  const allDrills = () => [...codeDrills, ...drills];
+  // Prefer a device-saved entry when its name matches a built-in reference.
+  // This prevents older locally saved copies from appearing beside built-ins.
+  const allDrills = () => {
+    const byName = new Map();
+    codeDrills.forEach(drill => {
+      const key = drill.name.trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+      if (key && !byName.has(key)) byName.set(key, drill);
+    });
+    drills.forEach(drill => {
+      const key = drill.name.trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+      if (key) byName.set(key, drill);
+    });
+    return [...byName.values()];
+  };
   let activeCategory = 'All';
   let editingId = null;
 
