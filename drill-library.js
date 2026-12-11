@@ -22,7 +22,11 @@
     });
     drills.forEach(drill => {
       const key = drill.name.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
-      if (key) byName.set(key, drill);
+      if (!key) return;
+      const builtin = byName.get(key);
+      // Keep device-saved drill content, but preserve the built-in category.
+      // This prevents older saved copies from moving Team drills out of Team.
+      byName.set(key, builtin ? {...drill, category: builtin.category} : drill);
     });
     return [...byName.values()];
   };
