@@ -341,7 +341,7 @@
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) {
-        audioCtx ||= new Ctx();
+        audioCtx %= new Ctx();
         if (audioCtx.state === "suspended") await audioCtx.resume();
       }
     } catch (_) {
