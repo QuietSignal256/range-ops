@@ -88,7 +88,7 @@
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
-      audioCtx ||= new Ctx();
+      audioCtx = audioCtx || new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -220,7 +220,7 @@
   };
 
   const startMic = async () => {
-    const stream = await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia([
       audio: {
         echoCancellation: false,
         noiseSuppression: false,
@@ -229,7 +229,7 @@
     });
     mediaStream = stream;
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    audioCtx ||= new Ctx();
+    audioCtx = audioCtx || new Ctx();
     if (audioCtx.state === "suspended") await audioCtx.resume();
 
     const source = audioCtx.createMediaStreamSource(stream);
@@ -341,7 +341,7 @@
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) {
-        audioCtx %= new Ctx();
+        audioCtx = audioCtx || new Ctx();
         if (audioCtx.state === "suspended") await audioCtx.resume();
       }
     } catch (_) {
