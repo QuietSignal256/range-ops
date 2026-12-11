@@ -96,6 +96,10 @@
   };
 
   input.addEventListener("change", resetTimer);
+  window.setRangeOpsStageTimerDuration = value => {
+    input.value = String(value ?? 0);
+    resetTimer();
+  };
   start.addEventListener("click", () => {
     if (running) return;
     if (remaining <= 0) {

@@ -10,13 +10,14 @@ const files = [
   'drill-library.css',
   'timer-styles.css',
   'training-center.css',
+  'qualification-manager.css',
   'app.js',
+  'qualifications.js',
   'drills.js',
   'drill-library.js',
   'stage-timer.js',
   'shot-timer.js',
   'training-center.js',
-  'stages.json',
   'manifest.webmanifest',
   'service-worker.js'
 ];

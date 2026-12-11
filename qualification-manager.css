@@ -1,0 +1,53 @@
+.qualification-toolbar,
+.qualification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.qualification-toolbar > button,
+.qualification-actions > button {
+  flex: 1 1 135px;
+}
+
+.qualification-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.qualification-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text, #f2f2ed);
+  font-weight: 600;
+}
+
+.qualification-form input,
+.qualification-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.qualification-empty {
+  margin: 0.5rem 0;
+  padding: 1.1rem;
+  border: 1px dashed rgba(190, 176, 139, 0.45);
+  border-radius: 12px;
+  color: var(--muted, #a7aaa1);
+  text-align: center;
+  line-height: 1.55;
+}
+
+button.danger {
+  border-color: rgba(190, 90, 76, 0.55);
+  color: #e6a39a;
+}
+
+@media (max-width: 420px) {
+  .qualification-toolbar > button,
+  .qualification-actions > button {
+    flex-basis: 100%;
+  }
+}
