@@ -3,7 +3,7 @@
 
   const $ = id => document.getElementById(id);
   const storageKey = 'rangeBuddyDrillLibrary';
-  const categories = ['Foundationals', 'Movement & Transitions', 'Low-Light', 'Team Training', 'Other'];
+  const categories = ['Fundamentals', 'Movement & Transitions', 'Low-Light', 'Team Training', 'Other'];
   let entries = [];
   let editingId = null;
   let query = '';
@@ -32,7 +32,7 @@
     id: String(item.id || item.sourceId || item.name),
     name: String(item.name || '').trim(),
     category: categories.includes(item.category) ? item.category :
-      (item.category === 'Fundamentals' ? 'Foundationals' :
+      (item.category === 'Foundationals' ? 'Fundamentals' :
       (typeof item.category === 'string' && item.category.trim() ? item.category : 'Other')),
     focus: typeof item.focus === 'string' ? item.focus :
       (typeof item.summary === 'string' ? item.summary : ''),
@@ -40,17 +40,38 @@
   });
 
   function loadEntries() {
-    entries = safeRead()
+    const saved = safeRead()
       .filter(item => item && typeof item === 'object' && !Array.isArray(item) &&
         typeof item.name === 'string' && item.name.trim())
       .map(normalize);
 
-    // Honor the user's earlier request to remove every Bill Drill and Blake Drill entry.
-    const kept = entries.filter(item => !/bill\s*drill|blake\s*drill/i.test(item.name));
-    if (kept.length !== entries.length) {
-      entries = kept;
-      safeWrite();
-    }
+    const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
+      ? window.RANGE_BUDDY_BUILTIN_DRILLS
+          .filter(item => item && typeof item === 'object' && typeof item.name === 'string')
+          .map(normalize)
+      : [];
+
+    // Merge built-ins with device-saved edits without duplicating their source records.
+    const mergedBuiltins = builtins.map(builtin => {
+      const existing = saved.find(item =>
+        (builtin.sourceId && item.sourceId === builtin.sourceId) || item.id === builtin.id
+      );
+      return existing
+        ? { ...builtin, ...existing, sourceId: builtin.sourceId || existing.sourceId }
+        : builtin;
+    });
+    const customEntries = saved.filter(item =>
+      !builtins.some(builtin =>
+        (builtin.sourceId && item.sourceId === builtin.sourceId) || item.id === builtin.id
+      )
+    );
+
+    // Keep the previously requested Bill Drill and Blake Drill removals in effect.
+    entries = [...mergedBuiltins, ...customEntries]
+      .filter(item => !/bill\\s*drill|blake\\s*drill/i.test(item.name));
+
+    // Persist the merged list and purge any legacy removed entries from this device.
+    safeWrite();
   }
 
   function show(id) {
@@ -207,7 +228,7 @@
     }
 
     const builtinNote = $('builtinUnavailable');
-    if (builtinNote) builtinNote.hidden = false;
+    if (builtinNote) builtinNote.hidden = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS) && window.RANGE_BUDDY_BUILTIN_DRILLS.length > 0;
 
     $('drillLibraryLink')?.addEventListener('click', openLibrary);
     $('drillBackHome')?.addEventListener('click', () => show('home'));
