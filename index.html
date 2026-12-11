@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="drill-library.css">
   <link rel="stylesheet" href="timer-styles.css">
+  <link rel="stylesheet" href="training-center.css">
   <title>Range Ops</title>
 </head>
 <body>
@@ -22,7 +23,14 @@
     <div class="home-card-grid">
       <button class="tile home-card" id="courses" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><path d="M9 3h6v4H9zM8 12h8M8 16h8"/></svg><span><b>Qualification Courses</b></span><span class="home-card-arrow">›</span></button>
       <button class="tile home-card" id="drillLibraryLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v14H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 7h12M7 10h6M7 13h5"/><path d="M7 20h9"/><circle cx="16.5" cy="15.5" r="4"/><path d="m19.5 18.5 2 2"/></svg><span><b>Drill Library</b></span><span class="home-card-arrow">›</span></button>
-      <a class="tile home-card" id="dryFireResource" href="resources/DryFire%20Training%20Program.pdf" target="_blank" rel="noopener"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span><b>Dry Fire Training Resource</b></span><span class="home-card-arrow">›</span></a>
+      <button class="tile home-card" id="dryFireTrainingLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v14H5.5A1.5 1.5 0 0 0 4 18.5z"/><path d="M4 7h12M7 10h6M7 13h5"/><path d="M7 20h9"/></svg><span><b>Dry Fire Training</b><small>Lessons, challenges & progress</small></span><span class="home-card-arrow">›</span></button>
+    </div>
+  </div>
+    <div class="home-group">
+    <h3 class="home-group-title">TRAINING DEVELOPMENT</h3>
+    <div class="home-card-grid">
+      <button class="tile home-card" id="liveFireTrainingLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span><b>Live Fire Training</b><small>Apply, evaluate & record</small></span><span class="home-card-arrow">›</span></button>
+      <button class="tile home-card" id="trainingJournalLink" type="button"><svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M8 8h7M8 12h8M8 16h6"/></svg><span><b>Training Journal</b><small>One record for all training</small></span><span class="home-card-arrow">›</span></button>
     </div>
   </div>
   <div class="home-group">
@@ -151,10 +159,46 @@
 <div class="stage-navigation"><button class="secondary" id="previousStage" type="button">‹ Previous Stage</button><button class="primary" id="nextStage" type="button">Continue to Next Stage ›</button></div>
 </section>
 
+
+<section id="dryFireHome" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">PROGRESSIVE LEARNING PROGRAM</p><h2>Dry Fire Training</h2><p class="muted">Build understanding, consistency, and better training habits. Follow the recommended path or open any lesson independently.</p>
+<div class="training-progress-card"><div class="training-progress-heading"><strong>Program progress</strong><span id="dryFireProgressLabel">0 of 4 lessons</span></div><div class="training-progress-track"><span id="dryFireProgressBar"></span></div></div>
+<div class="training-action-grid"><button class="secondary" id="dryFireJournalLink" type="button">Open Training Journal</button><button class="secondary" id="dryFireChallengesLink" type="button">Challenges & Goals</button></div>
+<h3 class="training-section-heading">Learning path</h3><div id="dryFireLessons" class="course-list"></div>
+<div class="training-resource-card"><h3>Video references</h3><p>Topic-specific video searches for additional instruction. Review sources critically and follow established safety procedures.</p><div id="dryFireVideoLinks" class="training-link-list"></div></div>
+</section>
+<section id="dryFireLesson" class="hidden training-center"><button class="back" id="dryFireLessonBack" type="button">‹ Dry Fire Training</button><p class="gold">DRY FIRE LESSON</p><h2 id="dryFireLessonTitle"></h2><div id="dryFireLessonContent"></div><div class="training-lesson-actions"><button class="secondary" id="dryFireLessonJournal" type="button">Add to Training Journal</button><button class="primary" id="dryFireLessonComplete" type="button">Mark Lesson Complete</button></div></section>
+<section id="liveFireHome" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">PRACTICE & PERFORMANCE</p><h2>Live Fire Training</h2><p class="muted">Use the same skill categories from the Dry Fire Program to organize live-fire practice, observations, and performance reviews.</p>
+<div class="training-progress-card"><div class="training-progress-heading"><strong>Training history</strong><span id="liveFireSessionCount">0 sessions recorded</span></div><p class="tiny muted">Dry-fire and live-fire entries share one journal.</p></div>
+<h3 class="training-section-heading">Training focus</h3><div class="training-topic-grid">
+<button class="training-topic" data-live-skill="Grip & Connection" type="button"><strong>Grip & Connection</strong><span>Consistency and repeatability</span></button>
+<button class="training-topic" data-live-skill="Visual Discipline" type="button"><strong>Visual Discipline</strong><span>Attention and visual processing</span></button>
+<button class="training-topic" data-live-skill="Trigger Control" type="button"><strong>Trigger Control</strong><span>Consistency and evaluation</span></button>
+<button class="training-topic" data-live-skill="Performance Review" type="button"><strong>Performance Review</strong><span>Review results and identify trends</span></button></div>
+<div class="training-action-grid"><button class="primary" id="liveFireLogSession" type="button">Log Live Fire Session</button><button class="secondary" id="liveFireJournalLink" type="button">View Training Journal</button></div>
+<div class="training-resource-card"><h3>Connect the training</h3><p>Record a dry-fire observation, then use the same skill category for a live-fire entry. Review both records to identify what to work on next.</p></div>
+</section>
+<section id="trainingJournal" class="hidden training-center">
+<button class="back" data-home type="button">‹ Home</button><p class="gold">ONE JOURNAL • ALL TRAINING</p><h2>Training Journal</h2><p class="muted">Dry-fire and live-fire sessions share one history and the same skill categories.</p>
+<form id="trainingJournalForm" class="training-journal-form"><h3 id="journalFormHeading">Record a training session</h3><div class="training-form-grid">
+<label>Date<input id="journalDate" type="date" required></label><label>Session type<select id="journalType" required><option>Dry Fire</option><option>Live Fire</option></select></label>
+<label class="training-full">Training focus<select id="journalSkill" required><option>Grip & Connection</option><option>Visual Discipline</option><option>Trigger Control</option><option>Performance Review</option><option>General Training</option></select></label>
+<label class="training-full">Session goal<textarea id="journalGoal" rows="2" maxlength="600" placeholder="What did you want to work on?"></textarea></label>
+<label class="training-full">Observations<textarea id="journalObservations" rows="3" maxlength="1200" placeholder="What did you notice during the session?"></textarea></label>
+<label class="training-full">What went well?<textarea id="journalWins" rows="2" maxlength="600"></textarea></label>
+<label class="training-full">What needs improvement?<textarea id="journalImprove" rows="2" maxlength="600"></textarea></label>
+<label class="training-full">Next training objective<textarea id="journalNext" rows="2" maxlength="600"></textarea></label>
+</div><div class="training-form-actions"><button class="primary" type="submit" id="journalSaveButton">Save Session</button><button class="secondary" type="button" id="journalCancelEdit" hidden>Cancel Edit</button></div></form>
+<div class="training-journal-toolbar"><h3>Session history</h3><select id="journalFilter" aria-label="Filter journal entries"><option value="All">All sessions</option><option>Dry Fire</option><option>Live Fire</option></select></div><div id="trainingJournalEntries" class="training-journal-entries"></div><p class="tiny muted">Journal entries are stored locally on this device and are not automatically synced to other devices.</p>
+</section>
+<section id="trainingChallenges" class="hidden training-center"><button class="back" id="challengesBack" type="button">‹ Dry Fire Training</button><p class="gold">CONSISTENCY & DEVELOPMENT</p><h2>Challenges & Goals</h2><p class="muted">Milestones that encourage deliberate practice, reflection, and continuity between dry-fire and live-fire training.</p><div id="trainingChallengeList" class="training-challenge-list"></div><button class="secondary" id="challengesJournalLink" type="button">Open Training Journal</button></section>
+
 </main>
 <div id="easterEggMessage" class="easter-egg-message" role="status" aria-live="polite" hidden>Developed by Michael South<br>🖕😎</div>
 <footer>RANGE OPS <span>Reference & timer</span></footer>
 <script src="app.js"></script>
+<script src="training-center.js"></script>
 <script src="drills.js"></script>
 <script src="drill-library.js"></script>
 <script src="stage-timer.js"></script>
