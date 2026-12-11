@@ -85,7 +85,7 @@ for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&
 Object.entries(snapshot).forEach(([key,value])=>localStorage.setItem(key,value));
 alert('The backup could not be restored. Your previous data was preserved. Check available browser storage and try again.');return
 }
-resetForm();renderAll();alert('Range Ops training data restored successfully.');
+resetForm();alert('Range Ops training data restored successfully. The app will reload to refresh your restored records.');window.location.reload();
 }
 function renderAll(){renderLessons();renderJournal();$('liveFireSessionCount').textContent=entries().filter(x=>x.type==='Live Fire').length+' sessions recorded';renderChallenges()}
 $('dryFireTrainingLink')?.addEventListener('click',()=>{renderLessons();window.show('dryFireHome')});
