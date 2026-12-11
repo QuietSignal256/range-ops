@@ -134,7 +134,7 @@
 @media(max-width:360px){#home .home-card-grid{gap:9px}#home .tile.home-card{min-height:124px;padding:14px 12px}#home .tile.home-card>span:not(.home-card-arrow){font-size:.9rem}}
 
 
-/* Range Buddy typography system */
+/* Range Ops typography system */
 :root {
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
@@ -322,7 +322,7 @@ header #status { color: #C5D1BD; border-color: var(--line); }
 button:focus-visible, :focus-visible { outline-color: var(--gold); }
 
 
-/* Range Buddy field-mark artwork and restrained topographic texture. */
+/* Range Ops field-mark artwork and restrained topographic texture. */
 :root { --brand-ink:#151A16; --brand-panel:#252F27; --brand-line:#465744; --brand-sage:#A0A77A; }
 header { background:#1B241D; position:sticky; isolation:isolate; }
 header:after {
