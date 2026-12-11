@@ -1,4 +1,4 @@
-const CACHE = 'range-buddy-v89';
+const CACHE = 'range-buddy-v90';
 const FILES = [
   './',
   './index.html',
