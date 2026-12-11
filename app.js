@@ -8,7 +8,7 @@ let activeStageIndex = 0;
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'v1.0';
 
-const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen', 'dryFireHome', 'dryFireLesson', 'liveFireHome', 'trainingJournal', 'trainingChallenges'];
+const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'qualificationEditor', 'stageEditor', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen', 'dryFireHome', 'dryFireLesson', 'liveFireHome', 'trainingJournal', 'trainingChallenges'];
 
 // Keep the browser's history in sync with the app's in-page navigation.
 function navigationState(id) {
@@ -264,6 +264,13 @@ function renderCourses() {
   const root = $('courseButtons');
   if (!root) return;
   root.replaceChildren();
+  if (!courses.length) {
+    const empty = document.createElement('p');
+    empty.className = 'qualification-empty';
+    empty.textContent = 'No qualifications yet. Create a qualification or import a .fieldops file to get started.';
+    root.append(empty);
+    return;
+  }
   courses.forEach(course => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -317,6 +324,7 @@ function openStage(item, index) {
   activeStageIndex = index;
   if ($('stageHeading')) $('stageHeading').textContent = item.title || `Stage ${index + 1}`;
   if ($('stageDescriptionDisplay')) $('stageDescriptionDisplay').textContent = item.description || 'Briefing details have not been added.';
+  window.setRangeOpsStageTimerDuration?.(item.parSeconds == null ? 0 : item.parSeconds);
   updateStageNavigation();
   show('stageDetail');
 }
@@ -337,17 +345,47 @@ $('nextStage')?.addEventListener('click', () => {
   else show('courseDetail', 'replace');
 });
 
-async function loadCourseData() {
+const qualificationsStorageKey = 'rangeOpsQualificationsV1';
+
+function saveCourseData() {
   try {
-    const response = await fetch('./stages.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Unable to load stage data');
-    courses = await response.json();
-    renderCourses();
+    localStorage.setItem(qualificationsStorageKey, JSON.stringify(courses));
+    return true;
   } catch (error) {
-    console.warn(error);
+    console.warn('Qualifications could not be saved on this device.', error);
+    if ($('status')) $('status').textContent = 'Storage unavailable';
+    alert('Range Ops could not save your qualifications on this device. Export a backup and check available device storage.');
+    return false;
   }
 }
+
+function loadCourseData() {
+  try {
+    const saved = localStorage.getItem(qualificationsStorageKey);
+    courses = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(courses)) throw new Error('Saved qualification data is not a list.');
+  } catch (error) {
+    console.warn('Saved qualifications could not be loaded.', error);
+    courses = [];
+    if ($('status')) $('status').textContent = 'Qualifications unavailable';
+  }
+  renderCourses();
+}
+
 loadCourseData();
+
+document.querySelector('[data-stage-countdown] [data-timer-duration]')?.addEventListener('change', event => {
+  const stage = activeCourse?.stages?.[activeStageIndex];
+  if (!stage) return;
+  const value = event.target.value.trim();
+  if (value === '') stage.parSeconds = null;
+  else {
+    const seconds = Number(value);
+    if (!Number.isFinite(seconds) || seconds < 0 || seconds > 999.99) return;
+    stage.parSeconds = seconds;
+  }
+  saveCourseData();
+});
 
 // Service worker is used by the browser/PWA build. The native APK bundles
 // its assets locally and does not need a second cache layer.
