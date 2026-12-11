@@ -60,7 +60,7 @@
     const cs = Math.max(0, Math.round(sec * 100));
     const s = Math.floor(cs / 100);
     const f = cs % 100;
-    return `${String(s).padStart(2, "0")}${String(f).padStart(2, "0")}`;
+    return String(s).padStart(2, "0") + "." + String(f).padStart(2, "0");
   };
 
   const setStatus = (t) => { statusEl.textContent = t; };
