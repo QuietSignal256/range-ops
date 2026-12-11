@@ -59,6 +59,34 @@ const url=URL.createObjectURL(blob),link=document.createElement('a');
 const stamp=today();link.href=url;link.download='range-ops-training-backup-'+stamp+'.json';
 document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
 }
+async function importTrainingData(file){
+if(!file)return;
+let backup;
+try{backup=JSON.parse(await file.text())}catch(_){alert('That file is not valid JSON. No data was changed.');return}
+if(!backup||backup.app!=='Range Ops'||backup.formatVersion!==1||!backup.data||typeof backup.data!=='object'){alert('This is not a supported Range Ops training backup. No data was changed.');return}
+const d=backup.data;
+const validArray=(value)=>value===undefined||Array.isArray(value);
+const validObject=(value)=>value===undefined||(value&&typeof value==='object'&&!Array.isArray(value));
+if(!validArray(d.rangeOpsTrainingJournal)||!validArray(d.rangeOpsDryFireLessonProgress)||!validArray(d.rangeBuddyDrillLibrary)||!validObject(d.drillSessionNotes)||!validObject(d.drillPerformanceLogs)){alert('The backup contains an unexpected data structure. No data was changed.');return}
+if(!confirm('Restore this Range Ops backup? This will replace the journal, custom drills, drill notes, performance logs, and lesson progress currently stored on this device. Export your current data first if you want to keep it.'))return;
+const managedKeys=['rangeOpsTrainingJournal','rangeOpsDryFireLessonProgress','rangeBuddyDrillLibrary'];
+const prefixes=['rangeBuddySessionNotes:','rangeBuddyPerformanceLog:'];
+const snapshot={};for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&(managedKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix))))snapshot[key]=localStorage.getItem(key)}
+try{
+managedKeys.forEach(key=>localStorage.removeItem(key));
+for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&prefixes.some(prefix=>key.startsWith(prefix)))localStorage.removeItem(key)}
+localStorage.setItem('rangeOpsTrainingJournal',JSON.stringify(d.rangeOpsTrainingJournal||[]));
+localStorage.setItem('rangeOpsDryFireLessonProgress',JSON.stringify(d.rangeOpsDryFireLessonProgress||[]));
+localStorage.setItem('rangeBuddyDrillLibrary',JSON.stringify(d.rangeBuddyDrillLibrary||[]));
+Object.entries(d.drillSessionNotes||{}).forEach(([id,value])=>{if(typeof id!=='string'||!id||id.includes(':'))throw new Error('Invalid drill session-note identifier.');localStorage.setItem('rangeBuddySessionNotes:'+id,JSON.stringify(value))});
+Object.entries(d.drillPerformanceLogs||{}).forEach(([id,value])=>{if(typeof id!=='string'||!id||id.includes(':'))throw new Error('Invalid drill performance-log identifier.');localStorage.setItem('rangeBuddyPerformanceLog:'+id,JSON.stringify(value))});
+}catch(error){
+for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&(managedKeys.includes(key)||prefixes.some(prefix=>key.startsWith(prefix))))localStorage.removeItem(key)}
+Object.entries(snapshot).forEach(([key,value])=>localStorage.setItem(key,value));
+alert('The backup could not be restored. Your previous data was preserved. Check available browser storage and try again.');return
+}
+resetForm();renderAll();alert('Range Ops training data restored successfully.');
+}
 function renderAll(){renderLessons();renderJournal();$('liveFireSessionCount').textContent=entries().filter(x=>x.type==='Live Fire').length+' sessions recorded';renderChallenges()}
 $('dryFireTrainingLink')?.addEventListener('click',()=>{renderLessons();window.show('dryFireHome')});
 $('liveFireTrainingLink')?.addEventListener('click',()=>{renderAll();window.show('liveFireHome')});
@@ -73,5 +101,5 @@ $('dryFireLessonBack')?.addEventListener('click',()=>window.show('dryFireHome'))
 $('dryFireLessonJournal')?.addEventListener('click',()=>{const x=lessons.find(y=>y.id===activeLesson);openJournal('Dry Fire',x?x.title:undefined)});
 $('dryFireLessonComplete')?.addEventListener('click',()=>{if(!activeLesson)return;const a=progress(),b=a.includes(activeLesson)?a.filter(x=>x!==activeLesson):[...a,activeLesson];try{localStorage.setItem(P,JSON.stringify(b))}catch(_){}$('dryFireLessonComplete').textContent=b.includes(activeLesson)?'Mark Lesson Incomplete':'Mark Lesson Complete';renderLessons()});
 document.querySelectorAll('[data-live-skill]').forEach(b=>b.addEventListener('click',()=>openJournal('Live Fire',b.dataset.liveSkill)));
-$('exportTrainingData')?.addEventListener('click',exportTrainingData);$('trainingJournalForm')?.addEventListener('submit',saveForm);$('journalFilter')?.addEventListener('change',renderJournal);$('journalCancelEdit')?.addEventListener('click',()=>{resetForm();renderJournal()});$('journalDate').value=today();renderAll();
+$('exportTrainingData')?.addEventListener('click',exportTrainingData);$('importTrainingData')?.addEventListener('click',()=>$('importTrainingBackupFile')?.click());$('importTrainingBackupFile')?.addEventListener('change',async event=>{const file=event.target.files?.[0];try{await importTrainingData(file)}finally{event.target.value=''}});$('trainingJournalForm')?.addEventListener('submit',saveForm);$('journalFilter')?.addEventListener('change',renderJournal);$('journalCancelEdit')?.addEventListener('click',()=>{resetForm();renderJournal()});$('journalDate').value=today();renderAll();
 })();
