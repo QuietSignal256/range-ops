@@ -90,7 +90,10 @@
       )
     );
 
-    entries = [...mergedBuiltins, ...customEntries];
+    // Keep previously removed reference names out of both built-in and device-saved data.
+    const retainedBuiltins = mergedBuiltins.filter(item => !/bill\\s*drill|blake\\s*drill/i.test(item.name));
+    const retainedCustom = customEntries.filter(item => !/bill\\s*drill|blake\\s*drill/i.test(item.name));
+    entries = [...retainedBuiltins, ...retainedCustom];
   }
 
   function showScreen(id) {
@@ -319,6 +322,11 @@
       event.preventDefault();
       const name = $('drillName').value.trim();
       const category = CATEGORIES.includes($('drillCategory').value) ? $('drillCategory').value : 'Other';
+      if (/bill\\s*drill|blake\\s*drill/i.test(name)) {
+        window.alert('That reference was previously removed from this library and cannot be added here.');
+        $('drillName').focus();
+        return;
+      }
       const sourceUrl = $('drillSourceUrl').value.trim();
       const sourceLabel = $('drillSourceLabel').value.trim();
 
