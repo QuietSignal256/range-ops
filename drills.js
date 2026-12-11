@@ -1,7 +1,7 @@
 // Built-in Range Buddy drill reference content.
 // Edit the text fields below to update the descriptions shown in the Drill Library.
 // Keep descriptions focused on training purpose, setup administration, scoring, and safety.
-window.RANGE_BUDDY_BUILTIN_DRILLS = [
+window.RANGE_BUDDY_BUILIN_DRILLS = [
   {
     id: 'builtin-bill-drill',
     sourceId: 'bill-drill',
@@ -18,10 +18,10 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     resultLog: 'time'
   },
   {
-    id: 'builtin-blake-drill',
-    sourceId: 'blake-drill',
-    name: 'Blake Drill',
-    category: 'Foundationals',
+    id: 'builtin-blake-drill",
+    sourceId: 'blake-drill,
+    name: 'Blake Drill,
+    category: 'Foundationals,
     focus: 'Target-to-target transitions at Bill Drill speed. The standard that matters is whether your transitions equal your splits.',
     setupTargets: 'Three USPSA targets side by side at 7 yards, approximately 1 yard apart center to center. Wider spacing (up to 15 yards) adds difficulty.',
     roundGear: '6 rounds. Spare magazine recommended.',
@@ -33,7 +33,7 @@ window.RANGE_BUDDY_BUILTIN_DRILLS = [
     resultLog: 'time'
   },
   {
-    id: 'builtin-pistol-bill-drill",
+    id: 'builtin-pistol-bill-drill,
     sourceId: 'pistol-bill-drill,
     name: 'Pistol Bill Drill Rundown,
     category: 'Movement & Transitions,
