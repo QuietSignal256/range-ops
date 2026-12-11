@@ -5,10 +5,6 @@ let activeCourse = null;
 let activeCourseIndex = -1;
 let activeStageIndex = 0;
 
-// Remove legacy timer markup so the application starts without timer screens or controls.
-['timer', 'timerConcept', 'timerView'].forEach(id => $(id)?.remove());
-document.querySelectorAll('.stage-layout, [data-timer]').forEach(element => element.remove());
-document.querySelectorAll('script[src*="par-time"], script[src*="stage-par"]').forEach(script => script.remove());
 const footerLabel = document.querySelector('footer span');
 if (footerLabel) footerLabel.textContent = 'Reference tools';
 
