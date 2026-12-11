@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 
 let courses = [];
 let activeCourse = null;
+let activeCourseIndex = -1;
 let activeStageIndex = 0;
 
 // Remove legacy timer markup so the application starts without timer screens or controls.
@@ -13,10 +14,55 @@ if (footerLabel) footerLabel.textContent = 'Reference tools';
 
 const sections = ['home', 'hitFactorScreen', 'shotTimerScreen', 'safetyView', 'medicalView', 'courseList', 'courseDetail', 'stageDetail', 'drillLibraryScreen', 'drillEditorScreen', 'drillDetailScreen'];
 
-function show(id) {
+// Keep the browser's history in sync with the app's in-page navigation.
+function navigationState(id) {
+  return {
+    rangeBuddy: true,
+    section: id,
+    courseIndex: activeCourseIndex,
+    stageIndex: activeStageIndex
+  };
+}
+
+function show(id, historyMode = 'push') {
   sections.forEach(section => $(section)?.classList.toggle('hidden', section !== id));
+  const state = navigationState(id);
+  if (historyMode === 'push') history.pushState(state, '', window.location.href);
+  else if (historyMode === 'replace') history.replaceState(state, '', window.location.href);
   window.scrollTo(0, 0);
 }
+
+function restoreNavigationState(state) {
+  const id = sections.includes(state?.section) ? state.section : 'home';
+
+  if (Number.isInteger(state?.courseIndex) && state.courseIndex >= 0 && state.courseIndex < courses.length) {
+    activeCourseIndex = state.courseIndex;
+    activeCourse = courses[activeCourseIndex];
+    activeStageIndex = Number.isInteger(state.stageIndex) ? state.stageIndex : 0;
+
+    if (id === 'courseDetail') {
+      if ($('courseTitle')) $('courseTitle').textContent = activeCourse.name;
+      if ($('courseMeta')) $('courseMeta').textContent = activeCourse.rounds || '';
+      if ($('courseStandard')) $('courseStandard').textContent = activeCourse.standard || '';
+      renderStages();
+    } else if (id === 'stageDetail') {
+      const stage = activeCourse.stages?.[activeStageIndex];
+      if (stage) {
+        if ($('stageHeading')) $('stageHeading').textContent = stage.title || `Stage ${activeStageIndex + 1}`;
+        if ($('stageDescriptionDisplay')) $('stageDescriptionDisplay').textContent = stage.description || 'Briefing details have not been added.';
+        updateStageNavigation();
+      } else {
+        show('courseDetail', 'replace');
+        return;
+      }
+    }
+  }
+
+  show(id, 'none');
+}
+
+history.replaceState(navigationState('home'), '', window.location.href);
+window.addEventListener('popstate', event => restoreNavigationState(event.state));
 
 // Navigation
 $('courses')?.addEventListener('click', () => show('courseList'));
@@ -82,9 +128,9 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
 };
 window.initRangeBuddyHitFactorCalculator(document.getElementById('hitFactorScreen'));
 
-$('backCourses')?.addEventListener('click', () => show('courseList'));
-$('backStage')?.addEventListener('click', () => show('courseDetail'));
-document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home')));
+$('backCourses')?.addEventListener('click', () => show('courseList', 'replace'));
+$('backStage')?.addEventListener('click', () => show('courseDetail', 'replace'));
+document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home', 'replace')));
 
 // Easter egg
 let logoTapCount = 0;
@@ -182,6 +228,7 @@ function renderCourses() {
 
 function openCourse(course) {
   activeCourse = course;
+  activeCourseIndex = courses.indexOf(course);
   activeStageIndex = 0;
   if ($('courseTitle')) $('courseTitle').textContent = course.name;
   if ($('courseMeta')) $('courseMeta').textContent = course.rounds || '';
@@ -232,7 +279,7 @@ $('previousStage')?.addEventListener('click', () => {
 $('nextStage')?.addEventListener('click', () => {
   const list = activeCourse?.stages || [];
   if (activeStageIndex < list.length - 1) openStage(list[activeStageIndex + 1], activeStageIndex + 1);
-  else show('courseDetail');
+  else show('courseDetail', 'replace');
 });
 
 async function loadCourseData() {
