@@ -1,6 +1,43 @@
-// Built-in Range Ops drill reference content.
-// These entries preserve the drill library names and non-procedural descriptions.
-// Add approved course details through the department's controlled training materials.
+// ============================================================
+// RANGE OPS — DRILL LIBRARY
+// ============================================================
+// This is the one code file used to add or edit BUILT-IN drills.
+// Edit this file in GitHub: open drills.js, select the pencil icon,
+// make your changes, then Commit changes. The website updates after
+// the GitHub Pages deployment finishes.
+//
+// HOW TO EDIT A DRILL
+// 1. Find the drill by its name below.
+// 2. Change the text between the quotation marks.
+// 3. To add a drill, copy the TEMPLATE at the bottom of this file,
+//    paste it as a new item inside the array, and fill it in.
+// 4. Keep each drill separated by a comma.
+// 5. Use one of these categories exactly:
+//    'Foundational Skills', 'Movement & Transitions', 'Team'.
+//
+// FIELDS
+// id          Unique permanent ID. Keep it unchanged when editing.
+// sourceId    Original reference ID. Keep it unchanged when editing.
+// name        Name shown in the Drill Library.
+// category    One of the three categories listed above.
+// focus       Short description shown in the drill reference.
+// setupTargets, roundGear, startPosition, procedure, scoringPar
+//             Text displayed in the corresponding drill detail sections.
+// safety      Optional safety note.
+// notes       Optional additional note.
+// sourceUrl and sourceLabel are optional link details.
+// hideHitFactor and resultLog are optional display settings used by
+// some existing references. Leave them alone unless you know they
+// are needed for that drill.
+//
+// IMPORTANT
+// - Keep id and sourceId unique for every drill.
+// - Put text inside single quotes. Escape an apostrophe as \\'
+//   or use a template literal with backticks.
+// - Do not delete the opening or closing array brackets.
+// - Device-created drills are stored separately and are not edited here.
+// - Keep detailed course procedures in approved department materials.
+// ============================================================
 window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
     id: 'builtin-bill-drill',
