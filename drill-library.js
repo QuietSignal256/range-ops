@@ -109,13 +109,9 @@
       const value = document.createElement('p'); value.textContent = drill[key] || 'Not entered.';
       section.append(heading,value); root.append(section);
     });
-    if (drill.id === 'bill-drill' || drill.name.trim().toLocaleLowerCase() === 'bill drill') {
-      addBillDrillPerformanceTools(root, drill);
-    }
-    const excludedSessionLogs = ['stand and deliver', 'team invite'];
-    if (!excludedSessionLogs.includes(drill.name.trim().toLocaleLowerCase())) {
-      addDrillSessionNotes(root, drill);
-    }
+    // Every drill gets the same calculator, performance log, and session notes.
+    addBillDrillPerformanceTools(root, drill);
+    addDrillSessionNotes(root, drill);
     $('drillEdit').hidden = drill.source === 'code';
     $('drillEdit').onclick = () => openEditor(drill);
     $('drillDetailBack').onclick = () => show('drillLibraryScreen', 'replace');
