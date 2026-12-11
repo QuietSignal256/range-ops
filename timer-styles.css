@@ -643,3 +643,83 @@
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
+
+
+/* Shot Timer toggle cleanup: compact, vertically centered controls. */
+[data-shot-timer] .shot-options-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 10px;
+  max-width: 340px;
+}
+[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 30px;
+  line-height: 1.2;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  position: relative;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  height: 20px;
+  min-height: 20px !important;
+  max-height: 20px;
+  flex: 0 0 36px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #718071;
+  border-radius: 4px;
+  background: #303a32;
+  box-shadow: inset 0 1px 2px #0005;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #e5e9e3;
+  box-shadow: 0 1px 2px #0005;
+  transform: translateX(0);
+  transition: transform .16s ease, background-color .16s ease;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+  transform: translateX(16px);
+  background: #202820;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+[data-shot-timer] .shot-options-top > .shot-par-time-label {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: 220px;
+  justify-self: center;
+}
+@media (max-width: 360px) {
+  [data-shot-timer] .shot-options-top {
+    column-gap: 8px;
+  }
+  [data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+    gap: 6px;
+    font-size: .72rem;
+  }
+}
