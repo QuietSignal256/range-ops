@@ -3,36 +3,6 @@
 // Keep descriptions focused on training purpose, setup administration, scoring, and safety.
 window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
-    id: 'builtin-bill-drill",
-    sourceId: 'bill-drill',
-    name: 'Bill Drill',
-    category: 'Foundationals",
-    focus: 'Draw speed, grip consistency, recoil management, and sight tracking in one continuous string.',
-    setupTargets: 'One USPSA or IDPA target at 7 yards.',
-    roundGear: '6 rounds. Spare magazine recommended.',
-    startPosition: 'Holstered, hands at sides (low ready for rifle version).",
-    procedure: 'On the beep, draw and fire 6 rounds into the A-zone as fast as you can keep them there. All six must land in the A-zone or the run does not count — no partial credit.',
-    scoringPar: 'All 6 hits in the A-zone. Par times: novice under 5.00s, intermediate under 3.00s, advanced 2.00s. Ben Stoeger benchmarks: 2.0s at 7 yd, 1.8s at 5 yd, 1.7s at 3 yd. Rifle version from low ready: ~1.5s par.',
-    safety: 'Obey all applicable range safety rules and commands.',
-    notes: 'Created by Bill Wilson (Wilson Combat) as a master-level test. Trains draw, grip, recoil control, and visual confirmation together. Also called the Build Drill.',
-    resultLog: 'time'
-  },
-  {
-    id: 'builtin-blake-drill",
-    sourceId: 'blake-drill",
-    name: 'Blake Drill',
-    category: 'Foundationals",
-    focus: 'Target-to-target transitions at Bill Drill speed. The standard that matters is whether your transitions equal your splits.',
-    setupTargets: 'Three USPSA targets side by side at 7 yards, approximately 1 yard apart center to center. Wider spacing (up to 15 yards) adds difficulty.',
-    roundGear: '6 rounds. Spare magazine recommended.',
-    startPosition: 'Holstered, wrists below the belt line.',
-    procedure: 'On the beep, draw and fire 2 rounds on each target — left to right or right to left. You may engage targets in any order. All 6 hits must be in the A-zone.',
-    scoringPar: 'Same par as the Bill Drill: 2.0s is a very reasonable goal at 7 yards (Ben Stoeger). That breaks down to roughly a 1-second draw and five splits in the remaining second. Novice: under 3.5s. Intermediate: under 2.5s. Advanced: 2.0s. One miss disqualifies the run.',
-    safety: 'Obey all applicable range safety rules and commands.',
-    notes: 'Named after Blake Miguez — not because he invented it, but because it was designed to emulate his extremely fast transitions. The drill is made harder by adding degrees of swing between targets. A common two-run test: shoot a Bill and a Blake back to back; Blake time minus Bill time, divided by two, is how much slower each transition is than a split. Some ranges score it with hit factor (Alphas 5, Charlies 3, Deltas 2); concealment runs get a 0.4s handicap bonus.',
-    resultLog: 'time'
-  },
-  {
     id: 'builtin-pistol-bill-drill",
     sourceId: 'pistol-bill-drill",
     name: 'Pistol Bill Drill Rundown',
