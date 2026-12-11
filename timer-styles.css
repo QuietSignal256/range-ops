@@ -570,3 +570,40 @@
     font-size: .72rem;
   }
 }
+
+
+/* Shot Timer: flatter pill switches with a subtle Ranger Green highlight. */
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
+  width: 40px;
+  height: 22px;
+  flex: 0 0 40px;
+  border: 1px solid #788477;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3b463e 0%, #29332c 100%);
+  box-shadow: inset 0 1px 2px #0006, 0 1px 0 #ffffff12;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #d8ded8 100%);
+  box-shadow: 0 1px 3px #0006, inset 0 1px 0 #ffffffaa;
+  transition: transform .18s ease;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+  background: linear-gradient(180deg, #b3bb8b 0%, var(--gold) 100%);
+  border-color: var(--gold);
+  box-shadow: inset 0 1px 2px #0003, 0 0 0 1px #a0a77a22;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+  transform: translateX(18px);
+  background: linear-gradient(180deg, #263128 0%, #18221a 100%);
+  box-shadow: 0 1px 3px #0006, inset 0 1px 0 #ffffff20;
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
