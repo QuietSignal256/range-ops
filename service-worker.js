@@ -1,4 +1,4 @@
-const CACHE = 'range-buddy-v91';
+const CACHE = 'range-buddy-v92';
 const FILES = [
   './',
   './index.html',
@@ -9,7 +9,6 @@ const FILES = [
   './timer-styles.css',
   './drill-library.css',
   './drill-library.js',
-  './drills.js',
   './stages.json',
   './manifest.webmanifest',
   './resources/DryFire Training Program.pdf',
