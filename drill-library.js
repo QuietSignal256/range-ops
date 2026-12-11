@@ -68,7 +68,7 @@
 
     // Keep the previously requested Bill Drill and Blake Drill removals in effect.
     entries = [...mergedBuiltins, ...customEntries]
-      .filter(item => !/bill\\s*drill|blake\\s*drill/i.test(item.name));
+      .filter(item => !/bill\s*drill|blake\s*drill/i.test(item.name));
 
     // Persist the merged list and purge any legacy removed entries from this device.
     safeWrite();
