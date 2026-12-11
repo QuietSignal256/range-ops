@@ -1,3 +1,4 @@
+/* Qualification stage timer and microphone-based Shot Timer presentation. */
 [data-stage-countdown] {
   margin-top: 22px;
   padding: 25px 14px;
@@ -5,7 +6,8 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
-}[data-stage-countdown] .timer-interface-header {
+}
+[data-stage-countdown] .timer-interface-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -13,20 +15,24 @@
   font-size: .68rem;
   font-weight: 800;
   letter-spacing: .12em;
-}[data-stage-countdown] .interface-status { color: var(--gold); }[data-stage-countdown] .timer-interface-display {
+}
+[data-stage-countdown] .interface-status { color: var(--gold); }
+[data-stage-countdown] .timer-interface-display {
   margin: 14px 0 5px;
   font-size: clamp(3rem, 15vw, 5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.06em;
-}[data-stage-countdown] .timer-duration-label {
+}
+[data-stage-countdown] .timer-duration-label {
   display: grid;
   gap: 8px;
   max-width: 260px;
   margin: 18px auto;
   color: var(--muted);
   font-size: .78rem;
-}[data-stage-countdown] .timer-duration-input {
+}
+[data-stage-countdown] .timer-duration-input {
   width: 100%;
   padding: 12px;
   border: 1px solid var(--line);
@@ -36,46 +42,65 @@
   font: inherit;
   font-size: 1.1rem;
   text-align: center;
-}[data-stage-countdown] .timer-interface-actions {
+}
+[data-stage-countdown] .timer-interface-actions {
   display: flex;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-}[data-stage-countdown] .timer-interface-actions button {
+}
+[data-stage-countdown] .timer-interface-actions button {
   min-width: 100px;
   margin: 5px;
-}[data-stage-countdown] .stage-timer-interface-footer {
+}
+[data-stage-countdown] .stage-timer-interface-footer {
   margin-top: 14px;
   color: var(--muted);
   font-size: .65rem;
   letter-spacing: .1em;
 }
-@media (max-width: 520px) {[data-stage-countdown] { padding: 20px 10px; }[data-stage-countdown] .timer-interface-actions button {
+@media (max-width: 520px) {
+  [data-stage-countdown] { padding: 20px 10px; }
+  [data-stage-countdown] .timer-interface-actions button {
     flex: 1;
     min-width: 0;
   }
-}.shot-timer-title {
+}
+
+.shot-timer-title {
   margin: 10px 0 6px;
   font-size: clamp(1.55rem, 6vw, 2rem);
-}[data-stage-countdown] .timer-interface-display {
+}
+
+[data-stage-countdown] .timer-interface-display {
  font-family:var(--font-numeric,"JetBrains Mono",monospace);
  font-size:clamp(3.35rem,17vw,5.5rem);
  line-height:1.15;
  letter-spacing:-.045em;
-}[data-stage-countdown] .timer-duration-label { font-size:.95rem; line-height:1.45; }[data-stage-countdown] .timer-duration-input { min-height:50px; font-size:1.2rem; }[data-stage-countdown] .timer-interface-actions button { min-height:52px; font-size:1rem; }[data-stage-countdown] {
+}
+[data-stage-countdown] .timer-duration-label { font-size:.95rem; line-height:1.45; }
+[data-stage-countdown] .timer-duration-input { min-height:50px; font-size:1.2rem; }
+[data-stage-countdown] .timer-interface-actions button { min-height:52px; font-size:1rem; }
+
+[data-stage-countdown] {
   background: var(--panel);
   border-color: var(--line);
-}[data-stage-countdown] .interface-status { color: var(--gold); }[data-stage-countdown] .timer-duration-input {
+}
+[data-stage-countdown] .interface-status { color: var(--gold); }
+[data-stage-countdown] .timer-duration-input {
   background: #1B241D;
   border-color: var(--line);
   color: var(--text);
-}[data-stage-countdown] {
+}
+
+[data-stage-countdown] {
   position:relative;
   overflow:hidden;
   isolation:isolate;
   background:linear-gradient(145deg,#2B382D,#202820);
   box-shadow:inset 0 1px 0 #ffffff0a,0 8px 24px #0002;
-}[data-stage-countdown]:before {
+}
+[data-stage-countdown]:before {
   content:"";
   position:absolute;
   inset:0;
@@ -83,11 +108,15 @@
   pointer-events:none;
   opacity:.13;
   background:url("assets/topo-pattern.svg") right top / 260px 175px no-repeat;
-}[data-stage-countdown] .timer-interface-header {
+}
+[data-stage-countdown] .timer-interface-header {
   border-bottom:1px solid #A0A77A35;
-}[data-stage-countdown] .timer-interface-display {
+}
+[data-stage-countdown] .timer-interface-display {
   text-shadow:0 0 28px #A0A77A20;
-}/* Shot Timer — compact layout */
+}
+
+/* Shot Timer — compact layout */
 [data-shot-timer] {
   margin-top: 10px;
   padding: 14px 12px 16px;
@@ -99,7 +128,8 @@
   overflow: hidden;
   isolation: isolate;
   box-shadow: inset 0 1px 0 #ffffff0a, 0 6px 18px #0002;
-}[data-shot-timer]:before {
+}
+[data-shot-timer]:before {
   content: "";
   position: absolute;
   inset: 0;
@@ -107,7 +137,8 @@
   pointer-events: none;
   opacity: .1;
   background: url("assets/topo-pattern.svg") right top / 220px 150px no-repeat;
-}[data-shot-timer] .timer-interface-header {
+}
+[data-shot-timer] .timer-interface-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -117,7 +148,9 @@
   letter-spacing: .12em;
   border-bottom: 1px solid #A0A77A35;
   padding-bottom: 6px;
-}[data-shot-timer] .interface-status { color: var(--gold); }[data-shot-timer] .timer-interface-display {
+}
+[data-shot-timer] .interface-status { color: var(--gold); }
+[data-shot-timer] .timer-interface-display {
   margin: 8px 0 6px;
   font-family: var(--font-numeric, "JetBrains Mono", monospace);
   font-size: clamp(4.5rem, 22vw, 7rem);
@@ -126,7 +159,9 @@
   letter-spacing: -.045em;
   line-height: 1.1;
   text-shadow: 0 0 20px #A0A77A20;
-}/* Small running clock under the big shot display */
+}
+
+/* Small running clock under the big shot display */
 .shot-running-clock {
   font-family: var(--font-numeric, "JetBrains Mono", monospace);
   font-size: .78rem;
@@ -136,37 +171,46 @@
   letter-spacing: .06em;
   margin: -2px 0 8px;
   opacity: .85;
-}[data-shot-timer].is-standby .shot-running-clock {
+}
+[data-shot-timer].is-standby .shot-running-clock {
   display: none;
-}.shot-stats {
+}
+
+.shot-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   margin: 6px 0 10px;
-}.shot-stats > div {
+}
+.shot-stats > div {
   background: #1B241D;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 3px;
-}.shot-stats span {
+}
+.shot-stats span {
   display: block;
   font-size: .58rem;
   letter-spacing: .08em;
   color: var(--muted);
   font-weight: 800;
-}.shot-stats strong {
+}
+.shot-stats strong {
   display: block;
   margin-top: 2px;
   font-family: var(--font-numeric, monospace);
   font-size: .92rem;
   font-variant-numeric: tabular-nums;
-}[data-shot-timer] .shot-options-top {
+}
+
+[data-shot-timer] .shot-options-top {
   display: grid;
   gap: 8px;
   max-width: 280px;
   margin: 0 auto 10px;
   text-align: left;
-}[data-shot-timer] .shot-options-top label {
+}
+[data-shot-timer] .shot-options-top label {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -176,7 +220,8 @@
   font-size: .82rem;
   font-weight: 700;
   min-height: 32px;
-}[data-shot-timer] .shot-options-top input[type="checkbox"] {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
@@ -189,7 +234,8 @@
   background: #343b43;
   cursor: pointer;
   transition: background .16s ease, border-color .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
   content: "";
   position: absolute;
   top: 2px;
@@ -199,17 +245,21 @@
   border-radius: 50%;
   background: #f3f4f5;
   transition: transform .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
   background: var(--gold);
   border-color: var(--gold);
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
   transform: translateX(14px);
   background: #17191c;
-}[data-shot-timer] .shot-par-time-label {
+}
+[data-shot-timer] .shot-par-time-label {
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 4px !important;
-}[data-shot-timer] .shot-par-time-label .timer-duration-input {
+}
+[data-shot-timer] .shot-par-time-label .timer-duration-input {
   min-height: 40px;
   padding: 8px;
   font-size: 1rem;
@@ -218,34 +268,42 @@
   border-radius: 8px;
   color: var(--text);
   text-align: center;
-}[data-shot-timer] .timer-interface-actions {
+}
+
+[data-shot-timer] .timer-interface-actions {
   display: flex;
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 10px;
-}[data-shot-timer] .timer-interface-actions button {
+}
+[data-shot-timer] .timer-interface-actions button {
   min-width: 88px;
   min-height: 44px;
   font-size: .92rem;
-}[data-shot-timer] [data-shot-start] {
+}
+[data-shot-timer] [data-shot-start] {
   flex: 1 1 100%;
   min-height: 56px;
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: .1em;
   border-radius: 12px;
-}.shot-list-wrap {
+}
+
+.shot-list-wrap {
   text-align: left;
   max-width: 320px;
   margin: 0 auto 8px;
-}.shot-list-header {
+}
+.shot-list-header {
   font-size: .62rem;
   font-weight: 800;
   letter-spacing: .12em;
   color: var(--muted);
   margin-bottom: 6px;
-}.shot-list {
+}
+.shot-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -253,7 +311,8 @@
   gap: 4px;
   max-height: 140px;
   overflow-y: auto;
-}.shot-list li {
+}
+.shot-list li {
   display: flex;
   justify-content: space-between;
   padding: 7px 10px;
@@ -263,49 +322,68 @@
   font-family: var(--font-numeric, monospace);
   font-variant-numeric: tabular-nums;
   font-size: .9rem;
-}.shot-list li span:first-child {
+}
+.shot-list li span:first-child {
   color: var(--muted);
   font-size: .78rem;
-}.shot-list li span:last-child {
+}
+.shot-list li span:last-child {
   font-weight: 700;
-}/* Sensitivity sits below splits — away from Start */
+}
+
+/* Sensitivity sits below splits — away from Start */
 .shot-sensitivity-block {
   max-width: 280px;
   margin: 12px auto 0;
   padding-top: 10px;
   border-top: 1px solid #A0A77A28;
   text-align: left;
-}.shot-sensitivity {
+}
+.shot-sensitivity {
   display: grid;
   gap: 6px;
   color: var(--text);
   font-size: .8rem;
   font-weight: 700;
-}.shot-sensitivity input[type="range"] {
+}
+.shot-sensitivity input[type="range"] {
   width: 100%;
   accent-color: var(--gold);
-}.shot-help {
+}
+.shot-help {
   margin: 6px 0 0;
   font-size: .72rem;
   line-height: 1.4;
-}/* Delayed-start standby cue */
+}
+
+/* Delayed-start standby cue */
 [data-shot-timer].is-standby {
   border-color: var(--gold);
   box-shadow: inset 0 1px 0 #ffffff0a, 0 0 0 2px #a0a77a55, 0 6px 18px #0002;
-}[data-shot-timer].is-standby .interface-status {
+}
+[data-shot-timer].is-standby .interface-status {
   color: var(--gold);
-}[data-shot-timer] .shot-standby-text {
+}
+[data-shot-timer] .shot-standby-text {
   font-size: clamp(1.8rem, 10vw, 2.8rem) !important;
   letter-spacing: .12em !important;
   color: var(--gold);
   animation: shot-standby-pulse 1s ease-in-out infinite;
 }
-@keyframes shot-standby-pulse {0%,
-100% { opacity: 1; }50% { opacity: .45; }
+@keyframes shot-standby-pulse {
+  0%,
+100% { opacity: 1; }
+  50% { opacity: .45; }
 }
 
-@media (max-width: 520px) {[data-shot-timer] { padding: 12px 10px 14px; }.shot-stats { grid-template-columns: repeat(4, 1fr); gap: 4px; }.shot-stats strong { font-size: .85rem; }
-}/* Shot Timer options: compact side-by-side toggle row */
+@media (max-width: 520px) {
+  [data-shot-timer] { padding: 12px 10px 14px; }
+  .shot-stats { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .shot-stats strong { font-size: .85rem; }
+}
+
+
+/* Shot Timer options: compact side-by-side toggle row */
 [data-shot-timer] .shot-options-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -313,42 +391,54 @@
   gap: 8px 12px;
   max-width: 320px;
   margin: 0 auto 10px;
-}[data-shot-timer] .shot-options-top > label:first-child {
+}
+[data-shot-timer] .shot-options-top > label:first-child {
   grid-column: 1;
   grid-row: 1;
-}[data-shot-timer] .shot-options-top > .shot-par-time-label {
+}
+[data-shot-timer] .shot-options-top > .shot-par-time-label {
   grid-column: 1 / -1;
   grid-row: 2;
   width: 100%;
   max-width: 220px;
   justify-self: center;
-}[data-shot-timer] .shot-options-top > label:last-child {
+}
+[data-shot-timer] .shot-options-top > label:last-child {
   grid-column: 2;
   grid-row: 1;
-}[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+}
+[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
   min-height: 28px;
   gap: 7px;
   font-size: .78rem;
   white-space: nowrap;
-}[data-shot-timer] .shot-options-top input[type="checkbox"] {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
   width: 30px;
   height: 17px;
   flex-basis: 30px;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
   top: 2px;
   left: 2px;
   width: 11px;
   height: 11px;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
   transform: translateX(13px);
 }
-@media (max-width: 360px) {[data-shot-timer] .shot-options-top {
+@media (max-width: 360px) {
+  [data-shot-timer] .shot-options-top {
     column-gap: 6px;
-  }[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+  }
+  [data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
     gap: 5px;
     font-size: .72rem;
   }
-}/* Shot Timer: flatter pill switches with a subtle Ranger Green highlight. */
+}
+
+
+/* Shot Timer: flatter pill switches with a subtle Ranger Green highlight. */
 [data-shot-timer] .shot-options-top input[type="checkbox"] {
   width: 40px;
   height: 22px;
@@ -358,7 +448,8 @@
   background: linear-gradient(180deg, #3b463e 0%, #29332c 100%);
   box-shadow: inset 0 1px 2px #0006, 0 1px 0 #ffffff12;
   transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
   top: 2px;
   left: 2px;
   width: 16px;
@@ -367,18 +458,24 @@
   background: linear-gradient(180deg, #ffffff 0%, #d8ded8 100%);
   box-shadow: 0 1px 3px #0006, inset 0 1px 0 #ffffffaa;
   transition: transform .18s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
   background: linear-gradient(180deg, #b3bb8b 0%, var(--gold) 100%);
   border-color: var(--gold);
   box-shadow: inset 0 1px 2px #0003, 0 0 0 1px #a0a77a22;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
   transform: translateX(18px);
   background: linear-gradient(180deg, #263128 0%, #18221a 100%);
   box-shadow: 0 1px 3px #0006, inset 0 1px 0 #ffffff20;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-}/* Shot Timer options — Option 1: compact rectangular device-style toggles. */
+}
+
+
+/* Shot Timer options — Option 1: compact rectangular device-style toggles. */
 [data-shot-timer] .shot-options-top input[type="checkbox"] {
   width: 34px;
   height: 18px;
@@ -388,7 +485,8 @@
   background: #28312a;
   box-shadow: inset 0 1px 2px #0005;
   transition: background .16s ease, border-color .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
   top: 3px;
   left: 3px;
   width: 10px;
@@ -397,31 +495,39 @@
   background: #e3e8e2;
   box-shadow: 0 1px 2px #0005;
   transition: transform .16s ease, background .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
   background: var(--gold);
   border-color: var(--gold);
   box-shadow: inset 0 1px 2px #0003;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
   transform: translateX(16px);
   background: #202820;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-}/* Shot Timer toggle cleanup: compact, vertically centered controls. */
+}
+
+
+/* Shot Timer toggle cleanup: compact, vertically centered controls. */
 [data-shot-timer] .shot-options-top {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   column-gap: 14px;
   row-gap: 10px;
   max-width: 340px;
-}[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+}
+[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
   min-height: 30px;
   line-height: 1.2;
-}[data-shot-timer] .shot-options-top input[type="checkbox"] {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   display: inline-block;
@@ -442,7 +548,8 @@
   box-shadow: inset 0 1px 2px #0005;
   cursor: pointer;
   transition: background-color .16s ease, border-color .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]::before {
   content: "";
   position: absolute;
   top: 2px;
@@ -454,24 +561,30 @@
   box-shadow: 0 1px 2px #0005;
   transform: translateX(0);
   transition: transform .16s ease, background-color .16s ease;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked {
   background: var(--gold);
   border-color: var(--gold);
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:checked::before {
   transform: translateX(16px);
   background: #202820;
-}[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
+}
+[data-shot-timer] .shot-options-top input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-}[data-shot-timer] .shot-options-top > .shot-par-time-label {
+}
+[data-shot-timer] .shot-options-top > .shot-par-time-label {
   grid-column: 1 / -1;
   grid-row: 2;
   max-width: 220px;
   justify-self: center;
 }
-@media (max-width: 360px) {[data-shot-timer] .shot-options-top {
+@media (max-width: 360px) {
+  [data-shot-timer] .shot-options-top {
     column-gap: 8px;
-  }[data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
+  }
+  [data-shot-timer] .shot-options-top > label:not(.shot-par-time-label) {
     gap: 6px;
     font-size: .72rem;
   }
