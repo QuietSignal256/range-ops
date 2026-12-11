@@ -58,6 +58,7 @@
   function getImportedQualifications(parsed) {
     if (Array.isArray(parsed)) return parsed;
     if (!parsed || typeof parsed !== "object") return [];
+    if (Number(parsed.formatVersion || 1) > 1) return [];
     if (Array.isArray(parsed.qualifications)) return parsed.qualifications;
     if (parsed.qualification && typeof parsed.qualification === "object") return [parsed.qualification];
     return [];
@@ -107,15 +108,24 @@
     };
     if (!values.name) return;
     let course;
+    const previous = editingQualificationId ? courses.find(item => item.id === editingQualificationId) : null;
+    const previousValues = previous ? { name: previous.name, rounds: previous.rounds, standard: previous.standard } : null;
     if (editingQualificationId) {
-      course = courses.find(item => item.id === editingQualificationId);
+      course = previous;
       if (!course) return;
       Object.assign(course, values);
     } else {
       course = { id: makeId("qualification"), ...values, stages: [] };
       courses.push(course);
     }
-    if (!save()) return;
+    if (!save()) {
+      if (editingQualificationId) {
+        Object.assign(course, previousValues);
+      } else {
+        courses.pop();
+      }
+      return;
+    }
     renderCourses();
     openCourse(course);
   });
@@ -137,9 +147,13 @@
     };
     if (!stage.title) return;
     if (!Array.isArray(activeCourse.stages)) activeCourse.stages = [];
+    const previousStages = activeCourse.stages.slice();
     if (editingStageIndex >= 0) activeCourse.stages[editingStageIndex] = stage;
     else activeCourse.stages.push(stage);
-    if (!save()) return;
+    if (!save()) {
+      activeCourse.stages = previousStages;
+      return;
+    }
     renderStages();
     const index = activeCourse.stages.indexOf(stage);
     openStage(stage, index);
@@ -147,11 +161,15 @@
 
   $("deleteQualification")?.addEventListener("click", () => {
     if (!activeCourse || !confirm("Delete this qualification and all of its stages? This cannot be undone unless you exported a copy.")) return;
+    const previousCourses = courses;
     courses = courses.filter(item => item.id !== activeCourse.id);
+    if (!save()) {
+      courses = previousCourses;
+      return;
+    }
     activeCourse = null;
     activeCourseIndex = -1;
     activeStageIndex = 0;
-    if (!save()) return;
     renderCourses();
     show("courseList", "replace");
   });
@@ -159,8 +177,12 @@
   $("deleteStage")?.addEventListener("click", () => {
     if (!activeCourse?.stages?.[activeStageIndex]) return;
     if (!confirm("Delete this stage?")) return;
+    const previousStages = activeCourse.stages.slice();
     activeCourse.stages.splice(activeStageIndex, 1);
-    if (!save()) return;
+    if (!save()) {
+      activeCourse.stages = previousStages;
+      return;
+    }
     activeStageIndex = 0;
     renderStages();
     show("courseDetail", "replace");
@@ -247,9 +269,10 @@
       (duplicateNames ? "\n\n" + duplicateNames + " imported item(s) have names that already exist." : "") +
       (invalidFiles ? "\n\n" + invalidFiles + " file(s) could not be imported and will be skipped." : "");
     if (!confirm(message)) return;
-    courses.push(...imported);
+    const previousCourses = courses;
+    courses = [...courses, ...imported];
     if (!save()) {
-      courses.splice(courses.length - imported.length, imported.length);
+      courses = previousCourses;
       return;
     }
     renderCourses();
