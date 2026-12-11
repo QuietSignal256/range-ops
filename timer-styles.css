@@ -296,6 +296,21 @@
   text-shadow: 0 0 20px #A0A77A20;
 }
 
+/* Small running clock under the big shot display */
+.shot-running-clock {
+  font-family: var(--font-numeric, "JetBrains Mono", monospace);
+  font-size: .78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  letter-spacing: .06em;
+  margin: -2px 0 8px;
+  opacity: .85;
+}
+[data-shot-timer].is-standby .shot-running-clock {
+  display: none;
+}
+
 .shot-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
