@@ -1,6 +1,6 @@
 {
-  "name": "Range Buddy",
-  "short_name": "Range Buddy",
+  "name": "Range Ops",
+  "short_name": "Range Ops",
   "description": "Course overview and reference tools.",
   "start_url": "./",
   "scope": "./",
