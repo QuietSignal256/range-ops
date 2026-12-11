@@ -68,12 +68,15 @@ $('hitFactorLink')?.addEventListener('click', () => show('hitFactorScreen'));
 $('shotTimerLink')?.addEventListener('click', () => show('shotTimerScreen'));
 
 // Shared Hit Factor Calculator behavior for the home screen and drill detail pages.
+let hitFactorCalculatorCount = 0;
 window.initRangeBuddyHitFactorCalculator = function(root) {
   if (!root || root.dataset.hfInitialized === 'true') return;
   root.dataset.hfInitialized = 'true';
+  const calculatorId = ++hitFactorCalculatorCount;
   const field = name => root.querySelector(`[data-hf="${name}"]`);
   const points = field('points');
-  const time = field('time');
+  const timeStrings = root.querySelector('[data-hf-time-strings]');
+  const addTimeString = field('addTimeString');
   const alpha = field('alpha');
   const charlie = field('charlie');
   const delta = field('delta');
@@ -81,11 +84,53 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
   const noShoots = field('noShoots');
   const result = field('result');
   const explanation = field('explanation');
+  let nextTimeStringId = 2;
+  function updateTimeStringLabels() {
+    timeStrings?.querySelectorAll('[data-hf-time-row]').forEach((row, index) => {
+      const input = row.querySelector('[data-hf="time"]');
+      const label = row.querySelector('label');
+      const removeButton = row.querySelector('[data-hf-remove-time-string]');
+      if (label && input) label.textContent = `String ${index + 1} time (seconds)`;
+      if (removeButton) removeButton.setAttribute('aria-label', `Remove string ${index + 1}`);
+    });
+  }
+  function addTimeInput() {
+    if (!timeStrings) return;
+    const row = document.createElement('div');
+    row.className = 'hf-time-row';
+    row.dataset.hfTimeRow = '';
+    const inputId = `hfTimeString${calculatorId}-${nextTimeStringId++}`;
+    const label = document.createElement('label');
+    label.htmlFor = inputId;
+    const input = document.createElement('input');
+    input.id = inputId;
+    input.dataset.hf = 'time';
+    input.type = 'number';
+    input.min = '0';
+    input.step = 'any';
+    input.inputMode = 'decimal';
+    input.placeholder = 'Example: 18.45';
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'secondary';
+    removeButton.dataset.hfRemoveTimeString = '';
+    removeButton.textContent = 'Remove';
+    removeButton.addEventListener('click', () => {
+      row.remove();
+      updateTimeStringLabels();
+      calculate();
+    });
+    row.append(label, input, removeButton);
+    timeStrings.append(row);
+    updateTimeStringLabels();
+    calculate();
+    input.focus();
+  }
   function calculate() {
     const rawPoints = points?.value ?? '';
-    const rawTime = time?.value ?? '';
     const p = Number(rawPoints);
-    const seconds = Number(rawTime);
+    const rawTimes = Array.from(root.querySelectorAll('[data-hf="time"]'), input => input.value);
+    const seconds = rawTimes.reduce((total, rawTime) => total + Number(rawTime), 0);
     const missCount = misses?.value === '' || misses?.value == null ? 0 : Number(misses.value);
     const noShootCount = noShoots?.value === '' || noShoots?.value == null ? 0 : Number(noShoots.value);
     if ([missCount, noShootCount].some(count => !Number.isInteger(count) || count < 0)) {
@@ -93,15 +138,25 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
       if (explanation) explanation.textContent = 'Enter valid penalty counts.';
       return;
     }
-    if (rawPoints === '' || rawTime === '' || !Number.isFinite(p) || !Number.isFinite(seconds) || seconds <= 0) {
+    if (rawPoints === '' || !Number.isFinite(p)) {
       if (result) result.textContent = '—';
-      if (explanation) explanation.textContent = rawTime !== '' && seconds <= 0 ? 'Time must be greater than zero.' : 'Enter valid points and a time greater than zero.';
+      if (explanation) explanation.textContent = 'Enter valid points and a time greater than zero.';
+      return;
+    }
+    if (rawTimes.some(rawTime => rawTime === '')) {
+      if (result) result.textContent = '—';
+      if (explanation) explanation.textContent = 'Enter a time for each string.';
+      return;
+    }
+    if (rawTimes.some(rawTime => !Number.isFinite(Number(rawTime)) || Number(rawTime) <= 0)) {
+      if (result) result.textContent = '—';
+      if (explanation) explanation.textContent = 'Each string time must be greater than zero.';
       return;
     }
     const penalty = (missCount + noShootCount) * 10;
     const adjustedPoints = p - penalty;
     if (result) result.textContent = (adjustedPoints / seconds).toFixed(3);
-    if (explanation) explanation.textContent = adjustedPoints + ' points (' + p + ' − ' + penalty + ' penalty points) ÷ ' + seconds + ' seconds';
+    if (explanation) explanation.textContent = adjustedPoints + ' points (' + p + ' − ' + penalty + ' penalty points) ÷ ' + seconds + ' total seconds';
   }
   function updatePointsFromHits() {
     const fields = [alpha, charlie, delta];
@@ -116,9 +171,13 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
     else updatePointsFromHits();
   }));
   points?.addEventListener('input', calculate);
-  time?.addEventListener('input', calculate);
+  timeStrings?.addEventListener('input', calculate);
+  addTimeString?.addEventListener('click', addTimeInput);
   field('clear')?.addEventListener('click', () => {
-    [points, time, alpha, charlie, delta, misses, noShoots].forEach(input => { if (input) input.value = ''; });
+    timeStrings?.querySelectorAll('[data-hf-time-row]').forEach((row, index) => { if (index > 0) row.remove(); });
+    timeStrings?.querySelectorAll('[data-hf="time"]').forEach(input => { input.value = ''; });
+    [points, alpha, charlie, delta, misses, noShoots].forEach(input => { if (input) input.value = ''; });
+    updateTimeStringLabels();
     calculate();
   });
 };

@@ -276,7 +276,12 @@
           </div>
         </fieldset>
         <label>Total points</label><input data-hf="points" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter total points">
-        <label>Time (seconds)</label><input data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 2.35">
+        <div class="hf-time-strings" data-hf-time-strings>
+          <div class="hf-time-row" data-hf-time-row>
+            <label for="drillHfTime">String 1 time (seconds)</label><input id="drillHfTime" data-hf="time" type="number" min="0" step="any" inputmode="decimal" placeholder="Example: 2.35">
+          </div>
+        </div>
+        <button class="secondary" type="button" data-hf="addTimeString">Add string</button>
         <div class="hit-factor-result" aria-live="polite"><span>HIT FACTOR</span><strong data-hf="result">—</strong><small data-hf="explanation">Enter points and a time greater than zero.</small></div>
         <div class="drill-log-actions"><button class="secondary" type="button" data-hf="clear">Clear Calculator</button></div>
       </div>
