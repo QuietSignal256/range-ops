@@ -46,6 +46,7 @@ function restoreNavigationState(state) {
       if (stage) {
         if ($('stageHeading')) $('stageHeading').textContent = stage.title || `Stage ${activeStageIndex + 1}`;
         if ($('stageDescriptionDisplay')) $('stageDescriptionDisplay').textContent = stage.description || 'Briefing details have not been added.';
+        window.setRangeOpsStageTimerDuration?.(stage.parSeconds == null ? 0 : stage.parSeconds);
         updateStageNavigation();
       } else {
         show('courseDetail', 'replace');
