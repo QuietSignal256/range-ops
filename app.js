@@ -58,7 +58,21 @@ function restoreNavigationState(state) {
 }
 
 history.replaceState(navigationState('home'), '', window.location.href);
+
 window.addEventListener('popstate', event => restoreNavigationState(event.state));
+
+// Handle the Android phone's system Back button (including its navigation gesture).
+if (window.RangeOpsNative?.isNative) {
+  window.RangeOpsNative.addBackButtonListener(() => {
+    const currentSection = history.state?.section || 'home';
+    if (currentSection !== 'home') {
+      if (history.state?.rangeBuddy) history.back();
+      else show('home', 'replace');
+      return;
+    }
+    window.RangeOpsNative.exitApp();
+  });
+}
 
 // Navigation
 $('courses')?.addEventListener('click', () => show('courseList'));

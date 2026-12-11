@@ -65,11 +65,19 @@
   };
   const vibrate = () => {
     try {
+      if (window.RangeOpsNative?.isNative && typeof window.RangeOpsNative.vibrate === "function") {
+        window.RangeOpsNative.vibrate(700).catch(() => {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate([300, 100, 300]);
+          }
+        });
+        return;
+      }
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
         navigator.vibrate([300, 100, 300]);
       }
     } catch (_) {
-      // Vibration is optional and may be unsupported by the browser or device.
+      // Haptics are optional and may be unsupported by the device.
     }
   };
 
