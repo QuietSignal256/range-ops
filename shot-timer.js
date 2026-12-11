@@ -103,7 +103,8 @@
       osc.start(now);
       osc.stop(now + dur);
       ignoreUntil = performance.now() + dur * 1000 + 80;
-    } catch (_) {})
+    } catch (_) {
+    }
   };
 
   const playStandbyCue = () => {
@@ -343,7 +344,8 @@
         audioCtx ||= new Ctx();
         if (audioCtx.state === "suspended") await audioCtx.resume();
       }
-    } catch (_) {})
+    } catch (_) {
+    }
 
     if (delayedCb?.checked) {
       const delay = 1.5 + Math.random() * 2;
