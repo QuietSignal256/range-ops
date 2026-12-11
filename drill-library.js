@@ -132,6 +132,14 @@
     drills = drills.filter(item => item.id !== editingId);
     save(); render(); show('drillLibraryScreen');
   });
-  drills = read();
+  codeDrills = (Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS) ? window.RANGE_BUDDY_BUILTIN_DRILLS : [])
+    .filter(item => item && typeof item.name === 'string')
+    .map((item, index) => ({
+      ...item,
+      id: item.id || 'code-drill-' + index,
+      category: categories.includes(item.category) ? item.category : categories[0],
+      source: 'code'
+    }));
+  drills = read().map(item => ({ ...item, source: 'device' }));
   render();
 })();
