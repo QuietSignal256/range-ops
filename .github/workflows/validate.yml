@@ -73,6 +73,7 @@ jobs:
               "data-standalone-countdown",
               "standaloneTimerScreen",
               "standalone-timer-options",
+              "standalone-interface",
               "dry-fire-page-title",
               "dry-fire-options.css",
               "general-timers.js",
