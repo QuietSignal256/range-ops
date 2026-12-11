@@ -7,7 +7,7 @@
 // Example structure (uncomment and fill in when adding a drill):
 // {
 //   id: 'my-unique-drill-id',
-//   name: 'Drill Name",
+//   name: 'Drill Name',
 //   category: 'Foundational Skills',
 //   setupTargets: '',
 //   roundGear: '',
