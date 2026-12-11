@@ -13,6 +13,7 @@ const FILES = [
   './qualification-manager.css',
   './drill-library.js',
   './drills.js',
+  './training-center.js',
   './manifest.webmanifest',
   './resources/DryFire Training Program.pdf',
   './icons/icon-192.svg',
