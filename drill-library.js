@@ -17,11 +17,11 @@
   const allDrills = () => {
     const byName = new Map();
     codeDrills.forEach(drill => {
-      const key = drill.name.trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+      const key = drill.name.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
       if (key && !byName.has(key)) byName.set(key, drill);
     });
     drills.forEach(drill => {
-      const key = drill.name.trim().toLocaleLowerCase().replace(/\\s+/g, ' ');
+      const key = drill.name.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
       if (key) byName.set(key, drill);
     });
     return [...byName.values()];
