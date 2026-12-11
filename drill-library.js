@@ -26,9 +26,21 @@
     try { localStorage.setItem(KEY, JSON.stringify(drills)); }
     catch (_) { alert('Could not save drills on this device. Check available browser storage.'); }
   };
-  const show = id => {
+  const show = (id, historyMode = 'push') => {
     ['home','hitFactorScreen','shotTimerScreen','safetyView','medicalView','courseList','courseDetail','stageDetail','drillLibraryScreen','drillEditorScreen','drillDetailScreen']
       .forEach(section => $(section)?.classList.toggle('hidden', section !== id));
+
+    // Match the app-wide navigation state so the phone/browser Back button
+    // can restore Drill Library screens through the shared popstate handler.
+    const state = {
+      rangeBuddy: true,
+      section: id,
+      courseIndex: -1,
+      stageIndex: 0
+    };
+    if (historyMode === 'push') history.pushState(state, '', window.location.href);
+    else if (historyMode === 'replace') history.replaceState(state, '', window.location.href);
+
     window.scrollTo(0, 0);
   };
   const makeButton = (label, className, action) => {
@@ -106,7 +118,7 @@
     }
     $('drillEdit').hidden = drill.source === 'code';
     $('drillEdit').onclick = () => openEditor(drill);
-    $('drillDetailBack').onclick = () => show('drillLibraryScreen');
+    $('drillDetailBack').onclick = () => show('drillLibraryScreen', 'replace');
     show('drillDetailScreen');
   }
 
@@ -387,8 +399,8 @@
     renderLog();
   }
 
-  $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
-  $('drillBackHome')?.addEventListener('click', () => show('home'));
+  $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen', 'replace'); });
+  $('drillBackHome')?.addEventListener('click', () => show('home', 'replace'));
   $('drillCancel')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
   $('drillAdd')?.addEventListener('click', () => openEditor(null));
   $('drillSearch')?.addEventListener('input', render);
@@ -409,12 +421,12 @@
     };
     if (editingId) drills = drills.map(item => item.id === editingId ? drill : item);
     else drills.push(drill);
-    save(); setCategory(drill.category); show('drillLibraryScreen');
+    save(); setCategory(drill.category); show('drillLibraryScreen', 'replace');
   });
   $('drillDelete')?.addEventListener('click', () => {
     if (!editingId || !confirm('Delete this drill? This cannot be undone.')) return;
     drills = drills.filter(item => item.id !== editingId);
-    save(); render(); show('drillLibraryScreen');
+    save(); render(); show('drillLibraryScreen', 'replace');
   });
   codeDrills = (Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS) ? window.RANGE_BUDDY_BUILTIN_DRILLS : [])
     .filter(item => item && typeof item.name === 'string')
