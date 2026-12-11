@@ -1,0 +1,86 @@
+name: Build Range Ops Android APK
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web assets
+        run: npm run build:web
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Apply Range Ops launcher icon
+        run: node scripts/apply-android-icon.js
+
+      - name: Prepare persistent debug signing key
+        id: signing
+        env:
+          RANGE_OPS_DEBUG_KEYSTORE: ${{ secrets.RANGE_OPS_DEBUG_KEYSTORE }}
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ -n "$RANGE_OPS_DEBUG_KEYSTORE" ]; then
+            printf '%s' "$RANGE_OPS_DEBUG_KEYSTORE" | base64 --decode > "$HOME/.android/debug.keystore"
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Range Ops,C=US"
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Prepare download
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/Range-Ops-debug.apk
+          if [ "${{ steps.signing.outputs.generated }}" = "true" ]; then
+            cp "$HOME/.android/debug.keystore" release/range-ops-debug.keystore
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: range-ops-android
+          path: release/*
+          if-no-files-found: error
+          retention-days: 30

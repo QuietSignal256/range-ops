@@ -1,0 +1,6 @@
+{
+  "appId": "com.quietsignal.rangeops",
+  "appName": "Range Ops",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

@@ -349,8 +349,10 @@ async function loadCourseData() {
 }
 loadCourseData();
 
-// Service worker
-if ('serviceWorker' in navigator) {
+// Service worker is used by the browser/PWA build. The native APK bundles
+// its assets locally and does not need a second cache layer.
+const isNativeApp = window.Capacitor?.isNativePlatform?.() === true;
+if (!isNativeApp && 'serviceWorker' in navigator) {
   addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js')
       .then(() => { if ($('status')) $('status').textContent = 'Offline ready'; })
