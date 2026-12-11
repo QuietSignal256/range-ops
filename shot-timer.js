@@ -1,4 +1,4 @@
-/* Microphone-based Shot Timer for Range Buddy */
+/* Microphone-based Shot Timer for Range Ops */
 (() => {
   "use strict";
 
