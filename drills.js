@@ -8,7 +8,7 @@
 // {
 //   id: 'my-unique-drill-id',
 //   name: 'Drill Name',
-//   category: 'Foundational Skills',
+//   category: 'Foundational Skills",
 //   setupTargets: '',
 //   roundGear: '',
 //   startPosition: '',
