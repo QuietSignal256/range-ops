@@ -4,7 +4,7 @@
 // startPosition, procedure, and scoringPar. Leave unused sections as empty strings.
 // category must be "Foundational Skills" or "Movement & Transitions".
 
-window.RANGE_BUDDY_builtin_DRILLS = [
+window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
     id: 'bill-drill',
     name: 'Bill Drill',
