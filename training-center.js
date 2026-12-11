@@ -43,6 +43,22 @@ const actions=document.createElement('div'),edit=document.createElement('button'
 function editEntry(x){editing=x.id;$('journalDate').value=x.date||today();$('journalType').value=x.type;$('journalSkill').value=x.skill;$('journalGoal').value=x.goal||'';$('journalObservations').value=x.observations||'';$('journalWins').value=x.wins||'';$('journalImprove').value=x.improve||'';$('journalNext').value=x.next||'';$('journalFormHeading').textContent='Edit training session';$('journalSaveButton').textContent='Update Session';$('journalCancelEdit').hidden=false;window.show('trainingJournal')}
 function saveForm(ev){ev.preventDefault();const x={id:editing||('entry-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),date:$('journalDate').value,type:$('journalType').value,skill:$('journalSkill').value,goal:$('journalGoal').value.trim(),observations:$('journalObservations').value.trim(),wins:$('journalWins').value.trim(),improve:$('journalImprove').value.trim(),next:$('journalNext').value.trim(),createdAt:Date.now()},old=entries(),next=editing?old.map(y=>y.id===editing?{...y,...x,createdAt:y.createdAt||x.createdAt}:y):[x,...old];if(saveEntries(next)){resetForm();renderAll()}}
 function renderChallenges(){const root=$('trainingChallengeList');if(!root)return;const a=entries();root.replaceChildren();challenges.forEach(x=>{const n=x.count(a),c=document.createElement('article'),head=document.createElement('div'),t=document.createElement('strong'),s=document.createElement('span'),p=document.createElement('p'),track=document.createElement('div'),fill=document.createElement('span');c.className='training-challenge-card';head.className='training-challenge-heading';t.textContent=x.title;s.textContent=n>=x.goal?'Complete':n+' / '+x.goal;head.append(t,s);p.textContent=x.detail;track.className='training-progress-track';fill.style.width=Math.min(100,n/x.goal*100)+'%';track.append(fill);c.append(head,p,track);root.append(c)})}
+function exportTrainingData(){
+const keys=['rangeOpsTrainingJournal','rangeOpsDryFireLessonProgress','rangeBuddyDrillLibrary'];
+const data={};
+keys.forEach(key=>{try{const raw=localStorage.getItem(key);if(raw!==null)data[key]=JSON.parse(raw)}catch(_){data[key]=localStorage.getItem(key)}});
+const drillSessionNotes={},drillPerformanceLogs={};
+for(let i=0;i<localStorage.length;i++){
+const key=localStorage.key(i);if(!key)continue;
+if(key.startsWith('rangeBuddySessionNotes:')){try{drillSessionNotes[key.slice('rangeBuddySessionNotes:'.length)]=JSON.parse(localStorage.getItem(key))}catch(_){drillSessionNotes[key.slice('rangeBuddySessionNotes:'.length)]=localStorage.getItem(key)}}
+if(key.startsWith('rangeBuddyPerformanceLog:')){try{drillPerformanceLogs[key.slice('rangeBuddyPerformanceLog:'.length)]=JSON.parse(localStorage.getItem(key))}catch(_){drillPerformanceLogs[key.slice('rangeBuddyPerformanceLog:'.length)]=localStorage.getItem(key)}}
+}
+const backup={app:'Range Ops',exportedAt:new Date().toISOString(),formatVersion:1,data:{...data,drillSessionNotes,drillPerformanceLogs}};
+const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob),link=document.createElement('a');
+const stamp=today();link.href=url;link.download='range-ops-training-backup-'+stamp+'.json';
+document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
 function renderAll(){renderLessons();renderJournal();$('liveFireSessionCount').textContent=entries().filter(x=>x.type==='Live Fire').length+' sessions recorded';renderChallenges()}
 $('dryFireTrainingLink')?.addEventListener('click',()=>{renderLessons();window.show('dryFireHome')});
 $('liveFireTrainingLink')?.addEventListener('click',()=>{renderAll();window.show('liveFireHome')});
@@ -57,5 +73,5 @@ $('dryFireLessonBack')?.addEventListener('click',()=>window.show('dryFireHome'))
 $('dryFireLessonJournal')?.addEventListener('click',()=>{const x=lessons.find(y=>y.id===activeLesson);openJournal('Dry Fire',x?x.title:undefined)});
 $('dryFireLessonComplete')?.addEventListener('click',()=>{if(!activeLesson)return;const a=progress(),b=a.includes(activeLesson)?a.filter(x=>x!==activeLesson):[...a,activeLesson];try{localStorage.setItem(P,JSON.stringify(b))}catch(_){}$('dryFireLessonComplete').textContent=b.includes(activeLesson)?'Mark Lesson Incomplete':'Mark Lesson Complete';renderLessons()});
 document.querySelectorAll('[data-live-skill]').forEach(b=>b.addEventListener('click',()=>openJournal('Live Fire',b.dataset.liveSkill)));
-$('trainingJournalForm')?.addEventListener('submit',saveForm);$('journalFilter')?.addEventListener('change',renderJournal);$('journalCancelEdit')?.addEventListener('click',()=>{resetForm();renderJournal()});$('journalDate').value=today();renderAll();
+$('exportTrainingData')?.addEventListener('click',exportTrainingData);$('trainingJournalForm')?.addEventListener('submit',saveForm);$('journalFilter')?.addEventListener('change',renderJournal);$('journalCancelEdit')?.addEventListener('click',()=>{resetForm();renderJournal()});$('journalDate').value=today();renderAll();
 })();
