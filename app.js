@@ -184,7 +184,6 @@ window.initRangeBuddyHitFactorCalculator = function(root) {
 };
 window.initRangeBuddyHitFactorCalculator(document.getElementById('hitFactorScreen'));
 
-$('backCourses')?.addEventListener('click', () => show('courseList', 'replace'));
 $('backStage')?.addEventListener('click', () => show('courseDetail', 'replace'));
 document.querySelectorAll('[data-home]').forEach(button => button.addEventListener('click', () => show('home', 'replace')));
 
@@ -304,6 +303,13 @@ function renderStages() {
   const root = $('stages');
   if (!root || !activeCourse) return;
   root.replaceChildren();
+  if (!(activeCourse.stages || []).length) {
+    const empty = document.createElement('p');
+    empty.className = 'qualification-empty';
+    empty.textContent = 'No stages have been added yet. Select Add Stage to build this qualification.';
+    root.append(empty);
+    return;
+  }
   (activeCourse.stages || []).forEach((item, index) => {
     const button = document.createElement('button');
     button.type = 'button';
