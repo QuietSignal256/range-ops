@@ -264,17 +264,4 @@
     show("courseList", "replace");
   });
 
-  // The stage timer's current duration is stored with its stage when the user changes it.
-  document.querySelector('[data-stage-countdown] [data-timer-duration]')?.addEventListener("change", event => {
-    const stage = activeCourse?.stages?.[activeStageIndex];
-    if (!stage) return;
-    const value = event.target.value.trim();
-    if (value === "") stage.parSeconds = null;
-    else {
-      const seconds = Number(value);
-      if (!Number.isFinite(seconds) || seconds < 0 || seconds > 999.99) return;
-      stage.parSeconds = seconds;
-    }
-    save();
-  });
 })();
