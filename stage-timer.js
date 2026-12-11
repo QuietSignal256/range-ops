@@ -11,7 +11,7 @@
   const reset = root.querySelector("[data-timer-reset]");
   if (![display, input, status, start, reset].every(Boolean)) return;
 
-  // Match Dry Fire Timer: whole seconds or seconds.hundredths.
+  // Accept whole seconds or seconds.hundredths.
   const parse = value => {
     const text = String(value).trim();
     if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(text)) return null;
