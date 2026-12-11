@@ -288,7 +288,7 @@
 [data-shot-timer] .timer-interface-display {
   margin: 8px 0 6px;
   font-family: var(--font-numeric, "JetBrains Mono", monospace);
-  font-size: clamp(2.8rem, 14vw, 4.2rem);
+  font-size: clamp(2.9rem, 14vw, 4.4rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
@@ -340,7 +340,7 @@
 
 [data-shot-timer] .shot-options-top {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   max-width: 280px;
   margin: 0 auto 10px;
   text-align: left;
@@ -352,17 +352,17 @@
   gap: 8px;
   cursor: pointer;
   color: var(--text);
-  font-size: .78rem;
+  font-size: .82rem;
   font-weight: 700;
-  min-height: 26px;
+  min-height: 32px;
 }
 [data-shot-timer] .shot-options-top input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   position: relative;
-  width: 32px;
-  height: 18px;
-  flex: 0 0 32px;
+  width: 34px;
+  height: 20px;
+  flex: 0 0 34px;
   margin: 0;
   border: 1px solid #69737d;
   border-radius: 999px;
@@ -395,9 +395,9 @@
   gap: 4px !important;
 }
 [data-shot-timer] .shot-par-time-label .timer-duration-input {
-  min-height: 36px;
-  padding: 6px;
-  font-size: .92rem;
+  min-height: 40px;
+  padding: 8px;
+  font-size: 1rem;
   background: #1B241D;
   border: 1px solid var(--line);
   border-radius: 8px;
