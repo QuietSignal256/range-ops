@@ -54,7 +54,7 @@
     entries = entries.filter(item => item.category !== 'Decision-Making');
     entries.forEach(item => { if (item.category === 'Fundamentals') item.category = 'Foundationals'; });
     // Remove every Bill Drill variant from the library, regardless of who created it.
-    const isBillDrill = item => /bill\\s*drill/i.test(String(item?.name || ''));
+    const isBillDrill = item => /bill\s*drill/i.test(String(item?.name || ''));
     entries = entries.filter(item => !isBillDrill(item));
 
     // A missing or invalid built-in collection should not prevent saved references from loading.
