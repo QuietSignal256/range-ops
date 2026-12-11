@@ -56,13 +56,16 @@
     // Remove every Bill Drill variant from the library, regardless of who created it.
     const isBillDrill = item => /bill\s*drill/i.test(String(item?.name || ''));
     entries = entries.filter(item => !isBillDrill(item));
+    // Remove every Blake Drill variant from saved and built-in library entries.
+    const isBlakeDrill = item => /blake\s*drill/i.test(String(item?.name || ''));
+    entries = entries.filter(item => !isBlakeDrill(item));
 
     // A missing or invalid built-in collection should not prevent saved references from loading.
     const builtins = Array.isArray(window.RANGE_BUDDY_BUILTIN_DRILLS)
       ? window.RANGE_BUDDY_BUILTIN_DRILLS.filter(item =>
           item && typeof item === 'object' && !Array.isArray(item) &&
           typeof item.id === 'string' && typeof item.name === 'string' && item.name.trim() &&
-          !isBillDrill(item))
+          !isBillDrill(item) && !isBlakeDrill(item))
       : [];
 
     builtins.forEach(reference => {
