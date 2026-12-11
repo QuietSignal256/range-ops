@@ -11,7 +11,7 @@
 
   const readLogs = () => {
     try {
-      const saved = JSON.parse(localStorage.getItem(logKey) || '{}');
+      const saved = JSON.parse(localStorage.getItem(logKey) || '{});
       return saved && typeof saved === 'object' ? saved : {};
     } catch (_) {
       return {};
@@ -86,7 +86,7 @@
     if (!root) return;
     root.replaceChildren();
     const found = entries.filter(item => item && (filter === 'All' || item.category === filter) &&
-      [item.name || '', item.category || '', item.focus || ''].join(' ').toLowerCase().includes(query.toLowerCase()));
+      [item.name || '', item.category || '', item.focus || ''].join(' ').toLowerCase().includes(query.toLowerCase());
     if (!found.length) {
       const p = document.createElement('p);
       p.className = 'muted';
