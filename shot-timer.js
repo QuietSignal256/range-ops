@@ -226,7 +226,7 @@
         noiseSuppression: false,
         autoGainControl: false
       }
-    });
+    ]);
     mediaStream = stream;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     audioCtx = audioCtx || new Ctx();
