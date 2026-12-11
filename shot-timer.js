@@ -24,6 +24,12 @@
 
   if (!display || !mainBtn) return;
 
+  // Small running clock under the big shot display
+  const runClock = document.createElement("div");
+  runClock.className = "shot-running-clock";
+  runClock.textContent = "00.00";
+  display.parentNode.insertBefore(runClock, display.nextSibling);
+
   let audioCtx = null;
   let mediaStream = null;
   let analyser = null;
@@ -54,7 +60,7 @@
     const cs = Math.max(0, Math.round(sec * 100));
     const s = Math.floor(cs / 100);
     const f = cs % 100;
-    return `${String(s).padStart(2, "0")}.${String(f).padStart(2, "0")}`;
+    return `${String(s).padStart(2, "0")}${String(f).padStart(2, "0")}`;
   };
 
   const setStatus = (t) => { statusEl.textContent = t; };
@@ -72,6 +78,7 @@
     if (on) {
       display.textContent = "STANDBY";
       display.classList.add("shot-standby-text");
+      runClock.textContent = "";
     } else {
       display.classList.remove("shot-standby-text");
     }
@@ -96,7 +103,7 @@
       osc.start(now);
       osc.stop(now + dur);
       ignoreUntil = performance.now() + dur * 1000 + 80;
-    } catch (_) {}
+    } catch (_) {})
   };
 
   const playStandbyCue = () => {
@@ -122,7 +129,10 @@
       firstEl.textContent = "\u2014";
       totalEl.textContent = "\u2014";
       avgEl.textContent = "\u2014";
-      if (!running && !standingBy) display.textContent = "00.00";
+      if (!running && !standingBy) {
+        display.textContent = "00.00";
+        runClock.textContent = "00.00";
+      }
       listEl.replaceChildren();
       return;
     }
@@ -130,6 +140,7 @@
     const total = shots[shots.length - 1];
     firstEl.textContent = format(first);
     totalEl.textContent = format(total);
+    // Big display freezes on the last detected shot
     if (!running && !standingBy) display.textContent = format(total);
 
     if (shots.length >= 2) {
@@ -178,12 +189,13 @@
     const now = performance.now();
     const elapsed = (now - startTime) / 1000;
 
+    // Small running clock updates continuously
+    runClock.textContent = format(elapsed);
+
     if (parActive && !parFired && elapsed * 1000 >= parMs) {
       parFired = true;
       playTone(1600, 0.35, 0.25);
     }
-
-    display.textContent = format(elapsed);
 
     if (now < ignoreUntil) {
       rafId = requestAnimationFrame(detectLoop);
@@ -198,6 +210,8 @@
       lastShotTime = now;
       ignoreUntil = now + 60;
       shots.push(elapsed);
+      // Big display snaps to the newly detected shot
+      display.textContent = format(elapsed);
       updateStats();
     }
 
@@ -251,6 +265,7 @@
       setMainButton("START");
       setStatus("READY");
       display.textContent = "00.00";
+      runClock.textContent = "00.00";
       return;
     }
     if (!running) return;
@@ -272,6 +287,7 @@
     setMainButton("START");
     setStatus("READY");
     updateStats();
+    runClock.textContent = "00.00";
   };
 
   const beginTiming = async () => {
@@ -303,6 +319,8 @@
     setStatus(parActive ? `PAR ${format(parSec)}` : "LISTENING");
     startTime = performance.now();
     ignoreUntil = startTime + ARM_DELAY_MS;
+    runClock.textContent = "00.00";
+    display.textContent = "00.00";
 
     playTone(2000, 0.32, 0.24);
     detectLoop();
@@ -325,7 +343,7 @@
         audioCtx ||= new Ctx();
         if (audioCtx.state === "suspended") await audioCtx.resume();
       }
-    } catch (_) {}
+    } catch (_) {})
 
     if (delayedCb?.checked) {
       const delay = 1.5 + Math.random() * 2;
@@ -339,7 +357,7 @@
 
       delayTick = setInterval(() => {
         const left = Math.max(0, (endsAt - performance.now()) / 1000);
-        setStatus(`STANDBY ${left.toFixed(1)}`);
+        setStatus(`STANDBY ${left.toFixed(1)}`)
       }, 100);
 
       delayTimer = setTimeout(() => beginTiming(), delay * 1000);
