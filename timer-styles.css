@@ -288,7 +288,7 @@
 [data-shot-timer] .timer-interface-display {
   margin: 8px 0 6px;
   font-family: var(--font-numeric, "JetBrains Mono", monospace);
-  font-size: clamp(3.4rem, 17vw, 5.5rem);
+  font-size: clamp(4.5rem, 22vw, 7rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.045em;
