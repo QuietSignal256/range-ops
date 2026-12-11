@@ -11,6 +11,8 @@
     ['scoringPar', 'Scoring & Par Time']
   ];
   let drills = [];
+  let codeDrills = [];
+  const allDrills = () => [...codeDrills, ...drills];
   let activeCategory = 'All';
   let editingId = null;
 
@@ -40,14 +42,15 @@
     if (!root) return;
     root.replaceChildren();
     const query = ($('drillSearch')?.value || '').trim().toLocaleLowerCase();
-    const matches = drills.filter(drill =>
+    const available = allDrills();
+    const matches = available.filter(drill =>
       (activeCategory === 'All' || drill.category === activeCategory) &&
       drill.name.toLocaleLowerCase().includes(query)
     );
     if (!matches.length) {
       const empty = document.createElement('p');
       empty.className = 'muted drill-empty';
-      empty.textContent = drills.length ? 'No drills match your search.' : 'Your drill library is empty. Select “Add Drill” to create your first entry.';
+      empty.textContent = available.length ? 'No drills match your search.' : 'Your drill library is empty. Add entries to drills.js in the app code, or use Add Drill.';
       root.append(empty);
       return;
     }
@@ -83,7 +86,7 @@
     show('drillEditorScreen');
   }
   function openDetail(id) {
-    const drill = drills.find(item => item.id === id);
+    const drill = allDrills().find(item => item.id === id);
     if (!drill) return;
     $('drillDetailTitle').textContent = drill.name;
     $('drillDetailCategory').textContent = drill.category.toUpperCase();
@@ -94,6 +97,7 @@
       const value = document.createElement('p'); value.textContent = drill[key] || 'Not entered.';
       section.append(heading,value); root.append(section);
     });
+    $('drillEdit').hidden = drill.source === 'code';
     $('drillEdit').onclick = () => openEditor(drill);
     $('drillDetailBack').onclick = () => show('drillLibraryScreen');
     show('drillDetailScreen');
