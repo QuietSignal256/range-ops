@@ -399,7 +399,7 @@
     renderLog();
   }
 
-  $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen', 'replace'); });
+  $('drillLibraryLink')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
   $('drillBackHome')?.addEventListener('click', () => show('home', 'replace'));
   $('drillCancel')?.addEventListener('click', () => { render(); show('drillLibraryScreen'); });
   $('drillAdd')?.addEventListener('click', () => openEditor(null));
