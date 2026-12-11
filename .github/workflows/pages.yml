@@ -1,4 +1,4 @@
-name: Deploy RangeBuddy to GitHub Pages
+name: Deploy Range Ops to GitHub Pages
 
 on:
   push:
