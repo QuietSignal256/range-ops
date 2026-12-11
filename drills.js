@@ -1,7 +1,7 @@
 // Built-in Range Buddy drill reference content.
 // Edit the text fields below to update the descriptions shown in the Drill Library.
 // Keep descriptions focused on training purpose, setup administration, scoring, and safety.
-window.RANGE_BUDDY_BUILIN_DRILLS = [
+window.RANGE_BUDDY_BUILTIN_DRILLS = [
   {
     id: 'builtin-bill-drill",
     sourceId: 'bill-drill',
