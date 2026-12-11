@@ -13,12 +13,13 @@
 - Do not change qualification content, stage briefings, scoring standards, or `stages.json` when working on timer layout or general timer presentation.
 - Do not alter the charcoal-and-gold visual identity, typography, spacing, or existing page layouts outside the requested scope.
 - Do not remove, rename, or repurpose existing files, IDs, classes, data attributes, or public interfaces without first explaining why and obtaining approval.
-- Keep the standalone timer in `standalone-timer.js` and the stage-page timer in `stage-timer.js`. A change to one must not unintentionally change the other.
-- Keep timer-only presentation rules in `timer-styles.css`, scoped beneath `[data-standalone-countdown]` or `[data-stage-countdown]`.
+- Keep the qualification stage timer in `stage-timer.js` and the microphone-based Shot Timer in `shot-timer.js` independent. A change to one must not unintentionally change the other.
+- Keep timer presentation rules in `timer-styles.css`, scoped to `[data-stage-countdown]` or `[data-shot-timer]`.
+- Do not reintroduce the retired standalone Dry Fire Timer or its legacy markup, scripts, styles, IDs, or data attributes.
 - Do not put timer-specific rules in `styles.css` or timer logic in `app.js`.
-- Keep both timer scripts independent from qualification/course data and navigation code. They must not share mutable state.
-- Keep the standalone timer accessible only from its home-screen tile. Keep the stage timer immediately below the stage briefing on stage-detail pages.
-- Preserve the existing timer controls and general-purpose countdown behavior unless the task explicitly requests a change.
+- Keep both active timer scripts independent from qualification/course data and navigation code. They must not share mutable state.
+- Keep the Shot Timer accessible from its home-screen tile. Keep the stage timer immediately below the stage briefing on stage-detail pages.
+- Preserve the existing timer controls and countdown behavior unless the task explicitly requests a change.
 
 ## Change and review requirements
 - State the exact files you intend to change before editing.
