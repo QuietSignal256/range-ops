@@ -19,7 +19,7 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
   },
   {
     id: 'builtin-blake-drill",
-    sourceId: 'blake-drill',
+    sourceId: 'blake-drill",
     name: 'Blake Drill',
     category: 'Foundationals",
     focus: 'Target-to-target transitions at Bill Drill speed. The standard that matters is whether your transitions equal your splits.',
@@ -33,8 +33,8 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
     resultLog: 'time'
   },
   {
-    id: 'builtin-pistol-bill-drill',
-    sourceId: 'pistol-bill-drill',
+    id: 'builtin-pistol-bill-drill",
+    sourceId: 'pistol-bill-drill",
     name: 'Pistol Bill Drill Rundown',
     category: 'Movement & Transitions',
     focus: 'Developing consistent visual confirmation, grip and connection, and trigger control.',
@@ -47,8 +47,8 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
     notes: ''
   },
   {
-    id: 'builtin-rifle-bill-drill',
-    sourceId: 'rifle-bill-drill',
+    id: 'builtin-rifle-bill-drill",
+    sourceId: 'rifle-bill-drill",
     name: 'Rifle Bill Drill Rundown',
     category: 'Movement & Transitions',
     focus: 'Developing consistent visual confirmation and stable rifle handling in a multi-distance training context.',
@@ -61,10 +61,10 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
     notes: ''
   },
   {
-    id: 'builtin-uspsa-99-11',
+    id: 'builtin-uspsa-99-11",
     sourceId: 'uspsa-99-11",
     name: 'El Presidente — USPSA Classifier 99-11',
-    category: 'Movement & Transitions',
+    category: 'Movement & Transitions",
     focus: 'Maintaining a consistent visual confirmation standard while moving through the drill. Weapons handling and reload mechanics.',
     setupTargets: 'Three USPSA cardboard targets.',
     roundGear: '12 rounds.',
@@ -77,14 +77,14 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
     sourceLabel: 'Official USPSA Classifier Library'
   },
   {
-    id: 'builtin-stand-and-deliver',
-    sourceId: 'stand-and-deliver',
-    name: 'Stand and Deliver',
+    id: 'builtin-stand-and-deliver",
+    sourceId: 'stand-and-deliver",
+    name: 'Stand and Deliver",
     category: 'Foundationals",
     focus: 'Single hit on steel at 50 yards under a 3-second par.',
     setupTargets: 'Steel at 50 yards.',
     roundGear: 'As required for three attempts.',
-    startPosition: 'Low Ready,',
+    startPosition: 'Low Ready.',
     procedure: 'Single hit on steel at 50 yards in 3 seconds.',
     scoringPar: 'Must complete 2 out of 3 attempts.',
     safety: 'Obey all applicable range safety rules and commands.',
@@ -93,14 +93,14 @@ window.RANGE_BUDDY_BUILIN_DRILLS = [
     resultLog: 'go'
   },
   {
-    id: 'builtin-team-invite,
-    sourceId: 'team-invite,
-    name: 'Team Invite,
-    category: 'Team Training,
+    id: 'builtin-team-invite",
+    sourceId: 'team-invite",
+    name: 'Team Invite",
+    category: 'Team Training",
     focus: 'Position transitions and bolt-lock reload on steel at 50 yards under an 18-second par.',
     setupTargets: 'Steel at 50 yards.',
     roundGear: 'As required for three attempts; include reload capability.',
-    startPosition: 'Low Ready,',
+    startPosition: 'Low Ready.',
     procedure: 'One hit from each position on steel at 50 yards in 18 seconds.\n\nOn signal: shoot one standing, bolt-lock reload, one prone, one kneeling.',
     scoringPar: 'Must complete 2 out of 3 attempts.',
     safety: 'Obey all applicable range safety rules and commands.',
