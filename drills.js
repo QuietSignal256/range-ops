@@ -1,4 +1,4 @@
-// Built-in Range Buddy drill reference content.
+// Built-in Range Ops drill reference content.
 // These entries preserve the drill library names and non-procedural descriptions.
 // Add approved course details through the department's controlled training materials.
 window.RANGE_BUDDY_BUILTIN_DRILLS = [
