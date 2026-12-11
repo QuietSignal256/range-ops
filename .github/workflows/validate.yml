@@ -1,0 +1,135 @@
+name: Validate Range Utility
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in app.js drills.js drill-library.js stage-timer.js shot-timer.js; do
+            node --check "$file"
+          done
+
+      - name: Validate qualification data
+        run: python -m json.tool stages.json > /dev/null
+
+      - name: Validate local assets and active timer references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          import re
+
+          root = Path(".")
+          missing = []
+
+          class AssetParser(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  values = []
+                  if tag == "script":
+                      values.append(attrs.get("src"))
+                  elif tag == "link":
+                      values.append(attrs.get("href"))
+                  elif tag == "img":
+                      values.append(attrs.get("src"))
+                  for value in values:
+                      if not value:
+                          continue
+                      parsed = urlparse(value)
+                      if parsed.scheme or parsed.netloc or value.startswith("#"):
+                          continue
+                      path = unquote(parsed.path)
+                      if path and not (root / path).exists():
+                          missing.append(f"{tag}: {value}")
+
+          parser = AssetParser()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+
+          service_worker = (root / "service-worker.js").read_text(encoding="utf-8")
+          for asset in re.findall(r"^\s*['\"](\./[^'\"]+)['\"]\s*,?\s*$", service_worker, re.M):
+              if not (root / asset[2:]).exists():
+                  missing.append(f"service worker: {asset}")
+
+          runtime_files = ["index.html", "app.js", "timer-styles.css", "service-worker.js"]
+          retired = [
+              "data-standalone-countdown",
+              "standaloneTimerScreen",
+              "standalone-timer-options",
+              "standalone-interface",
+              "dry-fire-page-title",
+              "dry-fire-options.css",
+              "general-timers.js",
+              "par-time.js",
+              "stage-par.js",
+          ]
+          for filename in runtime_files:
+              source = (root / filename).read_text(encoding="utf-8")
+              for token in retired:
+                  if token in source:
+                      missing.append(f"retired reference {token} in {filename}")
+
+          if missing:
+              raise SystemExit("Validation failed:\n" + "\n".join(missing))
+          print("Local assets and active timer references are valid.")
+          PY
+
+      - name: Check CSS brace balance
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          for filename in ["styles.css", "drill-library.css", "timer-styles.css"]:
+              text = Path(filename).read_text(encoding="utf-8")
+              depth = 0
+              quote = None
+              comment = False
+              i = 0
+              while i < len(text):
+                  char = text[i]
+                  nxt = text[i + 1] if i + 1 < len(text) else ""
+                  if comment:
+                      if char == "*" and nxt == "/":
+                          comment = False
+                          i += 2
+                          continue
+                  elif quote:
+                      if char == "\\\\":
+                          i += 2
+                          continue
+                      if char == quote:
+                          quote = None
+                  elif char == "/" and nxt == "*":
+                      comment = True
+                      i += 2
+                      continue
+                  elif char in ("'", '"'):
+                      quote = char
+                  elif char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth < 0:
+                          raise SystemExit(f"{filename}: unexpected closing brace")
+                  i += 1
+              if depth != 0 or comment or quote:
+                  raise SystemExit(f"{filename}: unbalanced CSS structure")
+              print(f"{filename}: balanced")
+          PY

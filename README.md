@@ -1,6 +1,6 @@
-# Range Buddy PWA
+# Range Utility PWA
 
-A mobile-first course overview and reference app. No accounts, qualification record entry, cloud database, or analytics are included. The original source PDF is not bundled.
+A mobile-first course overview and reference app. No accounts, qualification record entry, cloud database, or analytics are included. The app includes a locally hosted Dry Fire Training Program PDF in `resources/`.
 
 ## Local preview
 From this folder run `python -m http.server 8000`, then open `http://localhost:8000`.

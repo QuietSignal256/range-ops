@@ -1,5 +1,4 @@
-/* Timer-only presentation. All selectors are scoped to the two timer workspaces. */
-[data-standalone-countdown],
+/* Qualification stage timer and microphone-based Shot Timer presentation. */
 [data-stage-countdown] {
   margin-top: 22px;
   padding: 25px 14px;
@@ -8,7 +7,6 @@
   border: 1px solid var(--line);
   border-radius: 16px;
 }
-[data-standalone-countdown] .timer-interface-header,
 [data-stage-countdown] .timer-interface-header {
   display: flex;
   justify-content: space-between;
@@ -18,9 +16,7 @@
   font-weight: 800;
   letter-spacing: .12em;
 }
-[data-standalone-countdown] .interface-status,
 [data-stage-countdown] .interface-status { color: var(--gold); }
-[data-standalone-countdown] .timer-interface-display,
 [data-stage-countdown] .timer-interface-display {
   margin: 14px 0 5px;
   font-size: clamp(3rem, 15vw, 5rem);
@@ -28,7 +24,6 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: -.06em;
 }
-[data-standalone-countdown] .timer-duration-label,
 [data-stage-countdown] .timer-duration-label {
   display: grid;
   gap: 8px;
@@ -37,7 +32,6 @@
   color: var(--muted);
   font-size: .78rem;
 }
-[data-standalone-countdown] .timer-duration-input,
 [data-stage-countdown] .timer-duration-input {
   width: 100%;
   padding: 12px;
@@ -49,14 +43,12 @@
   font-size: 1.1rem;
   text-align: center;
 }
-[data-standalone-countdown] .timer-interface-actions,
 [data-stage-countdown] .timer-interface-actions {
   display: flex;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-[data-standalone-countdown] .timer-interface-actions button,
 [data-stage-countdown] .timer-interface-actions button {
   min-width: 100px;
   margin: 5px;
@@ -68,20 +60,11 @@
   letter-spacing: .1em;
 }
 @media (max-width: 520px) {
-  [data-standalone-countdown],
   [data-stage-countdown] { padding: 20px 10px; }
-  [data-standalone-countdown] .timer-interface-actions button,
   [data-stage-countdown] .timer-interface-actions button {
     flex: 1;
     min-width: 0;
   }
-}
-
-/* Standalone timer page title */
-.dry-fire-page-title {
-  margin: 18px 0 10px;
-  font-size: clamp(2rem, 8vw, 2.6rem);
-  line-height: 1.1;
 }
 
 .shot-timer-title {
@@ -89,151 +72,35 @@
   font-size: clamp(1.55rem, 6vw, 2rem);
 }
 
-/* Make the standalone Dry Fire Timer start action prominent on mobile. */
-[data-standalone-countdown] [data-timer-start] {
-  flex: 1 1 100%;
-  min-height: 76px;
-  padding: 20px 28px;
-  font-size: 1.35rem;
-  font-weight: 900;
-  letter-spacing: .12em;
-  border-radius: 14px;
-}
-[data-standalone-countdown] .timer-interface-actions {
-  gap: 12px;
-}
-
-/* Keep standalone timer options visible and separate from the large action buttons. */
-[data-standalone-countdown] .standalone-timer-options {
-  display: grid;
-  gap: 12px;
-  max-width: 320px;
-  margin: 18px auto 22px;
-  text-align: left;
-}
-[data-standalone-countdown] .standalone-timer-options label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text);
-  font-size: .9rem;
-  font-weight: 700;
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  margin: 0;
-  accent-color: var(--gold);
-}
-
-/* The standalone page title is the only heading above its display. */
-[data-standalone-countdown] .timer-interface-header { display: none; }
-
-#standaloneTimerScreen > p { display: none !important; }
-
-/* Standalone Dry Fire Timer options: single-row labels with sliding switch controls. */
-[data-standalone-countdown] .standalone-timer-options {
-  display: grid;
-  gap: 14px;
-  max-width: 300px;
-  margin: 18px auto 22px;
-}
-[data-standalone-countdown] .standalone-timer-options label {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  cursor: pointer;
-  color: var(--text);
-  font-size: .9rem;
-  font-weight: 700;
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  position: relative;
-  width: 48px;
-  height: 28px;
-  flex: 0 0 48px;
-  margin: 0;
-  border: 1px solid #69737d;
-  border-radius: 999px;
-  background: #343b43;
-  cursor: pointer;
-  transition: background .16s ease, border-color .16s ease;
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #f3f4f5;
-  transition: transform .16s ease;
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:checked {
-  background: var(--gold);
-  border-color: var(--gold);
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:checked::before {
-  transform: translateX(20px);
-  background: #17191c;
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-/* Timer displays: high contrast, large numerals and comfortable controls. */
-[data-standalone-countdown] .timer-interface-display,
 [data-stage-countdown] .timer-interface-display {
  font-family:var(--font-numeric,"JetBrains Mono",monospace);
  font-size:clamp(3.35rem,17vw,5.5rem);
  line-height:1.15;
  letter-spacing:-.045em;
 }
-[data-standalone-countdown] .timer-duration-label,
 [data-stage-countdown] .timer-duration-label { font-size:.95rem; line-height:1.45; }
-[data-standalone-countdown] .timer-duration-input,
 [data-stage-countdown] .timer-duration-input { min-height:50px; font-size:1.2rem; }
-[data-standalone-countdown] .timer-interface-actions button,
 [data-stage-countdown] .timer-interface-actions button { min-height:52px; font-size:1rem; }
-[data-standalone-countdown] [data-timer-start] { min-height:76px; font-size:1.3rem; }
-[data-standalone-countdown] .standalone-timer-options label { min-height:42px; font-size:.98rem; line-height:1.4; }
 
-/* Ranger Green theme accents for timer surfaces and controls. */
-[data-standalone-countdown], [data-stage-countdown] {
+[data-stage-countdown] {
   background: var(--panel);
   border-color: var(--line);
 }
-[data-standalone-countdown] .interface-status,
 [data-stage-countdown] .interface-status { color: var(--gold); }
-[data-standalone-countdown] .timer-duration-input,
 [data-stage-countdown] .timer-duration-input {
   background: #1B241D;
   border-color: var(--line);
   color: var(--text);
 }
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:checked {
-  background: var(--gold);
-  border-color: var(--gold);
-}
-[data-standalone-countdown] .standalone-timer-options input[type="checkbox"]:focus-visible {
-  outline-color: var(--gold);
-}
 
-/* Subtle topographic treatment keeps timer panels in the same visual family. */
-[data-standalone-countdown], [data-stage-countdown] {
+[data-stage-countdown] {
   position:relative;
   overflow:hidden;
   isolation:isolate;
   background:linear-gradient(145deg,#2B382D,#202820);
   box-shadow:inset 0 1px 0 #ffffff0a,0 8px 24px #0002;
 }
-[data-standalone-countdown]:before, [data-stage-countdown]:before {
+[data-stage-countdown]:before {
   content:"";
   position:absolute;
   inset:0;
@@ -242,11 +109,9 @@
   opacity:.13;
   background:url("assets/topo-pattern.svg") right top / 260px 175px no-repeat;
 }
-[data-standalone-countdown] .timer-interface-header,
 [data-stage-countdown] .timer-interface-header {
   border-bottom:1px solid #A0A77A35;
 }
-[data-standalone-countdown] .timer-interface-display,
 [data-stage-countdown] .timer-interface-display {
   text-shadow:0 0 28px #A0A77A20;
 }
@@ -506,7 +371,8 @@
   animation: shot-standby-pulse 1s ease-in-out infinite;
 }
 @keyframes shot-standby-pulse {
-  0%, 100% { opacity: 1; }
+  0%,
+100% { opacity: 1; }
   50% { opacity: .45; }
 }
 
